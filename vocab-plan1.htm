@@ -387,18 +387,44 @@
 
     .word-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
+      gap: 0.55rem;
+      margin-bottom: 0.55rem;
     }
 
     .word-term {
-      font-size: 1.22rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--accent);
-      white-space: pre-wrap;
+    }
+
+    .jp-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.3rem;
+    }
+
+    .jp-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.16rem 0.55rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    .jp-chip.romaji {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .jp-chip.etymology {
+      color: var(--text-muted);
     }
 
     .sentence-row {
@@ -406,7 +432,7 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 0.6rem;
-      padding: 0.55rem 0.7rem;
+      padding: 0.58rem 0.72rem;
       background: var(--bg-surface);
       border-radius: var(--radius-sm);
       margin-top: 0.45rem;
@@ -431,7 +457,7 @@
     .sentence-zh {
       font-size: 0.88rem;
       color: var(--text-muted);
-      margin-top: 0.12rem;
+      margin-top: 0.14rem;
     }
 
     /* Passage Box */
@@ -599,7 +625,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <span class="brand-title">LexiFlow Studio</span>
-        <span class="brand-sub" id="headerSubtitle">單字記憶 × 情境脈絡 × 閱讀理解 × 間隔複習</span>
+        <span class="brand-sub">單字記憶 × 情境脈絡 × 閱讀理解 × 間隔複習</span>
       </div>
       <div class="topbar-actions">
         <span class="badge" id="langHeaderBadge">英文 EN</span>
@@ -692,12 +718,12 @@
     <section id="tab-vocab" class="tab-panel" style="display: none;">
       <div class="card">
         <div class="card-header">
-          <h2 class="card-title" id="vocabSectionTitle">輸入今日單字並生成「情境式例句」與「情境速記短句」</h2>
+          <h2 class="card-title">輸入今日單字並生成「情境式例句」與「情境速記短句」</h2>
           <span class="badge" id="modeBadge">模式：個人 API</span>
         </div>
 
         <label class="field">
-          <span id="wordInputLabel">輸入今天要學習的英文單字（可用逗號、換行或空白分隔；可順便寫上詞性如 <code>delicate (adj.)</code>）</span>
+          <span id="wordInputLabel">輸入今天要學習的英文單字</span>
           <textarea id="wordInputArea" rows="4" placeholder="例如：delicate (adj.), resilient, ambiguous, alleviate, scrutinize"></textarea>
         </label>
 
@@ -895,13 +921,11 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    /**
-     * LexiFlow Studio - Modular Frontend Architecture
-     * English and Japanese adapters are isolated under LanguageAdapters so English
-     * can later be extracted cleanly without touching core planner/SRS/IndexedDB logic.
-     */
-
     const SRS_INTERVALS_DAYS = [1, 3, 7, 14, 30];
+
+    function isKatakanaOnly(str) {
+      return /^[\u30A0-\u30FFー・]+$/.test(String(str || "").trim());
+    }
 
     const LanguageAdapters = {
       en: {
@@ -916,14 +940,23 @@
           { value: "B2", label: "B2 (中高級)" },
           { value: "C1", label: "C1 (高級)" }
         ],
-        inputLabelHtml: '輸入今天要學習的英文單字（可用逗號、換行或空白分隔；可順便寫上詞性如 <code>delicate (adj.)</code>）',
+        inputLabelHtml: '輸入今天要學習的英文單字（可用逗號或換行分隔；可寫上詞性如 <code>delicate (adj.)</code>）',
         inputPlaceholder: "例如：delicate (adj.), resilient, ambiguous, alleviate, scrutinize",
         sampleSpeakText: "This delicate vase breaks easily.",
-        formatDisplayWord(item) {
-          return item.word;
-        },
         getSpeakableWord(item) {
-          return item.word;
+          return String(item.word || "").trim();
+        },
+        renderWordHeaderHtml(item, idx, esc) {
+          const wordText = esc(item.word);
+          const posBadge = item.pos ? `<span class="badge">${esc(item.pos)}</span>` : "";
+          const meaningText = `<strong>${esc(item.meaningZh)}</strong>`;
+          return `
+            <div>
+              <span class="word-term">${idx + 1}. ${wordText}</span>
+              ${posBadge}
+              <span style="margin-left: 0.35rem;">${meaningText}</span>
+            </div>
+          `;
         },
         buildVocabPrompt(rawWords) {
           const listStr = rawWords.map((w) => (w.pos ? `${w.word} (${w.pos})` : w.word)).join(", ");
@@ -934,7 +967,7 @@
             "2. 每個單字提供 1 句「情境式例句」illustrative（包含 en 與 zh），以及 2 個「情境速記短句」phrases（每個包含 en 與 zh，長度精簡、高資訊密度）。",
             "3. 無論情境式例句或情境速記短句，都必須提供足以推論單字語意的 context，並盡量融入最常用搭配詞（collocations）。",
             "4. 例句與短句的輔助詞彙請盡量使用 CEFR A1-A2 程度單字。",
-            "5. 請以純 JSON 格式輸出，結構如下：",
+            "5. 請只輸出合法 JSON（不要使用雙引號以外的跳脫錯誤，不要有尾隨逗號），結構如下：",
             '{"words":[{"word":"delicate","pos":"adj.","meaningZh":"精緻的；易碎的","illustrative":{"en":"This delicate vase breaks easily.","zh":"這個精緻的花瓶很容易碎。"},"phrases":[{"en":"a delicate vase that breaks easily","zh":"一個容易碎的精緻花瓶"},{"en":"a delicate balance in nature","zh":"大自然中微妙的平衡"}]}]}'
           ].join("\n");
         },
@@ -950,7 +983,7 @@
             `文章類型：${genre}`,
             groupNote,
             "請提供英文標題 title 與約 140-220 字的文章內容 content，並附上簡短中文大意 summaryZh。",
-            "請以純 JSON 格式輸出：",
+            "請只輸出合法 JSON：",
             '{"title":"...","content":"...","summaryZh":"..."}'
           ].join("\n");
         },
@@ -962,7 +995,7 @@
             : `單字共 ${rawWords.length} 個，生成 1 篇短文。`;
 
           return [
-            "請一次為我生成以下英文單字卡與閱讀文章，嚴格以 JSON 格式回覆：",
+            "請一次為我生成以下英文單字卡與閱讀文章，嚴格以合法 JSON 格式回覆：",
             `單字清單：${listStr}`,
             `閱讀文章程度：${level}，文章類型：${genre}`,
             groupDesc,
@@ -988,45 +1021,59 @@
           { value: "N2", label: "N2 (中高級)" },
           { value: "N1", label: "N1 (高級)" }
         ],
-        inputLabelHtml: "輸入今天要學習的日文單字（可用逗號或換行分隔；可順便寫上讀音、羅馬拼音或語源）",
-        inputPlaceholder: "例如：悩む　なやむ　nayamu, コーヒー　kōhī　語源: coffee (英文)",
-        sampleSpeakText: "悩む",
-        formatDisplayWord(item) {
-          const head = (item.word || "").trim();
-          const reading = (item.reading || "").trim();
-          const romaji = (item.romaji || "").trim();
-          const etymology = (item.etymology || "").trim();
-
-          // If word already contains full-width space parts, avoid duplicating
-          if (head.includes("　")) {
-            return etymology && !head.includes("語源:") ? `${head}　${etymology}` : head;
-          }
-
-          const parts = [head];
-          if (reading) parts.push(reading);
-          if (romaji) parts.push(romaji);
-          if (etymology) {
-            parts.push(etymology.startsWith("語源:") ? etymology : `語源: ${etymology}`);
-          }
-          return parts.join("　");
-        },
+        inputLabelHtml: "輸入今天要學習的日文單字（可用逗號或換行分隔；可寫上羅馬拼音與語源，如 <code>ガス gasu 語源: 英文gas</code>）",
+        inputPlaceholder: "例如：悩む, ガス gasu 語源: 英文gas, 考える",
+        sampleSpeakText: "毎朝温かいコーヒーを飲みます。",
         getSpeakableWord(item) {
-          // Only speak the target Japanese word itself (e.g. 悩む or コーヒー), never romaji or sentences
           const raw = String(item.word || "").trim();
           const firstSeg = raw.split(/[\s　(（]/)[0].trim();
           return firstSeg;
+        },
+        normalizeEtymology(rawEty) {
+          const t = String(rawEty || "").trim();
+          if (!t) return "";
+          return t.startsWith("語源:") || t.startsWith("語源：") ? t.replace(/^語源：/, "語源: ") : `語源: ${t}`;
+        },
+        renderWordHeaderHtml(item, idx, esc) {
+          const headWord = esc(this.getSpeakableWord(item));
+          const isKata = isKatakanaOnly(this.getSpeakableWord(item));
+          const reading = !isKata && item.reading ? `<span class="jp-chip">${esc(item.reading)}</span>` : "";
+          const romaji = item.romaji ? `<span class="jp-chip romaji">${esc(item.romaji)}</span>` : "";
+          const etyText = this.normalizeEtymology(item.etymology);
+          const etymology = etyText ? `<span class="jp-chip etymology">${esc(etyText)}</span>` : "";
+          const posBadge = item.pos ? `<span class="badge">${esc(item.pos)}</span>` : "";
+
+          return `
+            <div>
+              <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+                <span class="word-term">${idx + 1}. ${headWord}</span>
+                ${posBadge}
+                <strong>${esc(item.meaningZh)}</strong>
+              </div>
+              <div class="jp-meta-strip">
+                ${reading}
+                ${romaji}
+                ${etymology}
+              </div>
+            </div>
+          `;
         },
         buildVocabPrompt(rawWords) {
           const listStr = rawWords.map((w) => w.word).join("、");
           return [
             "你是專業日語教學與詞彙設計專家。請針對以下日文單字生成學習資料，嚴格遵守規則：",
             `單字清單：${listStr}`,
-            "1. 每個單字提供：word（日文詞彙，如 悩む 或 コーヒー）、reading（假名讀音，如 なやむ；若本身為片假名外來語可留空或填假名）、romaji（羅馬拼音，如 nayamu 或 kōhī）、etymology（若為外來語或有明顯語源，填寫如「語源: coffee (英文)」，否則可留空）、pos（詞性）與 meaningZh（繁體中文核心意思）。",
-            "2. 每個單字提供 1 句「情境式例句」illustrative（en 放日文例句，zh 放繁體中文翻譯），以及 2 個「情境速記短句」phrases（每個包含 en 日文短句與 zh 繁體中文翻譯）。",
-            "3. 無論情境式例句或情境速記短句，都必須提供足以推論單字語意的 context，並盡量融入最常用搭配詞。",
-            "4. 例句與短句的輔助詞彙請盡量使用淺易基礎日語（JLPT N5-N4 程度）。",
-            "5. 請以純 JSON 格式輸出，結構如下：",
-            '{"words":[{"word":"悩む","reading":"なやむ","romaji":"nayamu","etymology":"","pos":"動1","meaningZh":"煩惱、苦惱","illustrative":{"en":"将来の仕事についてずっと悩んでいます。","zh":"我一直為了將來的工作而煩惱。"},"phrases":[{"en":"進路に深く悩む","zh":"為升學或出路深深煩惱"},{"en":"一人で悩まないで","zh":"不要一個人煩惱"}]}]}'
+            "1. 每個單字提供：",
+            "   - word：日文目標詞彙本身（如 悩む 或 ガス，不要把羅馬拼音或語源塞進 word）",
+            "   - reading：平假名讀音（若 word 本身是片假名外來語如 ガス，請留空字串 \"\"，不要用平假名標示片假名）",
+            "   - romaji：羅馬拼音（如 nayamu 或 gasu）",
+            "   - etymology：若有語源請填寫如 \"語源: 英文gas\"，無則留空字串 \"\"",
+            "   - pos：詞性（如 動1、名、形動）",
+            "   - meaningZh：繁體中文核心意思",
+            "2. 每個單字提供 1 句「情境式例句」illustrative（en 日文例句，zh 繁體中文翻譯），以及 2 個「情境速記短句」phrases（每個包含 en 日文短句與 zh 繁體中文翻譯）。",
+            "3. 例句與速記短句需有足夠語境可推論字義、融入常用搭配詞，並盡量使用淺易基礎日語（JLPT N5-N4）。",
+            "4. 請只輸出合法 JSON（不可有換行未逸出或尾隨逗號，字串內如需引號請用「」或「』」）：",
+            '{"words":[{"word":"ガス","reading":"","romaji":"gasu","etymology":"語源: 英文gas","pos":"名","meaningZh":"瓦斯；氣體","illustrative":{"en":"料理を作る前にガスの火を確認します。","zh":"做菜前會先確認瓦斯的火。"},"phrases":[{"en":"ガス代を払う","zh":"繳納瓦斯費"},{"en":"ガスのにおいがする","zh":"聞到瓦斯的味道"}]}]}'
           ].join("\n");
         },
         buildPassagePrompt(words, level, genre, groupIndex, totalGroups) {
@@ -1041,7 +1088,7 @@
             `文章類型：${genre}`,
             groupNote,
             "請提供日文標題 title 與約 180-300 字的日文文章內容 content，並附上簡短繁體中文大意 summaryZh。",
-            "請以純 JSON 格式輸出：",
+            "請只輸出合法 JSON：",
             '{"title":"...","content":"...","summaryZh":"..."}'
           ].join("\n");
         },
@@ -1053,16 +1100,16 @@
             : `單字共 ${rawWords.length} 個，生成 1 篇短文。`;
 
           return [
-            "請一次為我生成以下日文單字卡與閱讀文章，嚴格以 JSON 格式回覆：",
+            "請一次為我生成以下日文單字卡與閱讀文章，嚴格以合法 JSON 格式回覆：",
             `單字清單：${listStr}`,
             `閱讀文章程度：${level}，文章類型：${genre}`,
             groupDesc,
             "規則：",
-            "- 每個單字包含 word, reading, romaji, etymology（如 語源: coffee (英文)）, pos, meaningZh，以及 1 則「情境式例句」illustrative (en 日文, zh 中文) 與 2 則「情境速記短句」phrases (en 日文, zh 中文)。",
-            "- 例句與速記短句需有明確語境可推論字義、融入常用搭配詞，並以淺易基礎日語撰寫。",
+            "- 片假名詞彙（如 ガス）不要用平假名標示 reading，只需提供 word、romaji 與 etymology（如 語源: 英文gas）。",
+            "- 每個單字包含 1 則「情境式例句」illustrative (en 日文, zh 中文) 與 2 則「情境速記短句」phrases (en 日文, zh 中文)。",
             "- passages 陣列依上述分組產生對應文章（每篇含 groupIndex, title, content, summaryZh）。",
             "JSON 格式範例：",
-            '{"words":[{"word":"コーヒー","reading":"","romaji":"kōhī","etymology":"語源: coffee (英文)","pos":"名","meaningZh":"咖啡","illustrative":{"en":"毎朝温かいコーヒーを飲みます。","zh":"我每天早上喝熱咖啡。"},"phrases":[{"en":"ブラックコーヒーを注文する","zh":"點黑咖啡"},{"en":"コーヒーが冷める","zh":"咖啡涼了"}]}],"passages":[{"groupIndex":1,"title":"...","content":"...","summaryZh":"..."}]}'
+            '{"words":[{"word":"ガス","reading":"","romaji":"gasu","etymology":"語源: 英文gas","pos":"名","meaningZh":"瓦斯；氣體","illustrative":{"en":"料理を作る前にガスの火を確認します。","zh":"做菜前會先確認瓦斯的火。"},"phrases":[{"en":"ガス代を払う","zh":"繳納瓦斯費"},{"en":"ガスのにおいがする","zh":"聞到瓦斯的味道"}]}],"passages":[{"groupIndex":1,"title":"...","content":"...","summaryZh":"..."}]}'
           ].join("\n");
         }
       }
@@ -1275,7 +1322,6 @@
 
     const AiPromptService = {
       parseRawWords(rawText) {
-        // Split on newlines or commas/semicolons outside parentheses
         const items = [];
         let buf = "";
         let parenDepth = 0;
@@ -1311,13 +1357,23 @@
       extractJsonObject(text) {
         const raw = String(text || "").trim();
         const fenceMatch = raw.match(/```(?:json)?\s*([\s\S]*?)```/i);
-        const candidate = fenceMatch ? fenceMatch[1].trim() : raw;
+        let candidate = fenceMatch ? fenceMatch[1].trim() : raw;
         const firstBrace = candidate.indexOf("{");
         const lastBrace = candidate.lastIndexOf("}");
         if (firstBrace === -1 || lastBrace === -1) {
           throw new Error("找不到有效的 JSON 結構");
         }
-        return JSON.parse(candidate.slice(firstBrace, lastBrace + 1));
+        candidate = candidate.slice(firstBrace, lastBrace + 1);
+
+        try {
+          return JSON.parse(candidate);
+        } catch (_) {
+          // Repair common LLM JSON issues: trailing commas & raw control chars inside strings
+          const cleaned = candidate
+            .replace(/,\s*([}\]])/g, "$1")
+            .replace(/[\u0000-\u001F]+/g, " ");
+          return JSON.parse(cleaned);
+        }
       },
 
       async callGemini(promptText) {
@@ -1333,7 +1389,7 @@
           body: JSON.stringify({
             contents: [{ role: "user", parts: [{ text: promptText }] }],
             generationConfig: {
-              temperature: 0.5,
+              temperature: 0.45,
               responseMimeType: "application/json"
             }
           })
@@ -1468,10 +1524,12 @@
           dueAt: Date.now(),
           ease: 2.5
         };
+        const rawWord = String(item.word || "").trim();
+        const isKata = isKatakanaOnly(rawWord.split(/[\s　(（]/)[0]);
         return {
           ...item,
-          word: item.word || "",
-          reading: item.reading || "",
+          word: rawWord,
+          reading: isKata ? "" : (item.reading || ""),
           romaji: item.romaji || "",
           etymology: item.etymology || "",
           pos: item.pos || "",
@@ -1533,7 +1591,7 @@
 
       loadLocalSettings() {
         try {
-          const saved = JSON.parse(localStorage.getItem("lexiflow_settings_v2") || "null");
+          const saved = JSON.parse(localStorage.getItem("lexiflow_settings_v3") || "null");
           if (saved) {
             AppState.settings = {
               ...AppState.settings,
@@ -1552,7 +1610,7 @@
       },
 
       persistSettings() {
-        localStorage.setItem("lexiflow_settings_v2", JSON.stringify(AppState.settings));
+        localStorage.setItem("lexiflow_settings_v3", JSON.stringify(AppState.settings));
       },
 
       refreshSpeakerButtons() {
@@ -1673,7 +1731,7 @@
         document.getElementById("dailyScheduleList").innerHTML = `
           <div class="word-card">
             <strong>1. 新單字輸入（約 25% 單字時段）</strong>
-            <div class="muted">認識拼寫/假名、情境式例句與 2 則情境速記短句，搭配發音與畫面想像。</div>
+            <div class="muted">認識拼寫/假名/羅馬拼音、情境式例句與 2 則情境速記短句，搭配發音與畫面想像。</div>
           </div>
           <div class="word-card">
             <strong>2. 間隔重複複習（約 75% 單字時段）</strong>
@@ -1718,30 +1776,18 @@
         }
 
         const adapter = getActiveAdapter();
-        const isJa = adapter.code === "ja";
 
         container.innerHTML = words.map((w, idx) => {
           const item = QuizSrsEngine.normalizeWord(w);
-          const displayTitle = adapter.formatDisplayWord(item);
           const speakWord = adapter.getSpeakableWord(item);
           const phrase1 = item.phrases[0] || { en: "", zh: "" };
           const phrase2 = item.phrases[1] || { en: "", zh: "" };
-
-          // In Japanese mode, TTS only speaks the target word (e.g. 悩む / コーヒー)
-          const exSpeak = isJa ? speakWord : item.illustrative.en;
-          const p1Speak = isJa ? speakWord : phrase1.en;
-          const p2Speak = isJa ? speakWord : phrase2.en;
+          const headerHtml = adapter.renderWordHeaderHtml(item, idx, (s) => this.escapeHtml(s));
 
           return `
             <div class="word-card">
               <div class="word-head">
-                <div>
-                  <div class="word-term">${idx + 1}. ${this.escapeHtml(displayTitle)}</div>
-                  <div style="margin-top: 0.25rem;">
-                    ${item.pos ? `<span class="badge">${this.escapeHtml(item.pos)}</span>` : ""}
-                    <strong style="margin-left: 0.35rem;">${this.escapeHtml(item.meaningZh)}</strong>
-                  </div>
-                </div>
+                ${headerHtml}
                 <div style="display: flex; gap: 0.35rem; align-items: center;">
                   <button type="button" class="tts-btn" data-base-label="🔊 單字" data-speak-text="${this.escapeHtml(speakWord)}">🔊 單字</button>
                 </div>
@@ -1753,7 +1799,7 @@
                   <div class="sentence-en">${this.highlightWord(item.illustrative.en, speakWord)}</div>
                   <div class="sentence-zh">${this.escapeHtml(item.illustrative.zh)}</div>
                 </div>
-                <button type="button" class="btn-ghost tts-btn" data-base-label="🔊" data-speak-text="${this.escapeHtml(exSpeak)}">🔊</button>
+                <button type="button" class="btn-ghost tts-btn" data-base-label="🔊" data-speak-text="${this.escapeHtml(item.illustrative.en)}">🔊</button>
               </div>
 
               <div class="sentence-row phrase-row">
@@ -1762,7 +1808,7 @@
                   <div class="sentence-en">${this.highlightWord(phrase1.en, speakWord)}</div>
                   <div class="sentence-zh">${this.escapeHtml(phrase1.zh)}</div>
                 </div>
-                <button type="button" class="btn-ghost tts-btn" data-base-label="🔊" data-speak-text="${this.escapeHtml(p1Speak)}">🔊</button>
+                <button type="button" class="btn-ghost tts-btn" data-base-label="🔊" data-speak-text="${this.escapeHtml(phrase1.en)}">🔊</button>
               </div>
 
               <div class="sentence-row phrase-row">
@@ -1771,7 +1817,7 @@
                   <div class="sentence-en">${this.highlightWord(phrase2.en, speakWord)}</div>
                   <div class="sentence-zh">${this.escapeHtml(phrase2.zh)}</div>
                 </div>
-                <button type="button" class="btn-ghost tts-btn" data-base-label="🔊" data-speak-text="${this.escapeHtml(p2Speak)}">🔊</button>
+                <button type="button" class="btn-ghost tts-btn" data-base-label="🔊" data-speak-text="${this.escapeHtml(phrase2.en)}">🔊</button>
               </div>
             </div>
           `;
@@ -1823,11 +1869,6 @@
 
           let bodyHtml = this.escapeHtml(p.content || "");
           for (const w of targetWords) {
-            bodyHtml = this.highlightWord(p.content || "", w);
-          }
-          // Re-apply highlight across all target words cleanly
-          bodyHtml = this.escapeHtml(p.content || "");
-          for (const w of targetWords) {
             const isAscii = /^[A-Za-z0-9\s'-]+$/.test(w);
             const escW = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
             const re = isAscii
@@ -1836,8 +1877,7 @@
             bodyHtml = bodyHtml.replace(re, '<mark class="vocab-hit">$1</mark>');
           }
 
-          // In Japanese mode, TTS only acts on the target words; in English mode, speaks title + content
-          const speakPayload = isJa ? targetWords.join("、") : `${p.title || ""}. ${p.content || ""}`;
+          const speakPayload = `${p.title || ""}。${p.content || ""}`;
 
           return `
             <div class="passage-group">
@@ -1848,7 +1888,7 @@
                   <span class="badge">${this.escapeHtml(p.genre)}</span>
                   <strong style="margin-left: 0.35rem; font-size: 1.05rem;">${this.escapeHtml(p.title || "")}</strong>
                 </div>
-                <button type="button" class="tts-btn" data-base-label="🔊 朗讀" data-speak-text="${this.escapeHtml(speakPayload)}">🔊 朗讀</button>
+                <button type="button" class="tts-btn" data-base-label="🔊 朗讀文章" data-speak-text="${this.escapeHtml(speakPayload)}">🔊 朗讀文章</button>
               </div>
               <div class="muted">本組目標單字：${this.escapeHtml(targetWords.join(isJa ? "、" : ", "))}</div>
               <div class="passage-body">${bodyHtml}</div>
@@ -1879,7 +1919,6 @@
         const adapter = getActiveAdapter();
         const current = QuizSrsEngine.normalizeWord(qState.queue[qState.currentIndex]);
         const speakWord = adapter.getSpeakableWord(current);
-        const displayWord = adapter.formatDisplayWord(current);
         const allWords = AppState.session.words.map(QuizSrsEngine.normalizeWord);
 
         const distractors = allWords
@@ -1924,7 +1963,7 @@
           promptHtml = `
             <div class="muted">看目標字選中文翻譯</div>
             <h3 style="margin: 0.5rem 0; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-              <span>${this.escapeHtml(displayWord)}</span>
+              <span>${this.escapeHtml(speakWord)}</span>
               <button type="button" class="tts-btn" data-base-label="🔊" data-speak-text="${this.escapeHtml(speakWord)}">🔊</button>
             </h3>
           `;
@@ -1954,7 +1993,7 @@
           promptHtml = `
             <div class="muted">AI 生成評分（看目標字填寫中文翻譯）</div>
             <h3 style="margin: 0.5rem 0; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-              <span>${this.escapeHtml(displayWord)}</span>
+              <span>${this.escapeHtml(speakWord)}</span>
               <button type="button" class="tts-btn" data-base-label="🔊" data-speak-text="${this.escapeHtml(speakWord)}">🔊</button>
             </h3>
           `;
@@ -2036,7 +2075,6 @@
           if (btn) this.switchTab(btn.dataset.tab);
         });
 
-        // Global speaker buttons (any .tts-btn)
         document.addEventListener("click", (e) => {
           const ttsBtn = e.target.closest("button.tts-btn");
           if (!ttsBtn) return;
@@ -2048,7 +2086,6 @@
           TtsEngine.speakOrStop(text);
         });
 
-        // Settings Drawer
         const backdrop = document.getElementById("settingsDrawerBackdrop");
         document.getElementById("openSettingsBtn").addEventListener("click", () => {
           this.syncSettingsInputs();
@@ -2133,7 +2170,6 @@
           this.toast("設定已儲存");
         });
 
-        // Plan inputs
         ["planDays", "planTargetWords", "planDailyMinutes", "planVocabRatio", "planManualCap"].forEach((id) => {
           document.getElementById(id).addEventListener("input", () => {
             AppState.settings.plan = {
@@ -2154,7 +2190,6 @@
           this.toast(`今日建議新字上限為 ${info.recommendedDailyNew} 字，請輸入單字開始生成`);
         });
 
-        // Vocab generation
         document.getElementById("generateVocabBtn").addEventListener("click", async () => {
           const rawList = AiPromptService.parseRawWords(document.getElementById("wordInputArea").value);
           if (rawList.length === 0) {
@@ -2281,7 +2316,6 @@
           this.switchTab("reading");
         });
 
-        // Reading controls
         document.getElementById("readingLevelSelect").addEventListener("change", (e) => {
           AppState.session.level = e.target.value;
         });
@@ -2349,7 +2383,6 @@
           this.toast("已重設已生成的文章組別");
         });
 
-        // Archive Save / Load / Delete
         const handleSave = async () => {
           if (!AppState.session.words || AppState.session.words.length === 0) {
             this.toast("目前沒有可儲存的單字內容");
@@ -2397,7 +2430,6 @@
           }
         });
 
-        // Quiz & SRS
         document.getElementById("startQuizBtn").addEventListener("click", () => {
           const words = AppState.session.words || [];
           if (words.length < 2) {
