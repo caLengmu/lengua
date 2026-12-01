@@ -1,0 +1,2191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexiFlow Studio — 單字與閱讀雙軌學習系統</title>
+  <style>
+    :root {
+      --font-scale: 1;
+      --bg-app: #f7f4ed;
+      --bg-surface: #fffdf9;
+      --bg-subtle: #efeae0;
+      --bg-accent-soft: #e6f0ec;
+      --text-main: #1f2421;
+      --text-muted: #5c645f;
+      --accent: #1d6f5c;
+      --accent-hover: #155546;
+      --accent-contrast: #ffffff;
+      --border: #dfd8ca;
+      --highlight-bg: #fff1b8;
+      --highlight-text: #1f2421;
+      --danger: #b83b3b;
+      --success: #1e7a4c;
+      --shadow: 0 6px 24px rgba(31, 36, 33, 0.06);
+      --radius: 14px;
+      --radius-sm: 9px;
+    }
+
+    [data-theme="daylight"] {
+      --bg-app: #f4f6f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eaedf2;
+      --bg-accent-soft: #e3efff;
+      --text-main: #151922;
+      --text-muted: #525c70;
+      --accent: #1b5ec9;
+      --accent-hover: #14479b;
+      --accent-contrast: #ffffff;
+      --border: #d7dde8;
+      --highlight-bg: #dceaff;
+      --highlight-text: #0f2954;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #121619;
+      --bg-surface: #1a2024;
+      --bg-subtle: #232b30;
+      --bg-accent-soft: #1b332d;
+      --text-main: #e6ece9;
+      --text-muted: #9aa6a0;
+      --accent: #38a88d;
+      --accent-hover: #47bfa2;
+      --accent-contrast: #0d1512;
+      --border: #2c363c;
+      --highlight-bg: #3b3519;
+      --highlight-text: #ffe98a;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-font-size="small"] { --font-scale: 0.94; }
+    [data-font-size="medium"] { --font-scale: 1.06; }
+    [data-font-size="large"] { --font-scale: 1.22; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", sans-serif;
+      background: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.65;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.9rem;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--bg-subtle);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.btn-primary {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    button.btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    button.btn-ghost {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    button.btn-ghost:hover:not(:disabled) {
+      background: var(--bg-subtle);
+    }
+
+    button.btn-danger {
+      color: var(--danger);
+      border-color: rgba(184, 59, 59, 0.35);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.75rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    mark.vocab-hit {
+      background: var(--highlight-bg);
+      color: var(--highlight-text);
+      padding: 0.05rem 0.28rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .brand-sub { display: inline; }
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.5rem 1rem 0;
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      padding: 0.6rem 0.85rem;
+      white-space: nowrap;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: transparent;
+    }
+
+    .nav-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: var(--bg-accent-soft);
+      font-weight: 600;
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.1rem 1rem 3rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    label.field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin: 0.8rem 0;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-strip {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-box {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.8rem;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 0.15rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--bg-accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-warn {
+      background: rgba(184, 59, 59, 0.14);
+      color: var(--danger);
+    }
+
+    /* Word Cards */
+    .word-card {
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      border-radius: var(--radius);
+      padding: 0.95rem 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .word-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .word-term {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .sentence-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.55rem 0.7rem;
+      background: var(--bg-surface);
+      border-radius: var(--radius-sm);
+      margin-top: 0.45rem;
+      border-left: 3px solid var(--accent);
+    }
+
+    .sentence-row.phrase-row {
+      border-left-color: #7c69ef;
+    }
+
+    .sentence-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .sentence-en {
+      font-weight: 500;
+    }
+
+    .sentence-zh {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.12rem;
+    }
+
+    /* Passage Box */
+    .passage-group {
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .passage-body {
+      white-space: pre-line;
+      margin-top: 0.6rem;
+    }
+
+    /* Archive List */
+    .archive-year-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0.8rem 0 0.4rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--accent);
+    }
+
+    .archive-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-app);
+      margin-bottom: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    /* Settings Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: min(440px, 100vw);
+      height: 100%;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border);
+      padding: 1.15rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text-main);
+      color: var(--bg-surface);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 90;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      padding: 0.7rem 0.85rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .quiz-option.correct {
+      background: rgba(30, 122, 76, 0.16);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .quiz-option.wrong {
+      background: rgba(184, 59, 59, 0.16);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    details.guide-box {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.8rem;
+      font-size: 0.86rem;
+    }
+
+    details.guide-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    pre.prompt-box {
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .status-line {
+      font-size: 0.88rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      margin-top: 0.6rem;
+    }
+  </style>
+</head>
+<body data-theme="warm" data-font-size="medium">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-title">LexiFlow Studio</span>
+        <span class="brand-sub">單字記憶 × 情境脈絡 × 閱讀理解 × 間隔複習</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="ttsToggleBtn" class="btn-ghost" title="切換語音朗讀開關">🔊 語音開</button>
+        <button id="openSettingsBtn" class="btn-primary">⚙️ 設定</button>
+      </div>
+    </div>
+    <nav class="nav-bar" id="navBar">
+      <button class="nav-tab active" data-tab="plan">1. 讀書計畫</button>
+      <button class="nav-tab" data-tab="vocab">2. 單字與例句</button>
+      <button class="nav-tab" data-tab="reading">3. 分組閱讀</button>
+      <button class="nav-tab" data-tab="quiz">4. 測驗與複習</button>
+      <button class="nav-tab" data-tab="archive">5. 存檔庫</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: PLAN -->
+    <section id="tab-plan" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">讀書計畫與每日上限推算</h2>
+            <span class="badge" id="planStatusBadge">已自動推算</span>
+          </div>
+          <p class="muted">考量遺忘曲線、間隔複習與閱讀內化時間，預設保留最後 15% 天數作為純複習緩衝，並將每日時間分配於單字記憶/複習與閱讀理解。</p>
+
+          <div class="form-grid form-grid-3">
+            <label class="field">
+              考試/目標準備天數
+              <input type="number" id="planDays" min="7" max="365" value="60" />
+            </label>
+            <label class="field">
+              預期增加單字量
+              <input type="number" id="planTargetWords" min="20" max="10000" value="1200" />
+            </label>
+            <label class="field">
+              每天可用讀書時間（分鐘）
+              <input type="number" id="planDailyMinutes" min="15" max="600" value="90" />
+            </label>
+          </div>
+
+          <div class="form-grid form-grid-2" style="margin-top: 0.75rem;">
+            <label class="field">
+              單字＋複習時間佔比（%）
+              <input type="number" id="planVocabRatio" min="20" max="85" value="60" />
+            </label>
+            <label class="field">
+              手動作息調整：每日新字上限（0 = 自動依時間計算）
+              <input type="number" id="planManualCap" min="0" max="200" value="0" />
+            </label>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <div class="kpi-label">建議每日新字上限</div>
+              <div class="kpi-value" id="kpiDailyNew">24 字</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">每日單字＋複習時間</div>
+              <div class="kpi-value" id="kpiVocabMin">54 分</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">每日閱讀鍛鍊時間</div>
+              <div class="kpi-value" id="kpiReadMin">36 分</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">期限內預估可掌握</div>
+              <div class="kpi-value" id="kpiProjectedTotal">1,224 字</div>
+            </div>
+          </div>
+
+          <div id="planAdviceBox" class="status-line"></div>
+
+          <div style="margin-top: 0.9rem; display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <button id="applyPlanToVocabBtn" class="btn-primary">將每日新字建議帶入單字輸入 →</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">每日學習節奏建議</h2>
+            <span class="badge" id="dueReviewBadge">今日待複習：0 字</span>
+          </div>
+          <div id="dailyScheduleList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VOCAB & EXAMPLES -->
+    <section id="tab-vocab" class="tab-panel" style="display: none;">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">輸入今日單字並生成「情境式例句」與「情境速記短句」</h2>
+          <span class="badge" id="modeBadge">模式：個人 API</span>
+        </div>
+
+        <label class="field">
+          輸入今天要學習的英文單字（可用逗號、換行或空白分隔；可順便寫上詞性如 <code>delicate (adj.)</code>）
+          <textarea id="wordInputArea" rows="4" placeholder="例如：delicate (adj.), resilient, ambiguous, alleviate, scrutinize"></textarea>
+        </label>
+
+        <div style="margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center;">
+          <button id="generateVocabBtn" class="btn-primary">✨ 生成單字例句與短句</button>
+          <button id="saveArchiveBtn">💾 存入 IndexedDB</button>
+          <button id="goReadingBtn">📖 前往生成閱讀素材 →</button>
+        </div>
+
+        <div id="vocabProgressStatus" class="status-line" style="display: none;"></div>
+
+        <!-- No-API Helper Panel -->
+        <div id="manualPromptPanel" style="display: none; margin-top: 1rem;">
+          <div class="card-header">
+            <h3 class="card-title" style="font-size: 1rem;">免 API 流程：複製指令至 Gemini → 貼回載入</h3>
+          </div>
+          <p class="muted">1. 點擊下方「複製指令」並貼到 Gemini 網頁版執行；2. 將 Gemini 回覆的內容完整複製，貼入下方框內並點擊「解析並載入」。</p>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+            <button id="buildCombinedPromptBtn">📋 生成單字＋文章完整指令</button>
+            <button id="copyPromptBtn">📄 複製指令</button>
+          </div>
+          <pre id="generatedPromptText" class="prompt-box">尚未生成指令，請先輸入單字並點擊「生成單字＋文章完整指令」。</pre>
+          <label class="field" style="margin-top: 0.65rem;">
+            貼上 Gemini 回覆內容（支援 JSON 或含說明文字的回覆）
+            <textarea id="pasteResponseArea" rows="5" placeholder='將 Gemini 產出的 JSON 內容貼在這裡...'></textarea>
+          </label>
+          <div style="margin-top: 0.55rem;">
+            <button id="parsePastedBtn" class="btn-primary">✅ 解析並載入學習內容</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="vocabResultsContainer"></div>
+    </section>
+
+    <!-- TAB 3: READING -->
+    <section id="tab-reading" class="tab-panel" style="display: none;">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">分組閱讀素材生成器（逐組依序生成）</h2>
+          <span class="badge" id="groupSummaryBadge">目前單字：0 個</span>
+        </div>
+
+        <div class="form-grid form-grid-2">
+          <label class="field">
+            1. 學習者程度
+            <select id="readingLevelSelect">
+              <option value="A1">A1 (入門)</option>
+              <option value="A2" selected>A2 (初級)</option>
+              <option value="B1">B1 (中級)</option>
+              <option value="B2">B2 (中高級)</option>
+              <option value="C1">C1 (高級)</option>
+            </select>
+          </label>
+          <label class="field">
+            3. 文章類型
+            <select id="readingGenreSelect">
+              <option value="故事">故事</option>
+              <option value="說明文">說明文</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="groupPreviewBox" class="status-line"></div>
+
+        <div style="margin-top: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.55rem;">
+          <button id="generateNextGroupBtn" class="btn-primary">📝 生成下一組文章</button>
+          <button id="resetGroupsBtn" class="btn-danger">↺ 重設已生成文章</button>
+          <button id="saveArchiveFromReadingBtn">💾 儲存整份進度至 IndexedDB</button>
+        </div>
+
+        <div id="readingStatusLine" class="status-line" style="display: none;"></div>
+      </div>
+
+      <div id="passagesContainer"></div>
+    </section>
+
+    <!-- TAB 4: QUIZ & SRS -->
+    <section id="tab-quiz" class="tab-panel" style="display: none;">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">測驗模式與間隔重複（SRS）複習</h2>
+          <span class="badge" id="quizStatsBadge">已掌握：0 / 0</span>
+        </div>
+
+        <div class="form-grid form-grid-2">
+          <label class="field">
+            測驗模式
+            <select id="quizModeSelect">
+              <option value="cloze">1. 情境填空（例句及短句隨機選一）</option>
+              <option value="en2zh">2. 看英文選中文翻譯</option>
+              <option value="zh2en">3. 看中文翻譯選英文</option>
+              <option value="ai_write">4. AI 生成（看英文單字填寫中文翻譯，需 API）</option>
+            </select>
+          </label>
+          <label class="field">
+            題庫範圍
+            <select id="quizScopeSelect">
+              <option value="due_first">優先複習到期單字（間隔重複）</option>
+              <option value="all">全部已生成單字</option>
+            </select>
+          </label>
+        </div>
+
+        <div style="margin-top: 0.8rem; display: flex; gap: 0.55rem; flex-wrap: wrap;">
+          <button id="startQuizBtn" class="btn-primary">🎯 開始本輪測驗</button>
+        </div>
+      </div>
+
+      <div id="quizStageCard" class="card" style="display: none;"></div>
+    </section>
+
+    <!-- TAB 5: ARCHIVE -->
+    <section id="tab-archive" class="tab-panel" style="display: none;">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">IndexedDB 學習存檔庫</h2>
+          <button id="quickSaveCurrentBtn" class="btn-primary">💾 儲存目前進度</button>
+        </div>
+        <p class="muted">檔名格式：年份群組下顯示 <code>MM/DD 首字... (Nx)</code>，載入後可繼續閱讀、測驗或更新單字與文章。</p>
+        <div id="archiveListContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SETTINGS DRAWER -->
+  <div id="settingsDrawerBackdrop" class="drawer-backdrop" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-label="系統設定">
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <h2 class="card-title">系統設定</h2>
+        <button id="closeSettingsBtn" class="btn-ghost">✕ 關閉</button>
+      </div>
+
+      <div class="field">
+        生成方式
+        <div class="seg-group" style="grid-template-columns: 1fr 1fr;">
+          <button type="button" class="seg-btn active" data-gen-mode="api">個人 API</button>
+          <button type="button" class="seg-btn" data-gen-mode="manual">免 API（複製指令）</button>
+        </div>
+      </div>
+
+      <div id="apiSettingsBlock" class="form-grid">
+        <label class="field">
+          Google Gemini API Key
+          <input type="password" id="apiKeyInput" placeholder="貼上 AIza... 金鑰（僅存於本機）" />
+        </label>
+        <label class="field">
+          模型名稱（預設 gemini-3.5-flash-lite，可自行更新）
+          <input type="text" id="apiModelInput" value="gemini-3.5-flash-lite" />
+        </label>
+        <details class="guide-box">
+          <summary>如何在 Google AI Studio 取得 API Key？</summary>
+          <ol style="padding-left: 1.2rem; margin: 0.5rem 0 0;">
+            <li>前往 <strong>Google AI Studio</strong>（aistudio.google.com）並登入 Google 帳號。</li>
+            <li>點擊左側或右上角的 <strong>Get API key</strong>。</li>
+            <li>選擇 <strong>Create API key</strong> 並建立或選取專案。</li>
+            <li>複製產生的金鑰，貼入上方「Google Gemini API Key」欄位即可。</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="field">
+        字體大小（優先考量手機閱讀舒適度）
+        <div class="seg-group">
+          <button type="button" class="seg-btn" data-font="small">適中</button>
+          <button type="button" class="seg-btn active" data-font="medium">放大</button>
+          <button type="button" class="seg-btn" data-font="large">特大</button>
+        </div>
+      </div>
+
+      <div class="field">
+        介面配色模式
+        <div class="seg-group">
+          <button type="button" class="seg-btn active" data-theme-val="warm">暖紙護眼</button>
+          <button type="button" class="seg-btn" data-theme-val="daylight">純淨日間</button>
+          <button type="button" class="seg-btn" data-theme-val="dark">深色護眼</button>
+        </div>
+      </div>
+
+      <div class="field">
+        TTS 語音設定（預設 en-US，相容 Android / iOS）
+        <div style="display: flex; align-items: center; gap: 0.7rem;">
+          <span class="muted" style="min-width: 78px;">語速：<strong id="rateValueLabel">1.00x</strong></span>
+          <input type="range" id="ttsRateRange" min="0.6" max="1.4" step="0.05" value="1" />
+        </div>
+        <button type="button" id="testTtsBtn" style="margin-top: 0.4rem;">🔊 測試 en-US 發音</button>
+      </div>
+
+      <button type="button" id="saveSettingsBtn" class="btn-primary">儲存設定</button>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /**
+     * LexiFlow Studio - Modular Frontend Architecture
+     * Modules:
+     * 1. AppState & Storage (Settings + Active Session + SRS)
+     * 2. PlannerEngine (Study schedule & daily cap calculator)
+     * 3. GroupingEngine (10-word chunking with remainder starting at Group 1)
+     * 4. TtsEngine (Android/iOS compatible en-US speechSynthesis + mute toggle)
+     * 5. AiPromptService (2-step API generation & Manual Gemini prompt builder/parser)
+     * 6. IndexedDbStore (Archive management with YYYY and MM/DD word... (Nx) format)
+     * 7. QuizSrsEngine (4 quiz modes + spaced repetition intervals)
+     * 8. UiController (RWD rendering, settings drawer, event wiring)
+     */
+
+    const SRS_INTERVALS_DAYS = [1, 3, 7, 14, 30];
+
+    const AppState = {
+      settings: {
+        genMode: "api", // 'api' | 'manual'
+        apiKey: "",
+        model: "gemini-3.5-flash-lite",
+        fontSize: "medium", // 'small' | 'medium' | 'large'
+        theme: "warm", // 'warm' | 'daylight' | 'dark'
+        ttsEnabled: true,
+        ttsRate: 1.0,
+        plan: {
+          days: 60,
+          targetWords: 1200,
+          dailyMinutes: 90,
+          vocabRatio: 60,
+          manualCap: 0
+        }
+      },
+      session: {
+        id: null,
+        createdAt: Date.now(),
+        level: "A2",
+        genre: "故事",
+        words: [], // { word, pos, meaningZh, illustrative: { en, zh }, phrases: [{ en, zh }, { en, zh }], srs: { reps, intervalDays, dueAt, ease } }
+        passages: [] // { groupIndex, wordList, level, genre, title, content }
+      },
+      quiz: {
+        active: false,
+        mode: "cloze",
+        queue: [],
+        currentIndex: 0,
+        score: 0,
+        answered: false,
+        selectedChoice: null,
+        aiFeedback: ""
+      }
+    };
+
+    const PlannerEngine = {
+      calculate(plan) {
+        const days = Math.max(7, Number(plan.days) || 60);
+        const targetWords = Math.max(10, Number(plan.targetWords) || 1200);
+        const dailyMinutes = Math.max(15, Number(plan.dailyMinutes) || 90);
+        const vocabRatio = Math.min(85, Math.max(20, Number(plan.vocabRatio) || 60));
+        const readRatio = 100 - vocabRatio;
+
+        const effectiveDays = Math.max(5, Math.round(days * 0.85));
+        const bufferDays = days - effectiveDays;
+        const vocabMinutes = Math.round(dailyMinutes * (vocabRatio / 100));
+        const readMinutes = Math.max(5, dailyMinutes - vocabMinutes);
+
+        // ~2 minutes amortized per new word including spaced reviews
+        const timeImpliedDailyNew = Math.max(5, Math.floor(vocabMinutes / 2));
+        const goalImpliedDailyNew = Math.max(5, Math.ceil(targetWords / effectiveDays));
+
+        const manualCap = Number(plan.manualCap) || 0;
+        const recommendedDailyNew = manualCap > 0
+          ? manualCap
+          : Math.min(timeImpliedDailyNew, goalImpliedDailyNew);
+
+        const projectedTotal = recommendedDailyNew * effectiveDays;
+        const overloaded = recommendedDailyNew > 80;
+        const shortfall = projectedTotal < targetWords;
+
+        return {
+          days,
+          effectiveDays,
+          bufferDays,
+          targetWords,
+          dailyMinutes,
+          vocabMinutes,
+          readMinutes,
+          timeImpliedDailyNew,
+          goalImpliedDailyNew,
+          recommendedDailyNew,
+          projectedTotal,
+          overloaded,
+          shortfall
+        };
+      }
+    };
+
+    const GroupingEngine = {
+      splitIntoGroups(words) {
+        const list = Array.isArray(words) ? words : [];
+        const total = list.length;
+        if (total === 0) return [];
+        if (total <= 10) {
+          return [{ groupIndex: 1, words: list }];
+        }
+        const groupCount = Math.ceil(total / 10);
+        const baseSize = Math.floor(total / groupCount);
+        const remainder = total % groupCount;
+
+        const groups = [];
+        let cursor = 0;
+        for (let i = 0; i < groupCount; i++) {
+          const size = baseSize + (i < remainder ? 1 : 0);
+          groups.push({
+            groupIndex: i + 1,
+            words: list.slice(cursor, cursor + size)
+          });
+          cursor += size;
+        }
+        return groups;
+      }
+    };
+
+    const TtsEngine = {
+      voices: [],
+      init() {
+        if (!("speechSynthesis" in window)) return;
+        const loadVoices = () => {
+          this.voices = window.speechSynthesis.getVoices() || [];
+        };
+        loadVoices();
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      },
+      pickEnUsVoice() {
+        if (!this.voices || this.voices.length === 0) {
+          this.voices = window.speechSynthesis ? window.speechSynthesis.getVoices() || [] : [];
+        }
+        return (
+          this.voices.find((v) => /en[-_]US/i.test(v.lang)) ||
+          this.voices.find((v) => /^en/i.test(v.lang)) ||
+          null
+        );
+      },
+      speak(text) {
+        if (!AppState.settings.ttsEnabled) {
+          UiController.toast("語音目前為靜音狀態（🔇），可於右上角切換開啟");
+          return;
+        }
+        if (!("speechSynthesis" in window)) {
+          UiController.toast("此瀏覽器不支援語音合成");
+          return;
+        }
+        const clean = String(text || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+        if (!clean) return;
+
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(clean);
+          utter.lang = "en-US";
+          utter.rate = Number(AppState.settings.ttsRate) || 1.0;
+          const voice = this.pickEnUsVoice();
+          if (voice) utter.voice = voice;
+
+          // iOS/Android keep-alive & error guard
+          utter.onerror = () => {};
+          setTimeout(() => {
+            window.speechSynthesis.speak(utter);
+          }, 40);
+        } catch (err) {
+          UiController.toast("播放語音時發生狀況，請再試一次");
+        }
+      }
+    };
+
+    const AiPromptService = {
+      parseRawWords(rawText) {
+        const tokens = String(rawText || "")
+          .split(/[\n,，、;；]+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        const parsed = [];
+        const seen = new Set();
+        for (const item of tokens) {
+          const posMatch = item.match(/\(([^)]+)\)/);
+          const pos = posMatch ? posMatch[1].trim() : "";
+          const word = item.replace(/\([^)]*\)/g, "").trim();
+          const key = word.toLowerCase();
+          if (word && !seen.has(key)) {
+            seen.add(key);
+            parsed.push({ word, pos });
+          }
+        }
+        return parsed;
+      },
+
+      buildVocabPrompt(rawWords) {
+        const listStr = rawWords.map((w) => (w.pos ? `${w.word} (${w.pos})` : w.word)).join(", ");
+        return [
+          "你是專業英語教學與詞彙設計專家。請針對以下單字生成學習資料，嚴格遵守規則：",
+          `單字清單：${listStr}`,
+          "1. 每個單字提供詞性 pos 與繁體中文核心意思 meaningZh。",
+          "2. 每個單字提供 1 句「情境式例句」illustrative（包含 en 與 zh），以及 2 個「情境速記短句」phrases（每個包含 en 與 zh，長度精簡、高資訊密度）。",
+          "3. 無論情境式例句或情境速記短句，都必須提供足以推論單字語意的 context，並盡量融入最常用搭配詞（collocations）。",
+          "4. 例句與短句的輔助詞彙請盡量使用 CEFR A1-A2 程度單字。",
+          "5. 請以純 JSON 格式輸出（不要包多餘解釋），結構如下：",
+          '{"words":[{"word":"delicate","pos":"adj.","meaningZh":"精緻的；易碎的","illustrative":{"en":"This delicate vase breaks easily.","zh":"這個精緻的花瓶很容易碎。"},"phrases":[{"en":"a delicate vase that breaks easily","zh":"一個容易碎的精緻花瓶"},{"en":"a delicate balance in nature","zh":"大自然中微妙的平衡"}]}]}'
+        ].join("\n");
+      },
+
+      buildPassagePrompt(words, level, genre, groupIndex, totalGroups) {
+        const wordList = words.map((w) => w.word).join(", ");
+        const groupNote = totalGroups > 1
+          ? `這是第 ${groupIndex}/${totalGroups} 組文章，請自然融入本組指定的目標單字。`
+          : "請自然融入指定的目標單字。";
+        return [
+          "你是英語閱讀理解教材編寫專家。請根據以下條件撰寫一篇英文閱讀短文：",
+          `目標單字：${wordList}`,
+          `學習者程度：${level}`,
+          `文章類型：${genre}`,
+          groupNote,
+          "請提供吸睛的英文標題 title 與約 140-220 字的文章內容 content，並附上簡短中文大意 summaryZh。",
+          "請以純 JSON 格式輸出：",
+          '{"title":"...","content":"...","summaryZh":"..."}'
+        ].join("\n");
+      },
+
+      buildCombinedManualPrompt(rawWords, level, genre) {
+        const listStr = rawWords.map((w) => (w.pos ? `${w.word} (${w.pos})` : w.word)).join(", ");
+        const groups = GroupingEngine.splitIntoGroups(rawWords);
+        const groupDesc = groups.length > 1
+          ? `單字共 ${rawWords.length} 個，已依規則分為 ${groups.length} 組：${groups.map((g) => `第${g.groupIndex}組(${g.words.length}字): ${g.words.map((x) => x.word).join(", ")}`).join("；")}`
+          : `單字共 ${rawWords.length} 個，生成 1 篇短文。`;
+
+        return [
+          "請一次為我生成以下英文單字卡與閱讀文章，嚴格以 JSON 格式回覆：",
+          `單字清單：${listStr}`,
+          `閱讀文章程度：${level}，文章類型：${genre}`,
+          groupDesc,
+          "規則：",
+          "- 每個單字包含 1 則「情境式例句」illustrative (en, zh) 與 2 則「情境速記短句」phrases (en, zh)。",
+          "- 例句與速記短句需有明確語境可推論字義、融入常用搭配詞，並以 CEFR A1-A2 詞彙撰寫輔助字詞。",
+          "- passages 陣列依上述分組產生對應文章（每篇含 groupIndex, title, content, summaryZh）。",
+          "JSON 格式範例：",
+          '{"words":[{"word":"delicate","pos":"adj.","meaningZh":"精緻的；易碎的","illustrative":{"en":"This delicate vase breaks easily.","zh":"這個精緻的花瓶很容易碎。"},"phrases":[{"en":"a delicate vase that breaks easily","zh":"一個容易碎的精緻花瓶"},{"en":"a delicate balance in daily life","zh":"日常生活中微妙的平衡"}]}],"passages":[{"groupIndex":1,"title":"...","content":"...","summaryZh":"..."}]}'
+        ].join("\n");
+      },
+
+      extractJsonObject(text) {
+        const raw = String(text || "").trim();
+        const fenceMatch = raw.match(/```(?:json)?\s*([\s\S]*?)```/i);
+        const candidate = fenceMatch ? fenceMatch[1].trim() : raw;
+        const firstBrace = candidate.indexOf("{");
+        const lastBrace = candidate.lastIndexOf("}");
+        if (firstBrace === -1 || lastBrace === -1) {
+          throw new Error("找不到有效的 JSON 結構");
+        }
+        return JSON.parse(candidate.slice(firstBrace, lastBrace + 1));
+      },
+
+      async callGemini(promptText) {
+        const apiKey = (AppState.settings.apiKey || "").trim();
+        const model = (AppState.settings.model || "gemini-3.5-flash-lite").trim();
+        if (!apiKey) {
+          throw new Error("尚未設定 Gemini API Key，請先點選右上角「設定」輸入金鑰。");
+        }
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: promptText }] }],
+            generationConfig: {
+              temperature: 0.5,
+              responseMimeType: "application/json"
+            }
+          })
+        });
+        if (!resp.ok) {
+          const errText = await resp.text();
+          throw new Error(`API 請求失敗 (${resp.status})：${errText.slice(0, 180)}`);
+        }
+        const data = await resp.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        return this.extractJsonObject(text);
+      },
+
+      async gradeChineseTranslation(wordObj, userAnswer) {
+        const apiKey = (AppState.settings.apiKey || "").trim();
+        const model = (AppState.settings.model || "gemini-3.5-flash-lite").trim();
+        if (!apiKey) {
+          throw new Error("此模式需要設定 Gemini API Key");
+        }
+        const prompt = [
+          "你是嚴謹但友善的英語詞彙評分助教。請評估學習者對英文單字的中文翻譯是否正確或合理。",
+          `目標單字：${wordObj.word} (${wordObj.pos || "詞性未標"})`,
+          `參考中文釋義：${wordObj.meaningZh || ""}`,
+          `學習者作答：${userAnswer}`,
+          '請以 JSON 回覆：{"isCorrect": true或false, "score": 0到100整數, "feedback": "簡短繁體中文講解與建議"}'
+        ].join("\n");
+
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.2, responseMimeType: "application/json" }
+          })
+        });
+        if (!resp.ok) {
+          throw new Error(`AI 批改失敗 (${resp.status})`);
+        }
+        const data = await resp.json();
+        const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        return this.extractJsonObject(txt);
+      }
+    };
+
+    const IndexedDbStore = {
+      dbName: "LexiFlowStudioDB",
+      version: 1,
+      storeName: "sessions",
+      db: null,
+
+      open() {
+        return new Promise((resolve, reject) => {
+          if (this.db) return resolve(this.db);
+          const req = indexedDB.open(this.dbName, this.version);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(this.storeName)) {
+              db.createObjectStore(this.storeName, { keyPath: "id" });
+            }
+          };
+          req.onsuccess = (e) => {
+            this.db = e.target.result;
+            resolve(this.db);
+          };
+          req.onerror = () => reject(req.error);
+        });
+      },
+
+      formatLabel(record) {
+        const dt = new Date(record.createdAt || Date.now());
+        const year = String(dt.getFullYear());
+        const mm = String(dt.getMonth() + 1).padStart(2, "0");
+        const dd = String(dt.getDate()).padStart(2, "0");
+        const firstWord = (record.words && record.words[0] && record.words[0].word) || "empty";
+        const count = (record.words && record.words.length) || 0;
+        return {
+          year,
+          title: `${mm}/${dd} ${firstWord}... (${count}x)`
+        };
+      },
+
+      async saveCurrentSession() {
+        const db = await this.open();
+        if (!AppState.session.id) {
+          AppState.session.id = `session_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+          AppState.session.createdAt = Date.now();
+        }
+        const payload = JSON.parse(JSON.stringify(AppState.session));
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(this.storeName, "readwrite");
+          tx.objectStore(this.storeName).put(payload);
+          tx.oncomplete = () => resolve(payload);
+          tx.onerror = () => reject(tx.error);
+        });
+      },
+
+      async getAllSessions() {
+        const db = await this.open();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(this.storeName, "readonly");
+          const req = tx.objectStore(this.storeName).getAll();
+          req.onsuccess = () => {
+            const list = (req.result || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            resolve(list);
+          };
+          req.onerror = () => reject(req.error);
+        });
+      },
+
+      async deleteSession(id) {
+        const db = await this.open();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(this.storeName, "readwrite");
+          tx.objectStore(this.storeName).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+    };
+
+    const QuizSrsEngine = {
+      normalizeWord(item) {
+        const srs = item.srs || {
+          reps: 0,
+          intervalDays: 0,
+          dueAt: Date.now(),
+          ease: 2.5
+        };
+        return {
+          ...item,
+          pos: item.pos || "",
+          meaningZh: item.meaningZh || "",
+          illustrative: item.illustrative || { en: "", zh: "" },
+          phrases: Array.isArray(item.phrases) && item.phrases.length > 0
+            ? item.phrases
+            : [{ en: "", zh: "" }, { en: "", zh: "" }],
+          srs
+        };
+      },
+
+      updateSrs(wordObj, remembered) {
+        const srs = wordObj.srs || { reps: 0, intervalDays: 0, dueAt: Date.now(), ease: 2.5 };
+        if (remembered) {
+          const nextReps = srs.reps + 1;
+          const idx = Math.min(nextReps - 1, SRS_INTERVALS_DAYS.length - 1);
+          const intervalDays = SRS_INTERVALS_DAYS[idx];
+          srs.reps = nextReps;
+          srs.intervalDays = intervalDays;
+          srs.dueAt = Date.now() + intervalDays * 24 * 60 * 60 * 1000;
+          srs.ease = Math.min(3.0, Number((srs.ease + 0.1).toFixed(2)));
+        } else {
+          srs.reps = 0;
+          srs.intervalDays = 1;
+          srs.dueAt = Date.now() + 12 * 60 * 60 * 1000; // 12h re-check
+          srs.ease = Math.max(1.3, Number((srs.ease - 0.2).toFixed(2)));
+        }
+        wordObj.srs = srs;
+      },
+
+      getDueWords(words) {
+        const now = Date.now();
+        return words.filter((w) => (w.srs?.dueAt || 0) <= now);
+      },
+
+      buildQueue(words, scope) {
+        const normalized = words.map(this.normalizeWord);
+        if (normalized.length === 0) return [];
+        const now = Date.now();
+        let pool = normalized;
+        if (scope === "due_first") {
+          const due = normalized.filter((w) => (w.srs?.dueAt || 0) <= now);
+          const later = normalized.filter((w) => (w.srs?.dueAt || 0) > now);
+          pool = [...due, ...later];
+        }
+        return pool.sort(() => Math.random() - 0.5).slice(0, Math.min(10, pool.length));
+      }
+    };
+
+    const UiController = {
+      toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(this._toastTimer);
+        this._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      },
+
+      loadLocalSettings() {
+        try {
+          const saved = JSON.parse(localStorage.getItem("lexiflow_settings_v1") || "null");
+          if (saved) {
+            AppState.settings = {
+              ...AppState.settings,
+              ...saved,
+              plan: { ...AppState.settings.plan, ...(saved.plan || {}) }
+            };
+          }
+        } catch (_) {}
+        this.applyVisualSettings();
+        this.syncSettingsInputs();
+      },
+
+      persistSettings() {
+        localStorage.setItem("lexiflow_settings_v1", JSON.stringify(AppState.settings));
+      },
+
+      applyVisualSettings() {
+        document.body.setAttribute("data-theme", AppState.settings.theme || "warm");
+        document.body.setAttribute("data-font-size", AppState.settings.fontSize || "medium");
+        const ttsBtn = document.getElementById("ttsToggleBtn");
+        ttsBtn.textContent = AppState.settings.ttsEnabled ? "🔊 語音開" : "🔇 語音關";
+        const modeBadge = document.getElementById("modeBadge");
+        modeBadge.textContent = AppState.settings.genMode === "api" ? "模式：個人 API" : "模式：免 API（複製貼上）";
+        document.getElementById("manualPromptPanel").style.display =
+          AppState.settings.genMode === "manual" ? "block" : "none";
+      },
+
+      syncSettingsInputs() {
+        const s = AppState.settings;
+        document.getElementById("apiKeyInput").value = s.apiKey || "";
+        document.getElementById("apiModelInput").value = s.model || "gemini-3.5-flash-lite";
+        document.getElementById("ttsRateRange").value = s.ttsRate || 1.0;
+        document.getElementById("rateValueLabel").textContent = `${Number(s.ttsRate || 1.0).toFixed(2)}x`;
+
+        document.querySelectorAll("[data-gen-mode]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.genMode === s.genMode);
+        });
+        document.getElementById("apiSettingsBlock").style.display = s.genMode === "api" ? "grid" : "none";
+
+        document.querySelectorAll("[data-font]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.font === s.fontSize);
+        });
+        document.querySelectorAll("[data-theme-val]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.themeVal === s.theme);
+        });
+
+        // Plan inputs
+        document.getElementById("planDays").value = s.plan.days;
+        document.getElementById("planTargetWords").value = s.plan.targetWords;
+        document.getElementById("planDailyMinutes").value = s.plan.dailyMinutes;
+        document.getElementById("planVocabRatio").value = s.plan.vocabRatio;
+        document.getElementById("planManualCap").value = s.plan.manualCap;
+      },
+
+      switchTab(tabName) {
+        document.querySelectorAll(".nav-tab").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === tabName);
+        });
+        document.querySelectorAll(".tab-panel").forEach((panel) => {
+          panel.style.display = panel.id === `tab-${tabName}` ? "block" : "none";
+        });
+        if (tabName === "reading") this.renderReadingTab();
+        if (tabName === "quiz") this.renderQuizHeader();
+        if (tabName === "archive") this.renderArchiveList();
+      },
+
+      renderPlan() {
+        const p = AppState.settings.plan;
+        const res = PlannerEngine.calculate(p);
+
+        document.getElementById("kpiDailyNew").textContent = `${res.recommendedDailyNew} 字`;
+        document.getElementById("kpiVocabMin").textContent = `${res.vocabMinutes} 分`;
+        document.getElementById("kpiReadMin").textContent = `${res.readMinutes} 分`;
+        document.getElementById("kpiProjectedTotal").textContent = `${res.projectedTotal.toLocaleString()} 字`;
+
+        const badge = document.getElementById("planStatusBadge");
+        const advice = document.getElementById("planAdviceBox");
+
+        if (res.overloaded) {
+          badge.textContent = "負荷偏高";
+          badge.className = "badge badge-warn";
+          advice.innerHTML = `⚠️ 每日新字超過 80 字建議上限，短期記憶干擾較高。建議拉長準備天數或增加每日讀書時間；目前規劃含前 <strong>${res.effectiveDays}</strong> 天新字衝刺＋後 <strong>${res.bufferDays}</strong> 天總複習緩衝。`;
+        } else if (res.shortfall) {
+          badge.textContent = "需微調時數/天數";
+          badge.className = "badge badge-warn";
+          advice.innerHTML = `以目前每天 ${res.dailyMinutes} 分鐘、共 ${res.days} 天計算，有效背新字 ${res.effectiveDays} 天（後 ${res.bufferDays} 天緩衝）約可累積 <strong>${res.projectedTotal}</strong> 字，距目標 ${res.targetWords} 字略差 ${res.targetWords - res.projectedTotal} 字。`;
+        } else {
+          badge.textContent = "節奏合理";
+          badge.className = "badge";
+          advice.innerHTML = `✅ 規劃可行：前 <strong>${res.effectiveDays}</strong> 天每天新學 ${res.recommendedDailyNew} 字，最後 <strong>${res.bufferDays}</strong> 天保留為零新字總複習緩衝期。`;
+        }
+
+        const dueCount = QuizSrsEngine.getDueWords(AppState.session.words).length;
+        document.getElementById("dueReviewBadge").textContent = `今日待複習：${dueCount} 字`;
+
+        document.getElementById("dailyScheduleList").innerHTML = `
+          <div class="word-card">
+            <strong>1. 新單字輸入（約 25% 單字時段）</strong>
+            <div class="muted">認識拼寫、詞性、情境式例句與 2 則情境速記短句，搭配發音與畫面想像。</div>
+          </div>
+          <div class="word-card">
+            <strong>2. 間隔重複複習（約 75% 單字時段）</strong>
+            <div class="muted">依 1、3、7、14 天間隔進行主動回想，前期看情境短語，後期抽離情境做裸詞提取。</div>
+          </div>
+          <div class="word-card">
+            <strong>3. 閱讀理解鍛鍊（每日 ${res.readMinutes} 分鐘）</strong>
+            <div class="muted">搭配分組閱讀短文訓練上下文推論與長難句結構，讓目標單字在語境中內化。</div>
+          </div>
+        `;
+      },
+
+      highlightWord(text, word) {
+        if (!text || !word) return this.escapeHtml(text || "");
+        const escapedText = this.escapeHtml(text);
+        const escapedWord = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const regex = new RegExp(`\\b(${escapedWord}(?:s|es|ed|ing|d|ly)?)\\b`, "gi");
+        return escapedText.replace(regex, '<mark class="vocab-hit">$1</mark>');
+      },
+
+      escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      },
+
+      renderVocabCards() {
+        const container = document.getElementById("vocabResultsContainer");
+        const words = AppState.session.words || [];
+        if (words.length === 0) {
+          container.innerHTML = "";
+          return;
+        }
+
+        container.innerHTML = words.map((w, idx) => {
+          const item = QuizSrsEngine.normalizeWord(w);
+          const phrase1 = item.phrases[0] || { en: "", zh: "" };
+          const phrase2 = item.phrases[1] || { en: "", zh: "" };
+          const speakTarget = `${item.word}. ${item.illustrative.en}. ${phrase1.en}. ${phrase2.en}`;
+
+          return `
+            <div class="word-card">
+              <div class="word-head">
+                <div>
+                  <span class="word-term">${idx + 1}. ${this.escapeHtml(item.word)}</span>
+                  ${item.pos ? `<span class="badge">${this.escapeHtml(item.pos)}</span>` : ""}
+                  <strong style="margin-left: 0.4rem;">${this.escapeHtml(item.meaningZh)}</strong>
+                </div>
+                <div style="display: flex; gap: 0.35rem;">
+                  <button type="button" data-speak="${this.escapeHtml(item.word)}">🔊 單字</button>
+                  <button type="button" data-speak="${this.escapeHtml(speakTarget)}">🔊 整組朗讀</button>
+                </div>
+              </div>
+
+              <div class="sentence-row">
+                <div style="flex: 1;">
+                  <div class="sentence-tag">情境式例句</div>
+                  <div class="sentence-en">${this.highlightWord(item.illustrative.en, item.word)}</div>
+                  <div class="sentence-zh">${this.escapeHtml(item.illustrative.zh)}</div>
+                </div>
+                <button type="button" class="btn-ghost" data-speak="${this.escapeHtml(item.illustrative.en)}" title="朗讀情境式例句">🔊</button>
+              </div>
+
+              <div class="sentence-row phrase-row">
+                <div style="flex: 1;">
+                  <div class="sentence-tag">情境速記短句 1</div>
+                  <div class="sentence-en">${this.highlightWord(phrase1.en, item.word)}</div>
+                  <div class="sentence-zh">${this.escapeHtml(phrase1.zh)}</div>
+                </div>
+                <button type="button" class="btn-ghost" data-speak="${this.escapeHtml(phrase1.en)}" title="朗讀情境速記短句 1">🔊</button>
+              </div>
+
+              <div class="sentence-row phrase-row">
+                <div style="flex: 1;">
+                  <div class="sentence-tag">情境速記短句 2</div>
+                  <div class="sentence-en">${this.highlightWord(phrase2.en, item.word)}</div>
+                  <div class="sentence-zh">${this.escapeHtml(phrase2.zh)}</div>
+                </div>
+                <button type="button" class="btn-ghost" data-speak="${this.escapeHtml(phrase2.en)}" title="朗讀情境速記短句 2">🔊</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      },
+
+      renderReadingTab() {
+        const words = AppState.session.words || [];
+        const groups = GroupingEngine.splitIntoGroups(words);
+        const generated = AppState.session.passages || [];
+
+        document.getElementById("groupSummaryBadge").textContent = `目前單字：${words.length} 個 / 共 ${groups.length} 組`;
+        document.getElementById("readingLevelSelect").value = AppState.session.level || "A2";
+        document.getElementById("readingGenreSelect").value = AppState.session.genre || "故事";
+
+        const previewBox = document.getElementById("groupPreviewBox");
+        if (words.length === 0) {
+          previewBox.innerHTML = "尚未有已生成的單字，請先到「2. 單字與例句」建立單字。";
+        } else if (words.length <= 10) {
+          previewBox.innerHTML = `單字共 ${words.length} 個（未超過 10 個），分成 <strong>1 組</strong>（${words.length} 字）。`;
+        } else {
+          const summary = groups
+            .map((g) => `第${g.groupIndex}組（${g.words.length}字）`)
+            .join("、");
+          previewBox.innerHTML = `單字共 ${words.length} 個（超過 10 個），已依規則分配為 <strong>${groups.length} 組</strong>：${summary}。目前已生成 ${generated.length} / ${groups.length} 組。`;
+        }
+
+        const nextBtn = document.getElementById("generateNextGroupBtn");
+        nextBtn.disabled = words.length === 0 || generated.length >= groups.length;
+        nextBtn.textContent = generated.length >= groups.length && groups.length > 0
+          ? "✅ 所有分組文章已完成"
+          : `📝 生成第 ${generated.length + 1} 組文章`;
+
+        const passagesContainer = document.getElementById("passagesContainer");
+        if (generated.length === 0) {
+          passagesContainer.innerHTML = "";
+          return;
+        }
+
+        passagesContainer.innerHTML = generated.map((p) => {
+          const targetWords = (p.wordList || []).map((w) => w.word || w);
+          let bodyHtml = this.escapeHtml(p.content || "");
+          for (const w of targetWords) {
+            if (!w) continue;
+            const escW = String(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const re = new RegExp(`\\b(${escW}(?:s|es|ed|ing|d|ly)?)\\b`, "gi");
+            bodyHtml = bodyHtml.replace(re, '<mark class="vocab-hit">$1</mark>');
+          }
+          const speakText = `${p.title || ""}. ${p.content || ""}`;
+
+          return `
+            <div class="passage-group">
+              <div class="word-head">
+                <div>
+                  <span class="badge">第 ${p.groupIndex} 組</span>
+                  <span class="badge">${this.escapeHtml(p.level)}</span>
+                  <span class="badge">${this.escapeHtml(p.genre)}</span>
+                  <strong style="margin-left: 0.35rem; font-size: 1.05rem;">${this.escapeHtml(p.title || "")}</strong>
+                </div>
+                <button type="button" data-speak="${this.escapeHtml(speakText)}">🔊 朗讀文章</button>
+              </div>
+              <div class="muted">本組目標單字：${this.escapeHtml(targetWords.join(", "))}</div>
+              <div class="passage-body">${bodyHtml}</div>
+              ${p.summaryZh ? `<div class="status-line"><strong>中文大意：</strong>${this.escapeHtml(p.summaryZh)}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+      },
+
+      renderQuizHeader() {
+        const words = AppState.session.words || [];
+        const mastered = words.filter((w) => (w.srs?.reps || 0) >= 2).length;
+        const due = QuizSrsEngine.getDueWords(words).length;
+        document.getElementById("quizStatsBadge").textContent = `已熟練：${mastered} / ${words.length}（到期：${due}）`;
+      },
+
+      renderQuizQuestion() {
+        const stage = document.getElementById("quizStageCard");
+        const qState = AppState.quiz;
+        if (!qState.active || qState.queue.length === 0) {
+          stage.style.display = "none";
+          return;
+        }
+
+        stage.style.display = "block";
+        const current = QuizSrsEngine.normalizeWord(qState.queue[qState.currentIndex]);
+        const allWords = AppState.session.words.map(QuizSrsEngine.normalizeWord);
+
+        const distractors = allWords
+          .filter((w) => w.word.toLowerCase() !== current.word.toLowerCase())
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3);
+
+        if (!qState.currentOptions) {
+          const pool = [current, ...distractors].sort(() => Math.random() - 0.5);
+          qState.currentOptions = pool;
+        }
+
+        let promptHtml = "";
+        let answerAreaHtml = "";
+
+        if (qState.mode === "cloze") {
+          const candidates = [
+            current.illustrative?.en,
+            ...(current.phrases || []).map((p) => p.en)
+          ].filter(Boolean);
+          const chosen = candidates[Math.floor(Math.random() * candidates.length)] || `___ (${current.meaningZh})`;
+          const wordPattern = new RegExp(`\\b${current.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "gi");
+          const clozeText = wordPattern.test(chosen)
+            ? chosen.replace(wordPattern, "_____")
+            : `${chosen} (_____)`;
+
+          promptHtml = `
+            <div class="muted">情境填空（例句與短句隨機選一）｜ 提示中文：<strong>${this.escapeHtml(current.meaningZh)}</strong></div>
+            <h3 style="margin: 0.5rem 0;">${this.escapeHtml(clozeText)}</h3>
+          `;
+          answerAreaHtml = qState.currentOptions.map((opt) => {
+            let cls = "quiz-option";
+            if (qState.answered) {
+              if (opt.word === current.word) cls += " correct";
+              else if (qState.selectedChoice === opt.word) cls += " wrong";
+            }
+            return `<button type="button" class="${cls}" data-choice-en="${this.escapeHtml(opt.word)}" ${qState.answered ? "disabled" : ""}>${this.escapeHtml(opt.word)}</button>`;
+          }).join("");
+        } else if (qState.mode === "en2zh") {
+          promptHtml = `
+            <div class="muted">看英文選中文翻譯</div>
+            <h3 style="margin: 0.5rem 0; display: flex; align-items: center; gap: 0.5rem;">
+              <span>${this.escapeHtml(current.word)}</span>
+              <button type="button" data-speak="${this.escapeHtml(current.word)}">🔊</button>
+            </h3>
+          `;
+          answerAreaHtml = qState.currentOptions.map((opt) => {
+            let cls = "quiz-option";
+            if (qState.answered) {
+              if (opt.word === current.word) cls += " correct";
+              else if (qState.selectedChoice === opt.word) cls += " wrong";
+            }
+            return `<button type="button" class="${cls}" data-choice-zh="${this.escapeHtml(opt.meaningZh)}" ${qState.answered ? "disabled" : ""}>${this.escapeHtml(opt.meaningZh)}</button>`;
+          }).join("");
+        } else if (qState.mode === "zh2en") {
+          promptHtml = `
+            <div class="muted">看中文翻譯選英文</div>
+            <h3 style="margin: 0.5rem 0;">${this.escapeHtml(current.meaningZh)}</h3>
+          `;
+          answerAreaHtml = qState.currentOptions.map((opt) => {
+            let cls = "quiz-option";
+            if (qState.answered) {
+              if (opt.word === current.word) cls += " correct";
+              else if (qState.selectedChoice === opt.word) cls += " wrong";
+            }
+            return `<button type="button" class="${cls}" data-choice-en="${this.escapeHtml(opt.word)}" ${qState.answered ? "disabled" : ""}>${this.escapeHtml(opt.word)}</button>`;
+          }).join("");
+        } else if (qState.mode === "ai_write") {
+          promptHtml = `
+            <div class="muted">AI 生成評分（看英文單字填寫中文翻譯）</div>
+            <h3 style="margin: 0.5rem 0; display: flex; align-items: center; gap: 0.5rem;">
+              <span>${this.escapeHtml(current.word)} ${current.pos ? `(${this.escapeHtml(current.pos)})` : ""}</span>
+              <button type="button" data-speak="${this.escapeHtml(current.word)}">🔊</button>
+            </h3>
+          `;
+          answerAreaHtml = `
+            <label class="field">
+              請輸入中文翻譯：
+              <input type="text" id="aiWriteInput" placeholder="輸入中文意思..." ${qState.answered ? "disabled" : ""} />
+            </label>
+            <div style="margin-top: 0.5rem;">
+              <button type="button" id="submitAiWriteBtn" class="btn-primary" ${qState.answered ? "disabled" : ""}>送出交由 AI 批改</button>
+            </div>
+          `;
+        }
+
+        stage.innerHTML = `
+          <div class="card-header">
+            <span class="badge">第 ${qState.currentIndex + 1} / ${qState.queue.length} 題</span>
+            <span class="badge">目前得分：${qState.score}</span>
+          </div>
+          ${promptHtml}
+          <div style="margin-top: 0.6rem;">${answerAreaHtml}</div>
+          ${qState.aiFeedback ? `<div class="status-line">${this.escapeHtml(qState.aiFeedback)}</div>` : ""}
+          ${qState.answered ? `
+            <div style="margin-top: 0.85rem; display: flex; justify-content: flex-end;">
+              <button type="button" id="nextQuizBtn" class="btn-primary">
+                ${qState.currentIndex + 1 >= qState.queue.length ? "完成本輪測驗" : "下一題 →"}
+              </button>
+            </div>
+          ` : ""}
+        `;
+      },
+
+      async renderArchiveList() {
+        const container = document.getElementById("archiveListContainer");
+        try {
+          const sessions = await IndexedDbStore.getAllSessions();
+          if (!sessions || sessions.length === 0) {
+            container.innerHTML = `<p class="muted">目前尚無 IndexedDB 存檔。</p>`;
+            return;
+          }
+
+          const groupedByYear = {};
+          for (const rec of sessions) {
+            const meta = IndexedDbStore.formatLabel(rec);
+            if (!groupedByYear[meta.year]) groupedByYear[meta.year] = [];
+            groupedByYear[meta.year].push({ rec, meta });
+          }
+
+          const years = Object.keys(groupedByYear).sort((a, b) => Number(b) - Number(a));
+          container.innerHTML = years.map((yr) => {
+            const rows = groupedByYear[yr].map(({ rec, meta }) => `
+              <div class="archive-item">
+                <div>
+                  <strong>${this.escapeHtml(meta.title)}</strong>
+                  <span class="muted">｜文章 ${(rec.passages || []).length} 篇</span>
+                </div>
+                <div style="display: flex; gap: 0.4rem;">
+                  <button type="button" data-load-id="${this.escapeHtml(rec.id)}">載入</button>
+                  <button type="button" class="btn-danger" data-del-id="${this.escapeHtml(rec.id)}">刪除</button>
+                </div>
+              </div>
+            `).join("");
+            return `<div class="archive-year-title">${this.escapeHtml(yr)}</div>${rows}`;
+          }).join("");
+        } catch (err) {
+          container.innerHTML = `<p class="muted">讀取存檔庫時發生錯誤：${this.escapeHtml(err.message)}</p>`;
+        }
+      },
+
+      bindEvents() {
+        // Tabs
+        document.getElementById("navBar").addEventListener("click", (e) => {
+          const btn = e.target.closest(".nav-tab");
+          if (btn) this.switchTab(btn.dataset.tab);
+        });
+
+        // TTS Mute Toggle
+        document.getElementById("ttsToggleBtn").addEventListener("click", () => {
+          AppState.settings.ttsEnabled = !AppState.settings.ttsEnabled;
+          this.persistSettings();
+          this.applyVisualSettings();
+          this.toast(AppState.settings.ttsEnabled ? "已開啟語音朗讀（🔊）" : "已靜音（🔇）");
+        });
+
+        // Global TTS buttons
+        document.addEventListener("click", (e) => {
+          const speakBtn = e.target.closest("[data-speak]");
+          if (speakBtn) {
+            TtsEngine.speak(speakBtn.dataset.speak);
+          }
+        });
+
+        // Settings Drawer
+        const backdrop = document.getElementById("settingsDrawerBackdrop");
+        document.getElementById("openSettingsBtn").addEventListener("click", () => {
+          this.syncSettingsInputs();
+          backdrop.classList.add("open");
+          backdrop.setAttribute("aria-hidden", "false");
+        });
+
+        const closeDrawer = () => {
+          backdrop.classList.remove("open");
+          backdrop.setAttribute("aria-hidden", "true");
+        };
+        document.getElementById("closeSettingsBtn").addEventListener("click", closeDrawer);
+        backdrop.addEventListener("click", (e) => {
+          if (e.target === backdrop) closeDrawer();
+        });
+
+        document.querySelectorAll("[data-gen-mode]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            AppState.settings.genMode = btn.dataset.genMode;
+            this.syncSettingsInputs();
+            this.applyVisualSettings();
+          });
+        });
+
+        document.querySelectorAll("[data-font]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            AppState.settings.fontSize = btn.dataset.font;
+            this.syncSettingsInputs();
+            this.applyVisualSettings();
+          });
+        });
+
+        document.querySelectorAll("[data-theme-val]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            AppState.settings.theme = btn.dataset.themeVal;
+            this.syncSettingsInputs();
+            this.applyVisualSettings();
+          });
+        });
+
+        document.getElementById("ttsRateRange").addEventListener("input", (e) => {
+          const val = Number(e.target.value);
+          AppState.settings.ttsRate = val;
+          document.getElementById("rateValueLabel").textContent = `${val.toFixed(2)}x`;
+        });
+
+        document.getElementById("testTtsBtn").addEventListener("click", () => {
+          const prev = AppState.settings.ttsEnabled;
+          AppState.settings.ttsEnabled = true;
+          this.applyVisualSettings();
+          TtsEngine.speak("This delicate vase breaks easily.");
+          if (!prev) {
+            AppState.settings.ttsEnabled = false;
+            this.applyVisualSettings();
+          }
+        });
+
+        document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+          AppState.settings.apiKey = document.getElementById("apiKeyInput").value.trim();
+          AppState.settings.model = document.getElementById("apiModelInput").value.trim() || "gemini-3.5-flash-lite";
+          AppState.settings.ttsRate = Number(document.getElementById("ttsRateRange").value) || 1.0;
+          this.persistSettings();
+          this.applyVisualSettings();
+          closeDrawer();
+          this.toast("設定已儲存");
+        });
+
+        // Plan inputs
+        ["planDays", "planTargetWords", "planDailyMinutes", "planVocabRatio", "planManualCap"].forEach((id) => {
+          document.getElementById(id).addEventListener("input", () => {
+            AppState.settings.plan = {
+              days: Number(document.getElementById("planDays").value) || 60,
+              targetWords: Number(document.getElementById("planTargetWords").value) || 1200,
+              dailyMinutes: Number(document.getElementById("planDailyMinutes").value) || 90,
+              vocabRatio: Number(document.getElementById("planVocabRatio").value) || 60,
+              manualCap: Number(document.getElementById("planManualCap").value) || 0
+            };
+            this.persistSettings();
+            this.renderPlan();
+          });
+        });
+
+        document.getElementById("applyPlanToVocabBtn").addEventListener("click", () => {
+          const info = PlannerEngine.calculate(AppState.settings.plan);
+          this.switchTab("vocab");
+          this.toast(`今日建議新字上限為 ${info.recommendedDailyNew} 字，請輸入單字開始生成`);
+        });
+
+        // Vocab generation (API & Manual)
+        document.getElementById("generateVocabBtn").addEventListener("click", async () => {
+          const rawList = AiPromptService.parseRawWords(document.getElementById("wordInputArea").value);
+          if (rawList.length === 0) {
+            this.toast("請先輸入至少一個英文單字");
+            return;
+          }
+
+          if (AppState.settings.genMode === "manual") {
+            document.getElementById("manualPromptPanel").style.display = "block";
+            const prompt = AiPromptService.buildCombinedManualPrompt(
+              rawList,
+              AppState.session.level || "A2",
+              AppState.session.genre || "故事"
+            );
+            document.getElementById("generatedPromptText").textContent = prompt;
+            this.toast("已生成免 API 完整指令，請複製至 Gemini 執行");
+            return;
+          }
+
+          const statusEl = document.getElementById("vocabProgressStatus");
+          statusEl.style.display = "block";
+          statusEl.textContent = `步驟 1/2：正在使用 ${AppState.settings.model} 生成 ${rawList.length} 個單字的情境式例句與情境速記短句...`;
+
+          try {
+            const result = await AiPromptService.callGemini(AiPromptService.buildVocabPrompt(rawList));
+            const aiWords = Array.isArray(result.words) ? result.words : [];
+            const merged = rawList.map((base) => {
+              const found = aiWords.find((x) => (x.word || "").toLowerCase() === base.word.toLowerCase()) || {};
+              return QuizSrsEngine.normalizeWord({
+                word: found.word || base.word,
+                pos: found.pos || base.pos || "",
+                meaningZh: found.meaningZh || "",
+                illustrative: found.illustrative || { en: "", zh: "" },
+                phrases: Array.isArray(found.phrases) ? found.phrases.slice(0, 2) : [{ en: "", zh: "" }, { en: "", zh: "" }]
+              });
+            });
+
+            AppState.session.id = null;
+            AppState.session.createdAt = Date.now();
+            AppState.session.words = merged;
+            AppState.session.passages = [];
+            this.renderVocabCards();
+            this.renderPlan();
+
+            statusEl.textContent = `步驟 1/2 完成！已生成 ${merged.length} 個單字。接下來可在「3. 分組閱讀」依組別生成文章（避免單次處理過久）。`;
+            this.toast("單字例句與短句生成完成");
+          } catch (err) {
+            statusEl.textContent = `❌ ${err.message}`;
+            this.toast(err.message);
+          }
+        });
+
+        document.getElementById("buildCombinedPromptBtn").addEventListener("click", () => {
+          const rawList = AiPromptService.parseRawWords(document.getElementById("wordInputArea").value);
+          if (rawList.length === 0) {
+            this.toast("請先輸入單字");
+            return;
+          }
+          const prompt = AiPromptService.buildCombinedManualPrompt(
+            rawList,
+            AppState.session.level || "A2",
+            AppState.session.genre || "故事"
+          );
+          document.getElementById("generatedPromptText").textContent = prompt;
+          this.toast("已更新指令內容");
+        });
+
+        document.getElementById("copyPromptBtn").addEventListener("click", async () => {
+          const text = document.getElementById("generatedPromptText").textContent || "";
+          try {
+            await navigator.clipboard.writeText(text);
+            this.toast("指令已複製到剪貼簿");
+          } catch (_) {
+            this.toast("請手動選取上方指令文字複製");
+          }
+        });
+
+        document.getElementById("parsePastedBtn").addEventListener("click", () => {
+          const rawPaste = document.getElementById("pasteResponseArea").value;
+          try {
+            const parsed = AiPromptService.extractJsonObject(rawPaste);
+            const words = Array.isArray(parsed.words) ? parsed.words.map(QuizSrsEngine.normalizeWord) : [];
+            if (words.length === 0) {
+              throw new Error("貼上內容中未找到 words 陣列");
+            }
+            AppState.session.id = null;
+            AppState.session.createdAt = Date.now();
+            AppState.session.words = words;
+            AppState.session.passages = Array.isArray(parsed.passages)
+              ? parsed.passages.map((p, idx) => ({
+                  groupIndex: p.groupIndex || idx + 1,
+                  wordList: p.wordList || words.map((w) => w.word),
+                  level: AppState.session.level || "A2",
+                  genre: AppState.session.genre || "故事",
+                  title: p.title || `第 ${idx + 1} 組閱讀短文`,
+                  content: p.content || "",
+                  summaryZh: p.summaryZh || ""
+                }))
+              : [];
+
+            this.renderVocabCards();
+            this.renderReadingTab();
+            this.renderPlan();
+            this.toast(`成功載入 ${words.length} 個單字與 ${AppState.session.passages.length} 篇閱讀素材`);
+          } catch (err) {
+            this.toast(`解析失敗：${err.message}`);
+          }
+        });
+
+        document.getElementById("goReadingBtn").addEventListener("click", () => {
+          this.switchTab("reading");
+        });
+
+        // Reading controls (sequential per group)
+        document.getElementById("readingLevelSelect").addEventListener("change", (e) => {
+          AppState.session.level = e.target.value;
+        });
+        document.getElementById("readingGenreSelect").addEventListener("change", (e) => {
+          AppState.session.genre = e.target.value;
+        });
+
+        document.getElementById("generateNextGroupBtn").addEventListener("click", async () => {
+          const words = AppState.session.words || [];
+          const groups = GroupingEngine.splitIntoGroups(words);
+          const nextIdx = AppState.session.passages.length;
+          if (nextIdx >= groups.length) return;
+
+          const targetGroup = groups[nextIdx];
+          const level = document.getElementById("readingLevelSelect").value;
+          const genre = document.getElementById("readingGenreSelect").value;
+          AppState.session.level = level;
+          AppState.session.genre = genre;
+
+          if (AppState.settings.genMode === "manual") {
+            const prompt = AiPromptService.buildPassagePrompt(
+              targetGroup.words,
+              level,
+              genre,
+              targetGroup.groupIndex,
+              groups.length
+            );
+            this.switchTab("vocab");
+            document.getElementById("manualPromptPanel").style.display = "block";
+            document.getElementById("generatedPromptText").textContent = prompt;
+            this.toast(`已為第 ${targetGroup.groupIndex} 組產生指令，貼至 Gemini 後再貼回載入`);
+            return;
+          }
+
+          const statusEl = document.getElementById("readingStatusLine");
+          statusEl.style.display = "block";
+          statusEl.textContent = `正在逐組生成第 ${targetGroup.groupIndex} / ${groups.length} 組（${level}・${genre}）文章...`;
+
+          try {
+            const res = await AiPromptService.callGemini(
+              AiPromptService.buildPassagePrompt(targetGroup.words, level, genre, targetGroup.groupIndex, groups.length)
+            );
+            AppState.session.passages.push({
+              groupIndex: targetGroup.groupIndex,
+              wordList: targetGroup.words.map((w) => w.word),
+              level,
+              genre,
+              title: res.title || `第 ${targetGroup.groupIndex} 組文章`,
+              content: res.content || "",
+              summaryZh: res.summaryZh || ""
+            });
+            this.renderReadingTab();
+            statusEl.textContent = `✅ 第 ${targetGroup.groupIndex} 組文章已完成，可繼續點選生成下一組。`;
+            this.toast(`第 ${targetGroup.groupIndex} 組文章已生成`);
+          } catch (err) {
+            statusEl.textContent = `❌ ${err.message}`;
+            this.toast(err.message);
+          }
+        });
+
+        document.getElementById("resetGroupsBtn").addEventListener("click", () => {
+          AppState.session.passages = [];
+          this.renderReadingTab();
+          this.toast("已重設已生成的文章組別");
+        });
+
+        // Archive Save / Load / Delete
+        const handleSave = async () => {
+          if (!AppState.session.words || AppState.session.words.length === 0) {
+            this.toast("目前沒有可儲存的單字內容");
+            return;
+          }
+          try {
+            await IndexedDbStore.saveCurrentSession();
+            await this.renderArchiveList();
+            this.toast("已儲存至 IndexedDB");
+          } catch (err) {
+            this.toast(`儲存失敗：${err.message}`);
+          }
+        };
+
+        document.getElementById("saveArchiveBtn").addEventListener("click", handleSave);
+        document.getElementById("saveArchiveFromReadingBtn").addEventListener("click", handleSave);
+        document.getElementById("quickSaveCurrentBtn").addEventListener("click", handleSave);
+
+        document.getElementById("archiveListContainer").addEventListener("click", async (e) => {
+          const loadBtn = e.target.closest("[data-load-id]");
+          const delBtn = e.target.closest("[data-del-id]");
+          if (loadBtn) {
+            const list = await IndexedDbStore.getAllSessions();
+            const found = list.find((item) => item.id === loadBtn.dataset.loadId);
+            if (found) {
+              AppState.session = found;
+              this.renderVocabCards();
+              this.renderReadingTab();
+              this.renderPlan();
+              this.renderQuizHeader();
+              this.switchTab("vocab");
+              this.toast("已載入存檔");
+            }
+          } else if (delBtn) {
+            await IndexedDbStore.deleteSession(delBtn.dataset.delId);
+            await this.renderArchiveList();
+            this.toast("已刪除存檔");
+          }
+        });
+
+        // Quiz & SRS
+        document.getElementById("startQuizBtn").addEventListener("click", () => {
+          const words = AppState.session.words || [];
+          if (words.length < 2) {
+            this.toast("請先準備至少 2 個單字再開始測驗");
+            return;
+          }
+          const mode = document.getElementById("quizModeSelect").value;
+          const scope = document.getElementById("quizScopeSelect").value;
+          const queue = QuizSrsEngine.buildQueue(words, scope);
+
+          AppState.quiz = {
+            active: true,
+            mode,
+            queue,
+            currentIndex: 0,
+            score: 0,
+            answered: false,
+            selectedChoice: null,
+            aiFeedback: "",
+            currentOptions: null
+          };
+          this.renderQuizQuestion();
+        });
+
+        document.getElementById("quizStageCard").addEventListener("click", async (e) => {
+          const qState = AppState.quiz;
+          if (!qState.active) return;
+          const current = qState.queue[qState.currentIndex];
+          const sessionWord = AppState.session.words.find(
+            (w) => w.word.toLowerCase() === current.word.toLowerCase()
+          ) || current;
+
+          const choiceEn = e.target.closest("[data-choice-en]");
+          const choiceZh = e.target.closest("[data-choice-zh]");
+          const aiBtn = e.target.closest("#submitAiWriteBtn");
+          const nextBtn = e.target.closest("#nextQuizBtn");
+
+          if (choiceEn && !qState.answered) {
+            const picked = choiceEn.dataset.choiceEn;
+            qState.selectedChoice = picked;
+            qState.answered = true;
+            const ok = picked.toLowerCase() === current.word.toLowerCase();
+            if (ok) qState.score += 10;
+            QuizSrsEngine.updateSrs(sessionWord, ok);
+            qState.aiFeedback = ok
+              ? `✅ 答對了！間隔複習已更新為 ${sessionWord.srs.intervalDays} 天後。`
+              : `❌ 正確答案是「${current.word}」（${current.meaningZh}），已安排盡快複習。`;
+            this.renderQuizQuestion();
+            this.renderQuizHeader();
+          } else if (choiceZh && !qState.answered) {
+            const picked = choiceZh.dataset.choiceZh;
+            qState.selectedChoice = picked;
+            qState.answered = true;
+            const ok = picked === current.meaningZh;
+            if (ok) qState.score += 10;
+            QuizSrsEngine.updateSrs(sessionWord, ok);
+            qState.aiFeedback = ok
+              ? `✅ 答對了！間隔複習已更新為 ${sessionWord.srs.intervalDays} 天後。`
+              : `❌ 正確中文翻譯為「${current.meaningZh}」，已安排盡快複習。`;
+            this.renderQuizQuestion();
+            this.renderQuizHeader();
+          } else if (aiBtn && !qState.answered) {
+            const userAns = (document.getElementById("aiWriteInput")?.value || "").trim();
+            if (!userAns) {
+              this.toast("請先輸入中文翻譯");
+              return;
+            }
+            aiBtn.disabled = true;
+            qState.aiFeedback = "AI 正在批改作答...";
+            this.renderQuizQuestion();
+            try {
+              const grade = await AiPromptService.gradeChineseTranslation(current, userAns);
+              qState.answered = true;
+              const ok = Boolean(grade.isCorrect);
+              if (ok) qState.score += Number(grade.score) || 10;
+              QuizSrsEngine.updateSrs(sessionWord, ok);
+              qState.aiFeedback = `${ok ? "✅" : "⚠️"} 得分：${grade.score ?? (ok ? 100 : 40)}｜${grade.feedback || ""}（參考釋義：${current.meaningZh}）`;
+            } catch (err) {
+              qState.answered = true;
+              qState.aiFeedback = `❌ ${err.message}（參考釋義：${current.meaningZh}）`;
+            }
+            this.renderQuizQuestion();
+            this.renderQuizHeader();
+          } else if (nextBtn) {
+            if (qState.currentIndex + 1 >= qState.queue.length) {
+              qState.active = false;
+              document.getElementById("quizStageCard").style.display = "none";
+              this.toast(`本輪測驗完成！總分 ${qState.score} 分，SRS 複習進度已更新`);
+              await IndexedDbStore.saveCurrentSession().catch(() => {});
+            } else {
+              qState.currentIndex += 1;
+              qState.answered = false;
+              qState.selectedChoice = null;
+              qState.aiFeedback = "";
+              qState.currentOptions = null;
+              this.renderQuizQuestion();
+            }
+          }
+        });
+      },
+
+      init() {
+        TtsEngine.init();
+        this.loadLocalSettings();
+        this.bindEvents();
+        this.renderPlan();
+        this.renderVocabCards();
+        this.renderReadingTab();
+        this.renderQuizHeader();
+        this.renderArchiveList();
+      }
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      UiController.init();
+    });
+  </script>
+</body>
+</html>
