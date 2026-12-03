@@ -58,16 +58,21 @@
       --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
     }
 
-    [data-font-size="small"] { --font-scale: 0.94; }
-    [data-font-size="medium"] { --font-scale: 1.06; }
-    [data-font-size="large"] { --font-scale: 1.22; }
+    html[data-font-size="small"] {
+      --font-scale: 0.9;
+      font-size: 14.4px;
+    }
+    html[data-font-size="medium"] {
+      --font-scale: 1.08;
+      font-size: 17.28px;
+    }
+    html[data-font-size="large"] {
+      --font-scale: 1.28;
+      font-size: 20.48px;
+    }
 
     * {
       box-sizing: border-box;
-    }
-
-    html {
-      font-size: calc(16px * var(--font-scale));
     }
 
     body {
@@ -247,11 +252,20 @@
       font-weight: 600;
     }
 
-    /* Layout Container */
+    /* Layout Container (scales directly with --font-scale) */
     .container {
       max-width: 1200px;
       margin: 0 auto;
       padding: 1.1rem 1rem 3rem;
+      zoom: var(--font-scale);
+    }
+
+    @supports (-moz-appearance: none) {
+      .container {
+        zoom: 1;
+        transform: scale(var(--font-scale));
+        transform-origin: top center;
+      }
     }
 
     .grid-2 {
@@ -600,7 +614,7 @@
     }
   </style>
 </head>
-<body data-theme="warm" data-font-size="medium">
+<body data-theme="warm">
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
@@ -755,7 +769,7 @@
             3. 文章類型
             <select id="readingGenreSelect">
               <option value="故事">故事</option>
-              <option value="說明文">說明文</option>
+              <option value="說明文">說明文 (Expository Writing)</option>
             </select>
           </label>
         </div>
@@ -907,11 +921,23 @@
 
     const SRS_INTERVALS_DAYS = [1, 3, 7, 14, 30];
 
+    function getGenreInstruction(genre, langCode) {
+      if (genre === "說明文") {
+        return langCode === "ja"
+          ? "文章類型為「說明文（Expository Writing）」：必須以客觀說明、定義、分類、因果關係或運作原理為主軸，使用客观、條理清晰的說明文語氣。嚴禁寫成故事、小說或虛構人物情節（不可出現主角、對話、冒險或故事起承轉合）。"
+          : "Genre is strictly Expository Writing (not a narrative story): explain concepts, definitions, classifications, cause-and-effect relationships, or mechanisms objectively and informatively. Do NOT write a fictional story, characters, dialogue, or plot arc.";
+      }
+      return langCode === "ja"
+        ? "文章類型為「故事（Narrative Story）」：以自然情境與情節推進融入目標單字，但仍需保持語意清晰易懂。"
+        : "Genre is Narrative Story: weave the target words naturally into a coherent, engaging story while keeping context clear.";
+    }
+
     const LanguageStrategies = {
       en: {
         code: "en",
         ttsLang: "en-US",
         defaultLevel: "A2",
+        vocabBatchSize: 15,
         levels: [
           { value: "A1", label: "A1 (入門)" },
           { value: "A2", label: "A2 (初級)" },
@@ -941,9 +967,10 @@
             "你是英語閱讀理解教材編寫專家。請根據以下條件撰寫一篇英文閱讀短文：",
             `目標單字：${wordList}`,
             `學習者程度：${level}（A1 / A2 / B1 / B2 / C1）`,
-            `文章類型：${genre}（故事 / 說明文）`,
+            `文章類型：${genre}`,
+            getGenreInstruction(genre, "en"),
             `分組進度：第 ${groupIndex} / ${totalGroups} 組`,
-            "請自然融入目標單字，提供吸睛的英文標題 title 與約 140-220 字的文章內容 content，並附上簡短中文大意 summaryZh。",
+            "請自然融入目標單字，提供客觀或貼切的英文標題 title 與約 140-220 字的文章內容 content，並附上簡短中文大意 summaryZh。",
             "請以純 JSON 格式輸出：",
             '{"title":"...","content":"...","summaryZh":"..."}'
           ].join("\n");
@@ -959,6 +986,7 @@
             "請一次為我生成以下英文單字卡與閱讀文章，嚴格以 JSON 格式回覆：",
             `單字清單：${listStr}`,
             `閱讀文章程度：${level}，文章類型：${genre}`,
+            getGenreInstruction(genre, "en"),
             `分組規則：${groupDesc}`,
             "規則：",
             "- 每個單字包含 1 則「情境式例句」illustrative (en, zh) 與 2 則「情境速記短句」phrases (en, zh)。",
@@ -975,6 +1003,7 @@
         code: "ja",
         ttsLang: "ja-JP",
         defaultLevel: "N4",
+        vocabBatchSize: 3, // Max 3 Japanese words per API call for reliable JSON & Hepburn output
         levels: [
           { value: "N5", label: "N5 (入門)" },
           { value: "N4", label: "N4 (初級)" },
@@ -1009,7 +1038,8 @@
             "你是日語閱讀理解教材編寫專家。請根據以下條件撰寫一篇日文閱讀短文：",
             `目標單字：${wordList}`,
             `學習者程度：${level}（N5 / N4 / N3 / N2 / N1）`,
-            `文章類型：${genre}（故事 / 說明文）`,
+            `文章類型：${genre}`,
+            getGenreInstruction(genre, "ja"),
             `分組進度：第 ${groupIndex} / ${totalGroups} 組`,
             "請自然融入目標單字，提供日文標題 title 與符合該 JLPT 程度的文章內容 content（純日文，不加假名或羅馬字），並附上簡短中文大意 summaryZh。",
             "請以純 JSON 格式輸出：",
@@ -1026,7 +1056,8 @@
           return [
             "請一次為我生成以下日文單字卡與閱讀文章，嚴格以 JSON 格式回覆：",
             `輸入單字：${listStr}`,
-            `閱讀文章程度：${level}（N5 / N4 / N3 / N2 / N1），文章類型：${genre}（故事 / 說明文）`,
+            `閱讀文章程度：${level}（N5 / N4 / N3 / N2 / N1），文章類型：${genre}`,
+            getGenreInstruction(genre, "ja"),
             `分組規則：${groupDesc}`,
             "規則：",
             "- 每個單字包含 surface、kana、romaji（嚴格 Revised Hepburn romanization）、pos、meaningZh。",
@@ -1321,7 +1352,7 @@
           body: JSON.stringify({
             contents: [{ role: "user", parts: [{ text: promptText }] }],
             generationConfig: {
-              temperature: 0.45,
+              temperature: 0.4,
               responseMimeType: "application/json"
             }
           })
@@ -1333,6 +1364,38 @@
         const data = await resp.json();
         const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
         return this.extractJsonObject(text);
+      },
+
+      async generateWordsInBatches(rawList, strategy, onProgress) {
+        const batchSize = strategy.vocabBatchSize || 10;
+        const collected = [];
+        const totalBatches = Math.ceil(rawList.length / batchSize);
+
+        for (let b = 0; b < totalBatches; b++) {
+          const chunk = rawList.slice(b * batchSize, (b + 1) * batchSize);
+          if (typeof onProgress === "function") {
+            onProgress(b + 1, totalBatches, chunk.length);
+          }
+          const result = await this.callGemini(strategy.buildVocabPrompt(chunk));
+          const aiWords = Array.isArray(result.words) ? result.words : [];
+
+          for (let i = 0; i < chunk.length; i++) {
+            const base = chunk[i];
+            const found =
+              aiWords.find((x) => {
+                const candidate = (x.surface || x.word || "").trim().toLowerCase();
+                return candidate && candidate === base.word.toLowerCase();
+              }) ||
+              aiWords.find((x) => {
+                const candidateKana = (x.kana || "").trim();
+                return candidateKana && candidateKana === base.word.trim();
+              }) ||
+              aiWords[i] ||
+              {};
+            collected.push(this.normalizeWordItem(found, base, strategy.code));
+          }
+        }
+        return collected;
       },
 
       async gradeChineseTranslation(wordObj, userAnswer) {
@@ -1507,7 +1570,6 @@
         const cleanWord = String(word).trim();
         if (!cleanWord) return escaped;
 
-        // If ASCII word, match word boundary; otherwise match direct substring
         if (/^[a-zA-Z0-9_-]+$/.test(cleanWord)) {
           const re = new RegExp(`\\b(${cleanWord.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:s|es|ed|ing|d|ly)?)\\b`, "gi");
           return escaped.replace(re, '<mark class="vocab-hit">$1</mark>');
@@ -1548,7 +1610,7 @@
 
       loadLocalSettings() {
         try {
-          const saved = JSON.parse(localStorage.getItem("lexiflow_settings_v2") || "null");
+          const saved = JSON.parse(localStorage.getItem("lexiflow_settings_v3") || "null");
           if (saved) {
             AppState.settings = {
               ...AppState.settings,
@@ -1563,7 +1625,7 @@
       },
 
       persistSettings() {
-        localStorage.setItem("lexiflow_settings_v2", JSON.stringify(AppState.settings));
+        localStorage.setItem("lexiflow_settings_v3", JSON.stringify(AppState.settings));
       },
 
       applyLanguageUi() {
@@ -1573,12 +1635,10 @@
         document.getElementById("wordInputLabel").textContent = strat.inputLabel;
         document.getElementById("wordInputArea").placeholder = strat.inputPlaceholder;
 
-        // Update quiz mode labels according to selected language
         document.getElementById("optTarget2Zh").textContent = `2. 看${strat.targetLabel}選中文翻譯`;
         document.getElementById("optZh2Target").textContent = `3. 看中文翻譯選${strat.targetLabel}`;
         document.getElementById("optAiWrite").textContent = `4. AI 生成（看${strat.targetLabel}單字填寫中文翻譯，需 API）`;
 
-        // Rebuild level options
         const levelSelect = document.getElementById("readingLevelSelect");
         const prevLevel = AppState.session.level;
         const validValues = strat.levels.map((l) => l.value);
@@ -1592,7 +1652,7 @@
 
       applyVisualSettings() {
         document.body.setAttribute("data-theme", AppState.settings.theme || "warm");
-        document.body.setAttribute("data-font-size", AppState.settings.fontSize || "medium");
+        document.documentElement.setAttribute("data-font-size", AppState.settings.fontSize || "medium");
         document.getElementById("modeBadge").textContent =
           AppState.settings.genMode === "api" ? "模式：個人 API" : "模式：免 API（複製貼上）";
         document.getElementById("manualPromptPanel").style.display =
@@ -1809,7 +1869,7 @@
                 <div>
                   <span class="badge">第 ${p.groupIndex} 組</span>
                   <span class="badge">${this.escapeHtml(p.level)}</span>
-                  <span class="badge">${this.escapeHtml(p.genre)}</span>
+                  <span class="badge">${this.escapeHtml(p.genre === "說明文" ? "說明文 (Expository)" : p.genre)}</span>
                   <strong style="margin-left: 0.35rem; font-size: 1.05rem;">${this.escapeHtml(p.title || "")}</strong>
                 </div>
                 ${this.renderSpeakerBtn(`passage_${idx}`, speakText, "朗讀文章")}
@@ -1985,13 +2045,11 @@
       },
 
       bindEvents() {
-        // Tabs
         document.getElementById("navBar").addEventListener("click", (e) => {
           const btn = e.target.closest(".nav-tab");
           if (btn) this.switchTab(btn.dataset.tab);
         });
 
-        // Speaker toggle (every speaker button stops if already active)
         document.addEventListener("click", (e) => {
           const spkBtn = e.target.closest("[data-speaker-id]");
           if (spkBtn) {
@@ -2002,7 +2060,6 @@
           }
         });
 
-        // Settings Drawer
         const backdrop = document.getElementById("settingsDrawerBackdrop");
         document.getElementById("openSettingsBtn").addEventListener("click", () => {
           TtsEngine.stop();
@@ -2041,6 +2098,7 @@
             AppState.settings.fontSize = btn.dataset.font;
             this.syncSettingsInputs();
             this.applyVisualSettings();
+            this.persistSettings();
           });
         });
 
@@ -2049,6 +2107,7 @@
             AppState.settings.theme = btn.dataset.themeVal;
             this.syncSettingsInputs();
             this.applyVisualSettings();
+            this.persistSettings();
           });
         });
 
@@ -2071,7 +2130,6 @@
           this.toast("設定已儲存");
         });
 
-        // Plan inputs
         ["planDays", "planTargetWords", "planDailyMinutes", "planVocabRatio", "planManualCap"].forEach((id) => {
           document.getElementById(id).addEventListener("input", () => {
             AppState.settings.plan = {
@@ -2092,7 +2150,6 @@
           this.toast(`今日建議新字上限為 ${info.recommendedDailyNew} 字，請輸入單字開始生成`);
         });
 
-        // Vocab generation
         document.getElementById("generateVocabBtn").addEventListener("click", async () => {
           TtsEngine.stop();
           const rawList = AiPromptService.parseRawWords(document.getElementById("wordInputArea").value);
@@ -2115,18 +2172,13 @@
 
           const statusEl = document.getElementById("vocabProgressStatus");
           statusEl.style.display = "block";
-          statusEl.textContent = `步驟 1/2：正在使用 ${AppState.settings.model} 生成 ${rawList.length} 個單字的情境式例句與情境速記短句...`;
+          statusEl.textContent = `正在使用 ${AppState.settings.model} 生成 ${rawList.length} 個單字的情境式例句與情境速記短句...`;
 
           try {
-            const result = await AiPromptService.callGemini(strat.buildVocabPrompt(rawList));
-            const aiWords = Array.isArray(result.words) ? result.words : [];
-            const merged = rawList.map((base, i) => {
-              const found =
-                aiWords.find((x) => {
-                  const candidateWord = (x.surface || x.word || "").toLowerCase();
-                  return candidateWord && candidateWord === base.word.toLowerCase();
-                }) || aiWords[i] || {};
-              return AiPromptService.normalizeWordItem(found, base, strat.code);
+            const merged = await AiPromptService.generateWordsInBatches(rawList, strat, (batchIdx, totalBatches) => {
+              if (totalBatches > 1) {
+                statusEl.textContent = `日文單字欄位較精細，正分批生成第 ${batchIdx} / ${totalBatches} 批（每批最多 ${strat.vocabBatchSize} 字）...`;
+              }
             });
 
             AppState.session.id = null;
@@ -2139,7 +2191,7 @@
 
             this.renderVocabCards();
             this.renderPlan();
-            statusEl.textContent = `步驟 1/2 完成！已生成 ${merged.length} 個單字。請至「3. 分組閱讀」逐組生成文章。`;
+            statusEl.textContent = `✅ 已完成 ${merged.length} 個單字的情境式例句與情境速記短句！可前往「3. 分組閱讀」逐組生成文章。`;
             this.toast("單字例句與短句生成完成");
           } catch (err) {
             statusEl.textContent = `❌ ${err.message}`;
@@ -2210,7 +2262,6 @@
           this.switchTab("reading");
         });
 
-        // Reading controls
         document.getElementById("readingLevelSelect").addEventListener("change", (e) => {
           AppState.session.level = e.target.value;
         });
@@ -2280,7 +2331,6 @@
           this.toast("已重設已生成的文章組別");
         });
 
-        // Archive Save / Load / Delete
         const handleSave = async () => {
           if (!AppState.session.words || AppState.session.words.length === 0) {
             this.toast("目前沒有可儲存的單字內容");
@@ -2327,7 +2377,6 @@
           }
         });
 
-        // Quiz & SRS
         document.getElementById("startQuizBtn").addEventListener("click", () => {
           TtsEngine.stop();
           const words = AppState.session.words || [];
