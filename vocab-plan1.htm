@@ -6,7 +6,7 @@
   <title>LexiFlow Studio — 單字與閱讀雙軌學習系統</title>
   <style>
     :root {
-      --font-scale: 1.06;
+      --font-scale: 1.08;
       --bg-app: #f7f4ed;
       --bg-surface: #fffdf9;
       --bg-subtle: #efeae0;
@@ -252,7 +252,7 @@
       font-weight: 600;
     }
 
-    /* Layout Container (scales directly with --font-scale) */
+    /* Layout Container */
     .container {
       max-width: 1200px;
       margin: 0 auto;
@@ -453,7 +453,7 @@
       margin-top: 0.15rem;
     }
 
-    /* Passage Box */
+    /* Passage Box & Bilingual Sentence Mode */
     .passage-group {
       border: 1px solid var(--border);
       background: var(--bg-app);
@@ -466,6 +466,43 @@
       white-space: pre-line;
       margin-top: 0.65rem;
       font-size: 1.02rem;
+    }
+
+    .bilingual-line-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.68rem 0.8rem;
+      margin-top: 0.55rem;
+    }
+
+    .bilingual-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .bilingual-target {
+      flex: 1;
+      min-width: 200px;
+      font-weight: 500;
+    }
+
+    .bilingual-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex-shrink: 0;
+    }
+
+    .bilingual-zh {
+      margin-top: 0.35rem;
+      padding-top: 0.35rem;
+      border-top: 1px dashed var(--border);
+      color: var(--text-muted);
+      font-size: 0.92rem;
     }
 
     /* Archive List */
@@ -514,6 +551,33 @@
       display: flex;
       flex-direction: column;
       gap: 1rem;
+    }
+
+    /* Sentence Analysis Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 75;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: min(720px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--shadow);
     }
 
     .seg-group {
@@ -798,8 +862,10 @@
 
         <div class="form-grid form-grid-2">
           <label class="field">
-            測驗模式
+            測驗模式（含低暗示 Active Recall 模式）
             <select id="quizModeSelect">
+              <option value="recall_delayed">★ 延後顯示選項（先回想再選，免 API）</option>
+              <option value="recall_progressive">★ 漸進提示＋自我提取分級（裸詞→短句→例句，免 API）</option>
               <option value="cloze">1. 情境填空（例句及短句隨機選一）</option>
               <option value="target2zh" id="optTarget2Zh">2. 看英文選中文翻譯</option>
               <option value="zh2target" id="optZh2Target">3. 看中文翻譯選英文</option>
@@ -830,11 +896,30 @@
           <h2 class="card-title">IndexedDB 學習存檔庫</h2>
           <button id="quickSaveCurrentBtn" class="btn-primary">💾 儲存目前進度</button>
         </div>
-        <p class="muted">檔名格式：年份群組下顯示 <code>MM/DD 首字... (Nx)</code>，載入後可繼續閱讀、測驗或更新單字與文章。</p>
+        <p class="muted">檔名格式：年份群組下顯示 <code>MM/DD 首字... (Nx)</code>；每句 <code>💡</code> 解析紀錄亦同步存於 IndexedDB。</p>
         <div id="archiveListContainer"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">已儲存的逐句深度解析（💡 紀錄）</h2>
+          <span class="badge" id="savedAnalysesCountBadge">0 筆</span>
+        </div>
+        <div id="savedAnalysesList"></div>
       </div>
     </section>
   </main>
+
+  <!-- SENTENCE ANALYSIS MODAL (💡) -->
+  <div id="analysisModalBackdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-label="句子單字片語與句型文法解析">
+      <div class="card-header">
+        <h3 class="card-title">💡 句子深度解析：單字＆片語 ＋ 句型＆文法</h3>
+        <button type="button" id="closeAnalysisModalBtn" class="btn-ghost">✕ 關閉</button>
+      </div>
+      <div id="analysisModalBody"></div>
+    </div>
+  </div>
 
   <!-- SETTINGS DRAWER -->
   <div id="settingsDrawerBackdrop" class="drawer-backdrop" aria-hidden="true">
@@ -868,6 +953,10 @@
         <label class="field">
           模型名稱（預設 gemini-3.5-flash-lite，可自行更新）
           <input type="text" id="apiModelInput" value="gemini-3.5-flash-lite" />
+        </label>
+        <label class="field">
+          日文單字單批上限（預設 15，失敗自動拆半重試）
+          <input type="number" id="jaBatchSizeInput" min="3" max="30" value="15" />
         </label>
         <details class="guide-box">
           <summary>如何在 Google AI Studio 取得 API Key？</summary>
@@ -924,7 +1013,7 @@
     function getGenreInstruction(genre, langCode) {
       if (genre === "說明文") {
         return langCode === "ja"
-          ? "文章類型為「說明文（Expository Writing）」：必須以客觀說明、定義、分類、因果關係或運作原理為主軸，使用客观、條理清晰的說明文語氣。嚴禁寫成故事、小說或虛構人物情節（不可出現主角、對話、冒險或故事起承轉合）。"
+          ? "文章類型為「說明文（Expository Writing）」：必須以客觀說明、定義、分類、因果關係或運作原理為主軸，使用客觀、條理清晰的說明文語氣。嚴禁寫成故事、小說或虛構人物情節（不可出現主角、對話、冒險或故事起承轉合）。"
           : "Genre is strictly Expository Writing (not a narrative story): explain concepts, definitions, classifications, cause-and-effect relationships, or mechanisms objectively and informatively. Do NOT write a fictional story, characters, dialogue, or plot arc.";
       }
       return langCode === "ja"
@@ -932,12 +1021,23 @@
         : "Genre is Narrative Story: weave the target words naturally into a coherent, engaging story while keeping context clear.";
     }
 
+    function splitIntoSentences(text, langCode) {
+      const clean = String(text || "").replace(/\s+/g, " ").trim();
+      if (!clean) return [];
+      if (langCode === "ja") {
+        const parts = clean.match(/[^。！？!?]+[。！？!?]?/g) || [clean];
+        return parts.map((s) => s.trim()).filter(Boolean);
+      }
+      const parts = clean.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [clean];
+      return parts.map((s) => s.trim()).filter(Boolean);
+    }
+
     const LanguageStrategies = {
       en: {
         code: "en",
         ttsLang: "en-US",
         defaultLevel: "A2",
-        vocabBatchSize: 15,
+        vocabBatchSize: 20,
         levels: [
           { value: "A1", label: "A1 (入門)" },
           { value: "A2", label: "A2 (初級)" },
@@ -957,22 +1057,22 @@
             "2. 每個單字提供 1 句「情境式例句」illustrative（包含 en 與 zh），以及 2 個「情境速記短句」phrases（每個包含 en 與 zh，長度精簡、高資訊密度）。",
             "3. 無論情境式例句或情境速記短句，都必須提供足以推論單字語意的 context，並盡量融入最常用搭配詞（collocations）。",
             "4. 例句與短句的輔助詞彙請盡量使用 CEFR A1-A2 程度單字。",
-            "5. 請以純 JSON 格式輸出，不要加入多餘說明文字：",
+            "5. 請以緊湊純 JSON 格式輸出，不要加入多餘說明文字：",
             '{"words":[{"word":"delicate","pos":"adj.","meaningZh":"精緻的；易碎的","illustrative":{"en":"This delicate vase breaks easily.","zh":"這個精緻的花瓶很容易碎。"},"phrases":[{"en":"a delicate vase that breaks easily","zh":"一個容易碎的精緻花瓶"},{"en":"a delicate balance in nature","zh":"大自然中微妙的平衡"}]}]}'
           ].join("\n");
         },
         buildPassagePrompt(words, level, genre, groupIndex, totalGroups) {
           const wordList = words.map((w) => w.word).join(", ");
           return [
-            "你是英語閱讀理解教材編寫專家。請根據以下條件撰寫一篇英文閱讀短文：",
+            "你是英語閱讀理解教材編寫專家。請根據以下條件撰寫一篇英文閱讀短文，並提供完整逐句中文翻譯：",
             `目標單字：${wordList}`,
             `學習者程度：${level}（A1 / A2 / B1 / B2 / C1）`,
             `文章類型：${genre}`,
             getGenreInstruction(genre, "en"),
             `分組進度：第 ${groupIndex} / ${totalGroups} 組`,
-            "請自然融入目標單字，提供客觀或貼切的英文標題 title 與約 140-220 字的文章內容 content，並附上簡短中文大意 summaryZh。",
+            "請自然融入目標單字，提供標題 title、約 140-220 字的文章內容 content、簡短中文大意 summaryZh，以及依序對應每一句的 sentences 陣列（每項含 en 與 zh）。",
             "請以純 JSON 格式輸出：",
-            '{"title":"...","content":"...","summaryZh":"..."}'
+            '{"title":"...","content":"...","summaryZh":"...","sentences":[{"en":"Sentence 1.","zh":"第一句中文翻譯。"}]}'
           ].join("\n");
         },
         buildCombinedManualPrompt(rawWords, level, genre) {
@@ -990,11 +1090,20 @@
             `分組規則：${groupDesc}`,
             "規則：",
             "- 每個單字包含 1 則「情境式例句」illustrative (en, zh) 與 2 則「情境速記短句」phrases (en, zh)。",
-            "- 例句與速記短句需有明確語境可推論字義、融入常用搭配詞，並以 CEFR A1-A2 詞彙撰寫輔助字詞。",
-            "- 例句與短句只提供英文與中文翻譯，不加注音或羅馬字。",
-            "- passages 陣列依分組產生對應文章（每篇含 groupIndex, title, content, summaryZh）。",
+            "- 例句與速記短句需有明確語境可推論字義、融入常用搭配詞，並以 CEFR A1-A2 詞彙撰寫輔助字詞；只提供英文與中文翻譯，不加注音或羅馬字。",
+            "- passages 陣列依分組產生對應文章（每篇含 groupIndex, title, content, summaryZh 與逐句 sentences: [{en, zh}]）。",
             "請以純 JSON 格式輸出：",
-            '{"words":[{"word":"delicate","pos":"adj.","meaningZh":"精緻的；易碎的","illustrative":{"en":"This delicate vase breaks easily.","zh":"這個精緻的花瓶很容易碎。"},"phrases":[{"en":"a delicate vase that breaks easily","zh":"一個容易碎的精緻花瓶"},{"en":"a delicate balance in daily life","zh":"日常生活中微妙的平衡"}]}],"passages":[{"groupIndex":1,"title":"...","content":"...","summaryZh":"..."}]}'
+            '{"words":[{"word":"delicate","pos":"adj.","meaningZh":"精緻的；易碎的","illustrative":{"en":"This delicate vase breaks easily.","zh":"這個精緻的花瓶很容易碎。"},"phrases":[{"en":"a delicate vase that breaks easily","zh":"一個容易碎的精緻花瓶"},{"en":"a delicate balance in daily life","zh":"日常生活中微妙的平衡"}]}],"passages":[{"groupIndex":1,"title":"...","content":"...","summaryZh":"...","sentences":[{"en":"...","zh":"..."}]}]}'
+          ].join("\n");
+        },
+        buildSentenceAnalysisPrompt(sentenceText) {
+          return [
+            "你是專業英文句構與詞彙解析老師。請針對以下英文句子進行深度解析：",
+            `句子：${sentenceText}`,
+            "請以純 JSON 格式輸出，包含：",
+            "1. vocabAndPhrases：陣列，列出句子中值得學習的單字或片語（每項含 term, posOrType, meaningZh, note）。",
+            "2. grammarAndSyntax：物件，包含 mainStructure（主句骨架/主要句型說明）、clausesAndModifiers（子句、連接詞、分詞或修飾語解析）、grammarTips（文法重點與易錯提醒，陣列字串）。",
+            'JSON 格式：{"vocabAndPhrases":[{"term":"...","posOrType":"...","meaningZh":"...","note":"..."}],"grammarAndSyntax":{"mainStructure":"...","clausesAndModifiers":"...","grammarTips":["..."]}}'
           ].join("\n");
         }
       },
@@ -1003,7 +1112,7 @@
         code: "ja",
         ttsLang: "ja-JP",
         defaultLevel: "N4",
-        vocabBatchSize: 3, // Max 3 Japanese words per API call for reliable JSON & Hepburn output
+        vocabBatchSize: 15,
         levels: [
           { value: "N5", label: "N5 (入門)" },
           { value: "N4", label: "N4 (初級)" },
@@ -1017,33 +1126,32 @@
         buildVocabPrompt(rawWords) {
           const listStr = rawWords.map((w) => (w.pos ? `${w.word} (${w.pos})` : w.word)).join("、");
           return [
-            "你是專業日語教學與詞彙設計專家。請針對以下日文單字生成學習資料，嚴格遵守規則：",
+            "你是專業日語教學與詞彙設計專家。請針對以下日文單字生成緊湊 JSON 資料：",
             `輸入單字：${listStr}`,
-            "1. 每個單字輸出以下欄位：",
-            "   - surface：主要表記（如 悩む 或 コーヒー）",
-            "   - kana：純假名讀音（如 なやむ 或 こうひい）",
-            "   - romaji：嚴格使用 Revised Hepburn romanization（如 nayamu、kōhī；長音使用 macron ā, ī, ū, ē, ō，撥音在 b/m/p 前用 m，其餘用 n）",
-            "   - pos：詞性（如 動、名、形動、い形）",
-            "   - meaningZh：繁體中文核心意思",
-            "2. 每個單字提供 1 句「情境式例句」illustrative（包含 ja 與 zh）與 2 個「情境速記短句」phrases（每個包含 ja 與 zh，長度精簡、高資訊密度）。",
-            "3. 無論情境式例句或情境速記短句，都必須提供足以推論單字語意的 context，並盡量融入最常用搭配詞。",
-            "4. 例句與短句只寫純日文與繁體中文翻譯，不要在例句或短句中加上假名注音或羅馬字。",
-            "5. 請以純 JSON 格式輸出，不要加入多餘說明文字：",
-            '{"words":[{"surface":"悩む","kana":"なやむ","romaji":"nayamu","pos":"動","meaningZh":"煩惱、苦惱","illustrative":{"ja":"将来のことで悩む人が多い。","zh":"因為未來的事而煩惱的人很多。"},"phrases":[{"ja":"進路に悩む学生","zh":"為升學出路煩惱的學生"},{"ja":"一人で深く悩む","zh":"一個人深深煩惱"}]}]}'
+            "每個單字使用短鍵輸出以節省輸出長度：",
+            "- s: 主要表記（如 悩む 或 コーヒー）",
+            "- k: 純假名讀音（如 なやむ 或 こうひい）",
+            "- r: Revised Hepburn romanization（長音用 ā, ī, ū, ē, ō，撥音在 b/m/p 前用 m 其餘用 n，如 nayamu、kōhī）",
+            "- p: 詞性（如 動、名、形動、い形）",
+            "- m: 繁體中文核心意思",
+            "- e: [情境式例句純日文, 例句中文翻譯]（需有可推論字義的語境與常用搭配詞，例句不加假名或羅馬字）",
+            "- c: [[情境速記短句1日文, 短句1中文], [情境速記短句2日文, 短句2中文]]（精簡、具可推論語境與常用搭配詞，不加假名或羅馬字）",
+            "請以緊湊純 JSON 輸出，不要多餘文字：",
+            '{"w":[{"s":"悩む","k":"なやむ","r":"nayamu","p":"動","m":"煩惱、苦惱","e":["将来のことで悩む人が多い。","因為未來的事而煩惱的人很多。"],"c":[["進路に悩む学生","為升學出路煩惱的學生"],["一人で深く悩む","一個人深深煩惱"]]}]}'
           ].join("\n");
         },
         buildPassagePrompt(words, level, genre, groupIndex, totalGroups) {
           const wordList = words.map((w) => w.word).join("、");
           return [
-            "你是日語閱讀理解教材編寫專家。請根據以下條件撰寫一篇日文閱讀短文：",
+            "你是日語閱讀理解教材編寫專家。請根據以下條件撰寫一篇日文閱讀短文，並提供完整逐句中文翻譯：",
             `目標單字：${wordList}`,
             `學習者程度：${level}（N5 / N4 / N3 / N2 / N1）`,
             `文章類型：${genre}`,
             getGenreInstruction(genre, "ja"),
             `分組進度：第 ${groupIndex} / ${totalGroups} 組`,
-            "請自然融入目標單字，提供日文標題 title 與符合該 JLPT 程度的文章內容 content（純日文，不加假名或羅馬字），並附上簡短中文大意 summaryZh。",
+            "請自然融入目標單字，提供日文標題 title、符合該 JLPT 程度的純日文文章內容 content（不加假名或羅馬字）、簡短中文大意 summaryZh，以及依序對應每一句的 sentences 陣列（每項含 ja 與 zh）。",
             "請以純 JSON 格式輸出：",
-            '{"title":"...","content":"...","summaryZh":"..."}'
+            '{"title":"...","content":"...","summaryZh":"...","sentences":[{"ja":"将来のことで悩む人が多い。","zh":"因為未來的事而煩惱的人很多。"}]}'
           ].join("\n");
         },
         buildCombinedManualPrompt(rawWords, level, genre) {
@@ -1061,11 +1169,20 @@
             `分組規則：${groupDesc}`,
             "規則：",
             "- 每個單字包含 surface、kana、romaji（嚴格 Revised Hepburn romanization）、pos、meaningZh。",
-            "- 每個單字包含 1 則「情境式例句」illustrative (ja, zh) 與 2 則「情境速記短句」phrases (ja, zh)。",
-            "- 例句與速記短句需有明確語境可推論字義、融入常用搭配詞；例句與短句只提供純日文與中文翻譯，不加假名注音或羅馬字。",
-            "- passages 陣列依分組產生對應文章（每篇含 groupIndex, title, content, summaryZh）。",
+            "- 每個單字包含 1 則「情境式例句」illustrative (ja, zh) 與 2 則「情境速記短句」phrases (ja, zh)，只寫純日文與中文，不加假名注音或羅馬字。",
+            "- passages 陣列依分組產生對應文章（每篇含 groupIndex, title, content, summaryZh 與逐句 sentences: [{ja, zh}]）。",
             "請以純 JSON 格式輸出：",
-            '{"words":[{"surface":"悩む","kana":"なやむ","romaji":"nayamu","pos":"動","meaningZh":"煩惱、苦惱","illustrative":{"ja":"将来のことで悩む人が多い。","zh":"因為未來的事而煩惱的人很多。"},"phrases":[{"ja":"進路に悩む学生","zh":"為升學出路煩惱的學生"},{"ja":"一人で深く悩む","zh":"一個人深深煩惱"}]}],"passages":[{"groupIndex":1,"title":"...","content":"...","summaryZh":"..."}]}'
+            '{"words":[{"surface":"悩む","kana":"なやむ","romaji":"nayamu","pos":"動","meaningZh":"煩惱、苦惱","illustrative":{"ja":"将来のことで悩む人が多い。","zh":"因為未來的事而煩惱的人很多。"},"phrases":[{"ja":"進路に悩む学生","zh":"為升學出路煩惱的學生"},{"ja":"一人で深く悩む","zh":"一個人深深煩惱"}]}],"passages":[{"groupIndex":1,"title":"...","content":"...","summaryZh":"...","sentences":[{"ja":"...","zh":"..."}]}]}'
+          ].join("\n");
+        },
+        buildSentenceAnalysisPrompt(sentenceText) {
+          return [
+            "你是專業日語句構與詞彙解析老師。請針對以下日文句子進行深度解析：",
+            `句子：${sentenceText}`,
+            "請以純 JSON 格式輸出，包含：",
+            "1. vocabAndPhrases：陣列，列出句子中值得學習的單字、片語或惯用表現（每項含 term, posOrType, meaningZh, note；若涉及動詞或形容詞可順便註明基本形/詞性）。",
+            "2. grammarAndSyntax：物件，包含 mainStructure（主句骨架/核心句型說明）、clausesAndModifiers（助詞用法、修飾語、接續或從屬句解析）、grammarTips（文法重點與易錯提醒，陣列字串）。",
+            'JSON 格式：{"vocabAndPhrases":[{"term":"...","posOrType":"...","meaningZh":"...","note":"..."}],"grammarAndSyntax":{"mainStructure":"...","clausesAndModifiers":"...","grammarTips":["..."]}}'
           ].join("\n");
         }
       }
@@ -1073,12 +1190,13 @@
 
     const AppState = {
       settings: {
-        lang: "en", // 'en' | 'ja'
-        genMode: "api", // 'api' | 'manual'
+        lang: "en",
+        genMode: "api",
         apiKey: "",
         model: "gemini-3.5-flash-lite",
-        fontSize: "medium", // 'small' | 'medium' | 'large'
-        theme: "warm", // 'warm' | 'daylight' | 'dark'
+        jaBatchSize: 15,
+        fontSize: "medium",
+        theme: "warm",
         ttsRate: 1.0,
         plan: {
           days: 60,
@@ -1095,16 +1213,18 @@
         level: "A2",
         genre: "故事",
         words: [],
-        passages: []
+        passages: [] // { groupIndex, wordList, level, genre, title, content, summaryZh, sentences: [{ text, zh }], showBilingual: false }
       },
       quiz: {
         active: false,
-        mode: "cloze",
+        mode: "recall_delayed",
         queue: [],
         currentIndex: 0,
         score: 0,
         answered: false,
         selectedChoice: null,
+        revealOptions: false,
+        hintStage: 0, // 0: bare word, 1: phrase, 2: illustrative, 3: revealed
         aiFeedback: "",
         currentOptions: null
       }
@@ -1296,28 +1416,37 @@
         return JSON.parse(candidate.slice(firstBrace, lastBrace + 1));
       },
 
+      // Supports both compact keys (s, k, r, p, m, e, c) and verbose keys
       normalizeWordItem(rawItem, fallbackBase, langCode) {
         const x = rawItem || {};
-        const word = (x.surface || x.word || fallbackBase?.word || "").trim();
-        const kana = (x.kana || "").trim();
-        const romaji = (x.romaji || "").trim();
-        const pos = (x.pos || fallbackBase?.pos || "").trim();
-        const meaningZh = (x.meaningZh || "").trim();
+        const word = (x.s || x.surface || x.word || fallbackBase?.word || "").trim();
+        const kana = (x.k || x.kana || "").trim();
+        const romaji = (x.r || x.romaji || "").trim();
+        const pos = (x.p || x.pos || fallbackBase?.pos || "").trim();
+        const meaningZh = (x.m || x.meaningZh || "").trim();
 
         const rawIll = x.illustrative || {};
-        const illustrative = {
-          text: (rawIll.ja || rawIll.en || rawIll.text || "").trim(),
-          zh: (rawIll.zh || "").trim()
-        };
+        const illText = Array.isArray(x.e)
+          ? (x.e[0] || "")
+          : (rawIll.ja || rawIll.en || rawIll.text || "");
+        const illZh = Array.isArray(x.e)
+          ? (x.e[1] || "")
+          : (rawIll.zh || "");
 
-        const rawPhrases = Array.isArray(x.phrases) ? x.phrases.slice(0, 2) : [];
-        const phrases = [0, 1].map((idx) => {
-          const p = rawPhrases[idx] || {};
-          return {
-            text: (p.ja || p.en || p.text || "").trim(),
-            zh: (p.zh || "").trim()
-          };
-        });
+        const rawPhrases = Array.isArray(x.c)
+          ? x.c.slice(0, 2).map((pair) => ({
+              text: Array.isArray(pair) ? (pair[0] || "") : (pair?.ja || pair?.en || pair?.text || ""),
+              zh: Array.isArray(pair) ? (pair[1] || "") : (pair?.zh || "")
+            }))
+          : (Array.isArray(x.phrases) ? x.phrases.slice(0, 2).map((p) => ({
+              text: (p?.ja || p?.en || p?.text || "").trim(),
+              zh: (p?.zh || "").trim()
+            })) : []);
+
+        const phrases = [0, 1].map((idx) => ({
+          text: String(rawPhrases[idx]?.text || "").trim(),
+          zh: String(rawPhrases[idx]?.zh || "").trim()
+        }));
 
         const srs = x.srs || {
           reps: 0,
@@ -1333,13 +1462,44 @@
           romaji,
           pos,
           meaningZh,
-          illustrative,
+          illustrative: { text: String(illText || "").trim(), zh: String(illZh || "").trim() },
           phrases,
           srs
         };
       },
 
-      async callGemini(promptText) {
+      normalizePassageItem(rawPassage, fallbackGroupWords, level, genre, groupIndex, langCode) {
+        const p = rawPassage || {};
+        const content = String(p.content || "").trim();
+        const rawSentences = Array.isArray(p.sentences) ? p.sentences : [];
+        let sentences = rawSentences
+          .map((item) => ({
+            text: String(item?.ja || item?.en || item?.text || "").trim(),
+            zh: String(item?.zh || "").trim()
+          }))
+          .filter((s) => s.text);
+
+        if (sentences.length === 0 && content) {
+          sentences = splitIntoSentences(content, langCode).map((seg) => ({
+            text: seg,
+            zh: p.summaryZh ? String(p.summaryZh).trim() : ""
+          }));
+        }
+
+        return {
+          groupIndex: p.groupIndex || groupIndex,
+          wordList: p.wordList || (fallbackGroupWords || []).map((w) => w.word || w),
+          level: p.level || level,
+          genre: p.genre || genre,
+          title: String(p.title || `第 ${groupIndex} 組文章`).trim(),
+          content,
+          summaryZh: String(p.summaryZh || "").trim(),
+          sentences,
+          showBilingual: Boolean(p.showBilingual)
+        };
+      },
+
+      async callGemini(promptText, maxTokens = 8192) {
         const apiKey = (AppState.settings.apiKey || "").trim();
         const model = (AppState.settings.model || "gemini-3.5-flash-lite").trim();
         if (!apiKey) {
@@ -1353,6 +1513,7 @@
             contents: [{ role: "user", parts: [{ text: promptText }] }],
             generationConfig: {
               temperature: 0.4,
+              maxOutputTokens: maxTokens,
               responseMimeType: "application/json"
             }
           })
@@ -1366,34 +1527,57 @@
         return this.extractJsonObject(text);
       },
 
+      // Batch generator with automatic binary split fallback on failure
+      async fetchChunkWithFallback(chunk, strategy, onSubSplit) {
+        try {
+          const result = await this.callGemini(strategy.buildVocabPrompt(chunk), 8192);
+          const aiWords = Array.isArray(result.w) ? result.w : (Array.isArray(result.words) ? result.words : []);
+          if (aiWords.length === 0) throw new Error("回傳單字陣列為空");
+
+          return chunk.map((base, i) => {
+            const found =
+              aiWords.find((x) => {
+                const candidate = (x.s || x.surface || x.word || "").trim().toLowerCase();
+                return candidate && candidate === base.word.toLowerCase();
+              }) ||
+              aiWords.find((x) => {
+                const candidateKana = (x.k || x.kana || "").trim();
+                return candidateKana && candidateKana === base.word.trim();
+              }) ||
+              aiWords[i] ||
+              {};
+            return this.normalizeWordItem(found, base, strategy.code);
+          });
+        } catch (err) {
+          if (chunk.length <= 1) {
+            throw err;
+          }
+          if (typeof onSubSplit === "function") onSubSplit(chunk.length);
+          const mid = Math.ceil(chunk.length / 2);
+          const left = await this.fetchChunkWithFallback(chunk.slice(0, mid), strategy, onSubSplit);
+          const right = await this.fetchChunkWithFallback(chunk.slice(mid), strategy, onSubSplit);
+          return [...left, ...right];
+        }
+      },
+
       async generateWordsInBatches(rawList, strategy, onProgress) {
-        const batchSize = strategy.vocabBatchSize || 10;
+        const batchSize = strategy.code === "ja"
+          ? Math.max(3, Number(AppState.settings.jaBatchSize) || 15)
+          : (strategy.vocabBatchSize || 20);
         const collected = [];
         const totalBatches = Math.ceil(rawList.length / batchSize);
 
         for (let b = 0; b < totalBatches; b++) {
           const chunk = rawList.slice(b * batchSize, (b + 1) * batchSize);
           if (typeof onProgress === "function") {
-            onProgress(b + 1, totalBatches, chunk.length);
+            onProgress(b + 1, totalBatches, chunk.length, false);
           }
-          const result = await this.callGemini(strategy.buildVocabPrompt(chunk));
-          const aiWords = Array.isArray(result.words) ? result.words : [];
-
-          for (let i = 0; i < chunk.length; i++) {
-            const base = chunk[i];
-            const found =
-              aiWords.find((x) => {
-                const candidate = (x.surface || x.word || "").trim().toLowerCase();
-                return candidate && candidate === base.word.toLowerCase();
-              }) ||
-              aiWords.find((x) => {
-                const candidateKana = (x.kana || "").trim();
-                return candidateKana && candidateKana === base.word.trim();
-              }) ||
-              aiWords[i] ||
-              {};
-            collected.push(this.normalizeWordItem(found, base, strategy.code));
-          }
+          const items = await this.fetchChunkWithFallback(chunk, strategy, (failedSize) => {
+            if (typeof onProgress === "function") {
+              onProgress(b + 1, totalBatches, failedSize, true);
+            }
+          });
+          collected.push(...items);
         }
         return collected;
       },
@@ -1419,7 +1603,7 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             contents: [{ role: "user", parts: [{ text: prompt }] }],
-            generationConfig: { temperature: 0.2, responseMimeType: "application/json" }
+            generationConfig: { temperature: 0.2, maxOutputTokens: 1024, responseMimeType: "application/json" }
           })
         });
         if (!resp.ok) {
@@ -1428,13 +1612,19 @@
         const data = await resp.json();
         const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
         return this.extractJsonObject(txt);
+      },
+
+      async analyzeSentence(sentenceText, langCode) {
+        const strat = LanguageStrategies[langCode === "ja" ? "ja" : "en"];
+        return this.callGemini(strat.buildSentenceAnalysisPrompt(sentenceText), 2048);
       }
     };
 
     const IndexedDbStore = {
       dbName: "LexiFlowStudioDB",
-      version: 1,
-      storeName: "sessions",
+      version: 2,
+      storeSessions: "sessions",
+      storeAnalyses: "sentenceAnalyses",
       db: null,
 
       open() {
@@ -1443,8 +1633,11 @@
           const req = indexedDB.open(this.dbName, this.version);
           req.onupgradeneeded = (e) => {
             const db = e.target.result;
-            if (!db.objectStoreNames.contains(this.storeName)) {
-              db.createObjectStore(this.storeName, { keyPath: "id" });
+            if (!db.objectStoreNames.contains(this.storeSessions)) {
+              db.createObjectStore(this.storeSessions, { keyPath: "id" });
+            }
+            if (!db.objectStoreNames.contains(this.storeAnalyses)) {
+              db.createObjectStore(this.storeAnalyses, { keyPath: "id" });
             }
           };
           req.onsuccess = (e) => {
@@ -1477,8 +1670,8 @@
         AppState.session.lang = AppState.settings.lang;
         const payload = JSON.parse(JSON.stringify(AppState.session));
         return new Promise((resolve, reject) => {
-          const tx = db.transaction(this.storeName, "readwrite");
-          tx.objectStore(this.storeName).put(payload);
+          const tx = db.transaction(this.storeSessions, "readwrite");
+          tx.objectStore(this.storeSessions).put(payload);
           tx.oncomplete = () => resolve(payload);
           tx.onerror = () => reject(tx.error);
         });
@@ -1487,8 +1680,8 @@
       async getAllSessions() {
         const db = await this.open();
         return new Promise((resolve, reject) => {
-          const tx = db.transaction(this.storeName, "readonly");
-          const req = tx.objectStore(this.storeName).getAll();
+          const tx = db.transaction(this.storeSessions, "readonly");
+          const req = tx.objectStore(this.storeSessions).getAll();
           req.onsuccess = () => {
             const list = (req.result || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
             resolve(list);
@@ -1500,8 +1693,65 @@
       async deleteSession(id) {
         const db = await this.open();
         return new Promise((resolve, reject) => {
-          const tx = db.transaction(this.storeName, "readwrite");
-          tx.objectStore(this.storeName).delete(id);
+          const tx = db.transaction(this.storeSessions, "readwrite");
+          tx.objectStore(this.storeSessions).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      },
+
+      makeAnalysisId(langCode, sentenceText) {
+        return `${langCode || "en"}::${String(sentenceText || "").trim()}`;
+      },
+
+      async getSentenceAnalysis(langCode, sentenceText) {
+        const db = await this.open();
+        const id = this.makeAnalysisId(langCode, sentenceText);
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(this.storeAnalyses, "readonly");
+          const req = tx.objectStore(this.storeAnalyses).get(id);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      },
+
+      async saveSentenceAnalysis(langCode, sentenceText, zhText, analysisData) {
+        const db = await this.open();
+        const id = this.makeAnalysisId(langCode, sentenceText);
+        const record = {
+          id,
+          lang: langCode || "en",
+          sentence: String(sentenceText || "").trim(),
+          zh: String(zhText || "").trim(),
+          analysis: analysisData,
+          updatedAt: Date.now()
+        };
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(this.storeAnalyses, "readwrite");
+          tx.objectStore(this.storeAnalyses).put(record);
+          tx.oncomplete = () => resolve(record);
+          tx.onerror = () => reject(tx.error);
+        });
+      },
+
+      async getAllSentenceAnalyses() {
+        const db = await this.open();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(this.storeAnalyses, "readonly");
+          const req = tx.objectStore(this.storeAnalyses).getAll();
+          req.onsuccess = () => {
+            const list = (req.result || []).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            resolve(list);
+          };
+          req.onerror = () => reject(req.error);
+        });
+      },
+
+      async deleteSentenceAnalysis(id) {
+        const db = await this.open();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(this.storeAnalyses, "readwrite");
+          tx.objectStore(this.storeAnalyses).delete(id);
           tx.oncomplete = () => resolve();
           tx.onerror = () => reject(tx.error);
         });
@@ -1509,16 +1759,24 @@
     };
 
     const QuizSrsEngine = {
-      updateSrs(wordObj, remembered) {
+      updateSrs(wordObj, quality) {
+        // quality: 'strong' (no hint), 'cued' (used context/option), 'forgot'
         const srs = wordObj.srs || { reps: 0, intervalDays: 0, dueAt: Date.now(), ease: 2.5 };
-        if (remembered) {
+        if (quality === "strong") {
           const nextReps = srs.reps + 1;
-          const idx = Math.min(nextReps - 1, SRS_INTERVALS_DAYS.length - 1);
+          const idx = Math.min(nextReps, SRS_INTERVALS_DAYS.length - 1);
           const intervalDays = SRS_INTERVALS_DAYS[idx];
           srs.reps = nextReps;
           srs.intervalDays = intervalDays;
           srs.dueAt = Date.now() + intervalDays * 24 * 60 * 60 * 1000;
-          srs.ease = Math.min(3.0, Number((srs.ease + 0.1).toFixed(2)));
+          srs.ease = Math.min(3.0, Number((srs.ease + 0.15).toFixed(2)));
+        } else if (quality === "cued") {
+          const nextReps = Math.max(1, srs.reps);
+          const idx = Math.min(nextReps - 1, SRS_INTERVALS_DAYS.length - 1);
+          const intervalDays = Math.max(1, Math.floor(SRS_INTERVALS_DAYS[idx] * 0.6));
+          srs.reps = nextReps;
+          srs.intervalDays = intervalDays;
+          srs.dueAt = Date.now() + intervalDays * 24 * 60 * 60 * 1000;
         } else {
           srs.reps = 0;
           srs.intervalDays = 1;
@@ -1548,6 +1806,13 @@
     };
 
     const UiController = {
+      modalState: {
+        lang: "en",
+        sentence: "",
+        zh: "",
+        analysis: null
+      },
+
       toast(msg) {
         const el = document.getElementById("toast");
         el.textContent = msg;
@@ -1610,7 +1875,7 @@
 
       loadLocalSettings() {
         try {
-          const saved = JSON.parse(localStorage.getItem("lexiflow_settings_v3") || "null");
+          const saved = JSON.parse(localStorage.getItem("lexiflow_settings_v4") || "null");
           if (saved) {
             AppState.settings = {
               ...AppState.settings,
@@ -1625,7 +1890,7 @@
       },
 
       persistSettings() {
-        localStorage.setItem("lexiflow_settings_v3", JSON.stringify(AppState.settings));
+        localStorage.setItem("lexiflow_settings_v4", JSON.stringify(AppState.settings));
       },
 
       applyLanguageUi() {
@@ -1663,6 +1928,7 @@
         const s = AppState.settings;
         document.getElementById("apiKeyInput").value = s.apiKey || "";
         document.getElementById("apiModelInput").value = s.model || "gemini-3.5-flash-lite";
+        document.getElementById("jaBatchSizeInput").value = s.jaBatchSize || 15;
         document.getElementById("ttsRateRange").value = s.ttsRate || 1.0;
         document.getElementById("rateValueLabel").textContent = `${Number(s.ttsRate || 1.0).toFixed(2)}x`;
 
@@ -1698,7 +1964,10 @@
         });
         if (tabName === "reading") this.renderReadingTab();
         if (tabName === "quiz") this.renderQuizHeader();
-        if (tabName === "archive") this.renderArchiveList();
+        if (tabName === "archive") {
+          this.renderArchiveList();
+          this.renderSavedAnalysesList();
+        }
       },
 
       renderPlan() {
@@ -1847,21 +2116,57 @@
           return;
         }
 
-        passagesContainer.innerHTML = generated.map((p, idx) => {
-          const targetWords = (p.wordList || []).map((w) => w.word || w);
-          let bodyHtml = this.escapeHtml(p.content || "");
-          for (const w of targetWords) {
-            if (!w) continue;
-            const cleanW = String(w).trim();
-            if (/^[a-zA-Z0-9_-]+$/.test(cleanW)) {
-              const re = new RegExp(`\\b(${cleanW.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:s|es|ed|ing|d|ly)?)\\b`, "gi");
-              bodyHtml = bodyHtml.replace(re, '<mark class="vocab-hit">$1</mark>');
-            } else {
-              const reJp = new RegExp(`(${cleanW.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "g");
-              bodyHtml = bodyHtml.replace(reJp, '<mark class="vocab-hit">$1</mark>');
+        const activeLang = AppState.settings.lang;
+        passagesContainer.innerHTML = generated.map((rawP, pIdx) => {
+          const p = AiPromptService.normalizePassageItem(
+            rawP,
+            rawP.wordList,
+            rawP.level,
+            rawP.genre,
+            rawP.groupIndex || pIdx + 1,
+            activeLang
+          );
+          rawP.sentences = p.sentences;
+          const targetWords = p.wordList || [];
+          const speakAllText = `${p.title || ""}。 ${p.content || ""}`;
+          const toggleLabel = p.showBilingual ? "隱藏中文翻譯" : "顯示中文翻譯";
+
+          const highlightSegment = (seg) => {
+            let html = this.escapeHtml(seg || "");
+            for (const w of targetWords) {
+              if (!w) continue;
+              const cleanW = String(w).trim();
+              if (/^[a-zA-Z0-9_-]+$/.test(cleanW)) {
+                const re = new RegExp(`\\b(${cleanW.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:s|es|ed|ing|d|ly)?)\\b`, "gi");
+                html = html.replace(re, '<mark class="vocab-hit">$1</mark>');
+              } else {
+                const reJp = new RegExp(`(${cleanW.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "g");
+                html = html.replace(reJp, '<mark class="vocab-hit">$1</mark>');
+              }
             }
-          }
-          const speakText = `${p.title || ""}。 ${p.content || ""}`;
+            return html;
+          };
+
+          const contentViewHtml = p.showBilingual
+            ? (p.sentences || []).map((s, sIdx) => `
+                <div class="bilingual-line-card">
+                  <div class="bilingual-top">
+                    <div class="bilingual-target">${highlightSegment(s.text)}</div>
+                    <div class="bilingual-actions">
+                      ${this.renderSpeakerBtn(`p_${pIdx}_s_${sIdx}`, s.text, "", "btn-ghost")}
+                      <button
+                        type="button"
+                        class="btn-ghost"
+                        data-analyze-passage="${pIdx}"
+                        data-analyze-sentence-idx="${sIdx}"
+                        title="解析單字/片語與句型/文法"
+                      >💡</button>
+                    </div>
+                  </div>
+                  <div class="bilingual-zh">${this.escapeHtml(s.zh || "（此句尚無獨立中文翻譯，可點擊 💡 進行完整解析）")}</div>
+                </div>
+              `).join("")
+            : `<div class="passage-body">${highlightSegment(p.content)}</div>`;
 
           return `
             <div class="passage-group">
@@ -1872,10 +2177,13 @@
                   <span class="badge">${this.escapeHtml(p.genre === "說明文" ? "說明文 (Expository)" : p.genre)}</span>
                   <strong style="margin-left: 0.35rem; font-size: 1.05rem;">${this.escapeHtml(p.title || "")}</strong>
                 </div>
-                ${this.renderSpeakerBtn(`passage_${idx}`, speakText, "朗讀文章")}
+                <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+                  <button type="button" data-toggle-bilingual="${pIdx}">🌐 ${toggleLabel}</button>
+                  ${this.renderSpeakerBtn(`passage_${pIdx}`, speakAllText, "朗讀全文")}
+                </div>
               </div>
-              <div class="muted">本組目標單字：${this.escapeHtml(targetWords.join(AppState.settings.lang === "ja" ? "、" : ", "))}</div>
-              <div class="passage-body">${bodyHtml}</div>
+              <div class="muted">本組目標單字：${this.escapeHtml(targetWords.join(activeLang === "ja" ? "、" : ", "))}</div>
+              ${contentViewHtml}
               ${p.summaryZh ? `<div class="status-line"><strong>中文大意：</strong>${this.escapeHtml(p.summaryZh)}</div>` : ""}
             </div>
           `;
@@ -1913,7 +2221,59 @@
         let promptHtml = "";
         let answerAreaHtml = "";
 
-        if (qState.mode === "cloze") {
+        if (qState.mode === "recall_delayed") {
+          promptHtml = `
+            <div class="muted">延後顯示選項（先在腦中主動回想${strat.targetLabel}單字「${this.escapeHtml(current.word)}」的意思，再點選顯示選項）</div>
+            <h3 style="margin: 0.55rem 0; display: flex; align-items: center; gap: 0.5rem;">
+              <span>${this.escapeHtml(current.word)} ${current.pos ? `(${this.escapeHtml(current.pos)})` : ""}</span>
+              ${this.renderSpeakerBtn("quiz_delayed_w", current.word, "")}
+            </h3>
+          `;
+          if (!qState.revealOptions && !qState.answered) {
+            answerAreaHtml = `<button type="button" id="revealOptionsBtn" class="btn-primary">👁️ 已在腦中回想，顯示選項</button>`;
+          } else {
+            answerAreaHtml = qState.currentOptions.map((opt) => {
+              let cls = "quiz-option";
+              if (qState.answered) {
+                if (opt.word === current.word) cls += " correct";
+                else if (qState.selectedChoice === opt.word) cls += " wrong";
+              }
+              return `<button type="button" class="${cls}" data-choice-zh="${this.escapeHtml(opt.meaningZh)}" ${qState.answered ? "disabled" : ""}>${this.escapeHtml(opt.meaningZh)}</button>`;
+            }).join("");
+          }
+        } else if (qState.mode === "recall_progressive") {
+          const p1 = current.phrases?.[0]?.text || "";
+          const ill = current.illustrative?.text || "";
+          promptHtml = `
+            <div class="muted">漸進提示（先看裸詞回想；真的想不起來再逐層加提示，最後依提取程度自我評分）</div>
+            <h3 style="margin: 0.55rem 0; display: flex; align-items: center; gap: 0.5rem;">
+              <span>${this.escapeHtml(current.word)} ${current.pos ? `(${this.escapeHtml(current.pos)})` : ""}</span>
+              ${this.renderSpeakerBtn("quiz_prog_w", current.word, "")}
+            </h3>
+            ${qState.hintStage >= 1 && p1 ? `<div class="status-line">提示 1（情境速記短句）：<strong>${this.escapeHtml(p1)}</strong></div>` : ""}
+            ${qState.hintStage >= 2 && ill ? `<div class="status-line">提示 2（情境式例句）：<strong>${this.escapeHtml(ill)}</strong></div>` : ""}
+            ${qState.hintStage >= 3 ? `<div class="status-line"><strong>解答：</strong>${this.escapeHtml(current.meaningZh)}</div>` : ""}
+          `;
+
+          if (!qState.answered) {
+            const hintBtns = [];
+            if (qState.hintStage < 1 && p1) hintBtns.push(`<button type="button" data-hint-step="1">加提示：速記短句</button>`);
+            if (qState.hintStage < 2 && ill) hintBtns.push(`<button type="button" data-hint-step="2">加提示：情境例句</button>`);
+            if (qState.hintStage < 3) hintBtns.push(`<button type="button" data-hint-step="3" class="btn-primary">顯示中文解答</button>`);
+
+            answerAreaHtml = `
+              <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.7rem;">${hintBtns.join("")}</div>
+              ${qState.hintStage >= 3 ? `
+                <div class="muted" style="margin-bottom: 0.35rem;">請選擇你的主動提取品質（影響下次複習間隔）：</div>
+                <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+                  <button type="button" class="quiz-option" data-self-rate="strong">⚡ 免提示直接想出（間隔拉長）</button>
+                  <button type="button" class="quiz-option" data-self-rate="cued">💡 看提示才想起來（適中複習）</button>
+                  <button type="button" class="quiz-option" data-self-rate="forgot">↺ 沒想出來（盡快重現）</button>
+                </div>
+              ` : ""}
+            `;
+          }
+        } else if (qState.mode === "cloze") {
           const candidates = [
             current.illustrative?.text,
             ...(current.phrases || []).map((p) => p.text)
@@ -2007,6 +2367,127 @@
         `;
       },
 
+      renderAnalysisModalContent() {
+        const body = document.getElementById("analysisModalBody");
+        const st = this.modalState;
+        const data = st.analysis;
+
+        const vocabHtml = Array.isArray(data?.vocabAndPhrases) && data.vocabAndPhrases.length > 0
+          ? data.vocabAndPhrases.map((v) => `
+              <div class="word-card">
+                <div>
+                  <strong>${this.escapeHtml(v.term || "")}</strong>
+                  ${v.posOrType ? `<span class="badge">${this.escapeHtml(v.posOrType)}</span>` : ""}
+                  <span style="margin-left: 0.35rem;">${this.escapeHtml(v.meaningZh || "")}</span>
+                </div>
+                ${v.note ? `<div class="muted" style="margin-top: 0.25rem;">${this.escapeHtml(v.note)}</div>` : ""}
+              </div>
+            `).join("")
+          : `<p class="muted">尚無單字與片語解析資料。</p>`;
+
+        const syn = data?.grammarAndSyntax || {};
+        const tips = Array.isArray(syn.grammarTips) ? syn.grammarTips : [];
+        const grammarHtml = `
+          <div class="word-card">
+            <div><strong>主要句型 / 骨架：</strong>${this.escapeHtml(syn.mainStructure || "")}</div>
+            <div style="margin-top: 0.45rem;"><strong>子句 / 修飾 / 助詞結構：</strong>${this.escapeHtml(syn.clausesAndModifiers || "")}</div>
+            ${tips.length > 0 ? `
+              <div style="margin-top: 0.45rem;">
+                <strong>文法重點提醒：</strong>
+                <ul style="margin: 0.25rem 0 0; padding-left: 1.2rem;">
+                  ${tips.map((t) => `<li>${this.escapeHtml(t)}</li>`).join("")}
+                </ul>
+              </div>
+            ` : ""}
+          </div>
+        `;
+
+        body.innerHTML = `
+          <div class="bilingual-line-card">
+            <div class="bilingual-top">
+              <div class="bilingual-target"><strong>${this.escapeHtml(st.sentence)}</strong></div>
+              ${this.renderSpeakerBtn("modal_sentence_tts", st.sentence, "朗讀")}
+            </div>
+            ${st.zh ? `<div class="bilingual-zh">${this.escapeHtml(st.zh)}</div>` : ""}
+          </div>
+
+          <h4 style="margin: 0.9rem 0 0.4rem;">1) 單字 & 片語</h4>
+          ${vocabHtml}
+
+          <h4 style="margin: 0.9rem 0 0.4rem;">2) 句型 & 文法</h4>
+          ${grammarHtml}
+
+          <div style="margin-top: 0.9rem; display: flex; gap: 0.5rem; justify-content: flex-end; flex-wrap: wrap;">
+            <button type="button" id="saveAnalysisDbBtn" class="btn-primary" ${data ? "" : "disabled"}>💾 儲存解析至 IndexedDB</button>
+          </div>
+        `;
+      },
+
+      async openSentenceAnalysis(sentenceText, zhText, langCode) {
+        TtsEngine.stop();
+        const backdrop = document.getElementById("analysisModalBackdrop");
+        this.modalState = {
+          lang: langCode || AppState.settings.lang || "en",
+          sentence: sentenceText,
+          zh: zhText || "",
+          analysis: null
+        };
+        backdrop.classList.add("open");
+        backdrop.setAttribute("aria-hidden", "false");
+
+        // Check IndexedDB first
+        try {
+          const cached = await IndexedDbStore.getSentenceAnalysis(this.modalState.lang, sentenceText);
+          if (cached && cached.analysis) {
+            this.modalState.analysis = cached.analysis;
+            this.renderAnalysisModalContent();
+            this.toast("已載入 IndexedDB 既有的句子解析");
+            return;
+          }
+        } catch (_) {}
+
+        document.getElementById("analysisModalBody").innerHTML = `
+          <div class="status-line">正在呼叫 API 解析「${this.escapeHtml(sentenceText)}」的單字/片語與句型/文法...</div>
+        `;
+
+        try {
+          const res = await AiPromptService.analyzeSentence(sentenceText, this.modalState.lang);
+          this.modalState.analysis = res;
+          this.renderAnalysisModalContent();
+        } catch (err) {
+          document.getElementById("analysisModalBody").innerHTML = `
+            <div class="status-line">❌ 解析失敗：${this.escapeHtml(err.message)}</div>
+          `;
+        }
+      },
+
+      async renderSavedAnalysesList() {
+        const container = document.getElementById("savedAnalysesList");
+        const badge = document.getElementById("savedAnalysesCountBadge");
+        try {
+          const list = await IndexedDbStore.getAllSentenceAnalyses();
+          badge.textContent = `${list.length} 筆`;
+          if (!list || list.length === 0) {
+            container.innerHTML = `<p class="muted">尚未儲存任何逐句深度解析（在分組閱讀開啟逐句中譯後點 <code>💡</code> 即可解析並存入）。</p>`;
+            return;
+          }
+          container.innerHTML = list.map((rec) => `
+            <div class="archive-item">
+              <div style="flex: 1; min-width: 220px;">
+                <strong>${this.escapeHtml(rec.sentence)}</strong>
+                ${rec.zh ? `<div class="muted">${this.escapeHtml(rec.zh)}</div>` : ""}
+              </div>
+              <div style="display: flex; gap: 0.4rem;">
+                <button type="button" data-view-analysis-id="${this.escapeHtml(rec.id)}">查看解析</button>
+                <button type="button" class="btn-danger" data-del-analysis-id="${this.escapeHtml(rec.id)}">刪除</button>
+              </div>
+            </div>
+          `).join("");
+        } catch (err) {
+          container.innerHTML = `<p class="muted">讀取解析紀錄失敗：${this.escapeHtml(err.message)}</p>`;
+        }
+      },
+
       async renderArchiveList() {
         const container = document.getElementById("archiveListContainer");
         try {
@@ -2050,6 +2531,7 @@
           if (btn) this.switchTab(btn.dataset.tab);
         });
 
+        // Speaker toggle (every speaker button stops if already active)
         document.addEventListener("click", (e) => {
           const spkBtn = e.target.closest("[data-speaker-id]");
           if (spkBtn) {
@@ -2060,6 +2542,33 @@
           }
         });
 
+        // Analysis Modal close & save
+        const modalBackdrop = document.getElementById("analysisModalBackdrop");
+        const closeModal = () => {
+          TtsEngine.stop();
+          modalBackdrop.classList.remove("open");
+          modalBackdrop.setAttribute("aria-hidden", "true");
+        };
+        document.getElementById("closeAnalysisModalBtn").addEventListener("click", closeModal);
+        modalBackdrop.addEventListener("click", (e) => {
+          if (e.target === modalBackdrop) closeModal();
+        });
+
+        document.getElementById("analysisModalBody").addEventListener("click", async (e) => {
+          if (e.target.closest("#saveAnalysisDbBtn")) {
+            const st = this.modalState;
+            if (!st.analysis || !st.sentence) return;
+            try {
+              await IndexedDbStore.saveSentenceAnalysis(st.lang, st.sentence, st.zh, st.analysis);
+              await this.renderSavedAnalysesList();
+              this.toast("句子深度解析已存入 IndexedDB");
+            } catch (err) {
+              this.toast(`儲存失敗：${err.message}`);
+            }
+          }
+        });
+
+        // Settings Drawer
         const backdrop = document.getElementById("settingsDrawerBackdrop");
         document.getElementById("openSettingsBtn").addEventListener("click", () => {
           TtsEngine.stop();
@@ -2120,6 +2629,7 @@
         document.getElementById("saveSettingsBtn").addEventListener("click", () => {
           AppState.settings.apiKey = document.getElementById("apiKeyInput").value.trim();
           AppState.settings.model = document.getElementById("apiModelInput").value.trim() || "gemini-3.5-flash-lite";
+          AppState.settings.jaBatchSize = Math.max(3, Math.min(30, Number(document.getElementById("jaBatchSizeInput").value) || 15));
           AppState.settings.ttsRate = Number(document.getElementById("ttsRateRange").value) || 1.0;
           this.persistSettings();
           this.applyLanguageUi();
@@ -2130,6 +2640,7 @@
           this.toast("設定已儲存");
         });
 
+        // Plan inputs
         ["planDays", "planTargetWords", "planDailyMinutes", "planVocabRatio", "planManualCap"].forEach((id) => {
           document.getElementById(id).addEventListener("input", () => {
             AppState.settings.plan = {
@@ -2150,6 +2661,7 @@
           this.toast(`今日建議新字上限為 ${info.recommendedDailyNew} 字，請輸入單字開始生成`);
         });
 
+        // Vocab generation
         document.getElementById("generateVocabBtn").addEventListener("click", async () => {
           TtsEngine.stop();
           const rawList = AiPromptService.parseRawWords(document.getElementById("wordInputArea").value);
@@ -2175,9 +2687,11 @@
           statusEl.textContent = `正在使用 ${AppState.settings.model} 生成 ${rawList.length} 個單字的情境式例句與情境速記短句...`;
 
           try {
-            const merged = await AiPromptService.generateWordsInBatches(rawList, strat, (batchIdx, totalBatches) => {
-              if (totalBatches > 1) {
-                statusEl.textContent = `日文單字欄位較精細，正分批生成第 ${batchIdx} / ${totalBatches} 批（每批最多 ${strat.vocabBatchSize} 字）...`;
+            const merged = await AiPromptService.generateWordsInBatches(rawList, strat, (batchIdx, totalBatches, chunkLen, isSplit) => {
+              if (isSplit) {
+                statusEl.textContent = `批次量較大時自動拆半重試（目前子批 ${chunkLen} 字）...`;
+              } else if (totalBatches > 1) {
+                statusEl.textContent = `正分批生成第 ${batchIdx} / ${totalBatches} 批（每批最多 ${strat.vocabBatchSize} 字）...`;
               }
             });
 
@@ -2228,9 +2742,9 @@
           const strat = AiPromptService.getStrategy();
           try {
             const parsed = AiPromptService.extractJsonObject(rawPaste);
-            const rawWords = Array.isArray(parsed.words) ? parsed.words : [];
+            const rawWords = Array.isArray(parsed.words) ? parsed.words : (Array.isArray(parsed.w) ? parsed.w : []);
             if (rawWords.length === 0) {
-              throw new Error("貼上內容中未找到 words 陣列");
+              throw new Error("貼上內容中未找到單字陣列");
             }
             const words = rawWords.map((w) => AiPromptService.normalizeWordItem(w, null, strat.code));
             AppState.session.id = null;
@@ -2238,15 +2752,14 @@
             AppState.session.lang = strat.code;
             AppState.session.words = words;
             AppState.session.passages = Array.isArray(parsed.passages)
-              ? parsed.passages.map((p, idx) => ({
-                  groupIndex: p.groupIndex || idx + 1,
-                  wordList: p.wordList || words.map((w) => w.word),
-                  level: AppState.session.level || strat.defaultLevel,
-                  genre: AppState.session.genre || "故事",
-                  title: p.title || `第 ${idx + 1} 組閱讀短文`,
-                  content: p.content || "",
-                  summaryZh: p.summaryZh || ""
-                }))
+              ? parsed.passages.map((p, idx) => AiPromptService.normalizePassageItem(
+                  p,
+                  p.wordList || words.map((w) => w.word),
+                  AppState.session.level || strat.defaultLevel,
+                  AppState.session.genre || "故事",
+                  p.groupIndex || idx + 1,
+                  strat.code
+                ))
               : [];
 
             this.renderVocabCards();
@@ -2262,6 +2775,7 @@
           this.switchTab("reading");
         });
 
+        // Reading controls
         document.getElementById("readingLevelSelect").addEventListener("change", (e) => {
           AppState.session.level = e.target.value;
         });
@@ -2300,27 +2814,54 @@
 
           const statusEl = document.getElementById("readingStatusLine");
           statusEl.style.display = "block";
-          statusEl.textContent = `正在逐組生成第 ${targetGroup.groupIndex} / ${groups.length} 組（${level}・${genre}）文章...`;
+          statusEl.textContent = `正在逐組生成第 ${targetGroup.groupIndex} / ${groups.length} 組（${level}・${genre}）文章與逐句中譯...`;
 
           try {
             const res = await AiPromptService.callGemini(
-              strat.buildPassagePrompt(targetGroup.words, level, genre, targetGroup.groupIndex, groups.length)
+              strat.buildPassagePrompt(targetGroup.words, level, genre, targetGroup.groupIndex, groups.length),
+              8192
             );
-            AppState.session.passages.push({
-              groupIndex: targetGroup.groupIndex,
-              wordList: targetGroup.words.map((w) => w.word),
+            const item = AiPromptService.normalizePassageItem(
+              res,
+              targetGroup.words.map((w) => w.word),
               level,
               genre,
-              title: res.title || `第 ${targetGroup.groupIndex} 組文章`,
-              content: res.content || "",
-              summaryZh: res.summaryZh || ""
-            });
+              targetGroup.groupIndex,
+              strat.code
+            );
+            AppState.session.passages.push(item);
             this.renderReadingTab();
-            statusEl.textContent = `✅ 第 ${targetGroup.groupIndex} 組文章已完成，可繼續點選生成下一組。`;
+            statusEl.textContent = `✅ 第 ${targetGroup.groupIndex} 組文章與逐句中譯已完成，可繼續點選生成下一組。`;
             this.toast(`第 ${targetGroup.groupIndex} 組文章已生成`);
           } catch (err) {
             statusEl.textContent = `❌ ${err.message}`;
             this.toast(err.message);
+          }
+        });
+
+        // Passage container delegation: toggle bilingual sentence mode & open 💡 analysis
+        document.getElementById("passagesContainer").addEventListener("click", (e) => {
+          const toggleBtn = e.target.closest("[data-toggle-bilingual]");
+          if (toggleBtn) {
+            TtsEngine.stop();
+            const pIdx = Number(toggleBtn.dataset.toggleBilingual);
+            const passage = AppState.session.passages[pIdx];
+            if (passage) {
+              passage.showBilingual = !passage.showBilingual;
+              this.renderReadingTab();
+            }
+            return;
+          }
+
+          const analyzeBtn = e.target.closest("[data-analyze-passage]");
+          if (analyzeBtn) {
+            const pIdx = Number(analyzeBtn.dataset.analyzePassage);
+            const sIdx = Number(analyzeBtn.dataset.analyzeSentenceIdx);
+            const passage = AppState.session.passages[pIdx];
+            const sentObj = passage?.sentences?.[sIdx];
+            if (sentObj && sentObj.text) {
+              this.openSentenceAnalysis(sentObj.text, sentObj.zh || "", passage.lang || AppState.settings.lang);
+            }
           }
         });
 
@@ -2331,6 +2872,7 @@
           this.toast("已重設已生成的文章組別");
         });
 
+        // Archive Save / Load / Delete
         const handleSave = async () => {
           if (!AppState.session.words || AppState.session.words.length === 0) {
             this.toast("目前沒有可儲存的單字內容");
@@ -2377,6 +2919,31 @@
           }
         });
 
+        document.getElementById("savedAnalysesList").addEventListener("click", async (e) => {
+          const viewBtn = e.target.closest("[data-view-analysis-id]");
+          const delBtn = e.target.closest("[data-del-analysis-id]");
+          if (viewBtn) {
+            const list = await IndexedDbStore.getAllSentenceAnalyses();
+            const found = list.find((item) => item.id === viewBtn.dataset.viewAnalysisId);
+            if (found) {
+              this.modalState = {
+                lang: found.lang || "en",
+                sentence: found.sentence,
+                zh: found.zh || "",
+                analysis: found.analysis
+              };
+              document.getElementById("analysisModalBackdrop").classList.add("open");
+              document.getElementById("analysisModalBackdrop").setAttribute("aria-hidden", "false");
+              this.renderAnalysisModalContent();
+            }
+          } else if (delBtn) {
+            await IndexedDbStore.deleteSentenceAnalysis(delBtn.dataset.delAnalysisId);
+            await this.renderSavedAnalysesList();
+            this.toast("已刪除該筆句子解析");
+          }
+        });
+
+        // Quiz & Active Recall SRS
         document.getElementById("startQuizBtn").addEventListener("click", () => {
           TtsEngine.stop();
           const words = AppState.session.words || [];
@@ -2396,6 +2963,8 @@
             score: 0,
             answered: false,
             selectedChoice: null,
+            revealOptions: false,
+            hintStage: 0,
             aiFeedback: "",
             currentOptions: null
           };
@@ -2410,19 +2979,44 @@
             (w) => w.word.toLowerCase() === current.word.toLowerCase()
           ) || current;
 
+          const revealOptBtn = e.target.closest("#revealOptionsBtn");
+          const hintStepBtn = e.target.closest("[data-hint-step]");
+          const selfRateBtn = e.target.closest("[data-self-rate]");
           const choiceTarget = e.target.closest("[data-choice-target]");
           const choiceZh = e.target.closest("[data-choice-zh]");
           const aiBtn = e.target.closest("#submitAiWriteBtn");
           const nextBtn = e.target.closest("#nextQuizBtn");
 
-          if (choiceTarget && !qState.answered) {
+          if (revealOptBtn) {
+            qState.revealOptions = true;
+            this.renderQuizQuestion();
+          } else if (hintStepBtn && !qState.answered) {
+            qState.hintStage = Math.max(qState.hintStage, Number(hintStepBtn.dataset.hintStep) || 1);
+            this.renderQuizQuestion();
+          } else if (selfRateBtn && !qState.answered) {
+            TtsEngine.stop();
+            const rate = selfRateBtn.dataset.selfRate;
+            qState.answered = true;
+            QuizSrsEngine.updateSrs(sessionWord, rate);
+            if (rate === "strong") {
+              qState.score += 15;
+              qState.aiFeedback = `⚡ 免提示主動提取成功！間隔複習更新為 ${sessionWord.srs.intervalDays} 天後。`;
+            } else if (rate === "cued") {
+              qState.score += 8;
+              qState.aiFeedback = `💡 借助情境提示想出！間隔複習更新為 ${sessionWord.srs.intervalDays} 天後。`;
+            } else {
+              qState.aiFeedback = `↺ 已列入盡快複習清單（12 小時後再測），下次先看情境短語強化記憶。`;
+            }
+            this.renderQuizQuestion();
+            this.renderQuizHeader();
+          } else if (choiceTarget && !qState.answered) {
             TtsEngine.stop();
             const picked = choiceTarget.dataset.choiceTarget;
             qState.selectedChoice = picked;
             qState.answered = true;
             const ok = picked.toLowerCase() === current.word.toLowerCase();
             if (ok) qState.score += 10;
-            QuizSrsEngine.updateSrs(sessionWord, ok);
+            QuizSrsEngine.updateSrs(sessionWord, ok ? "strong" : "forgot");
             qState.aiFeedback = ok
               ? `✅ 答對了！間隔複習已更新為 ${sessionWord.srs.intervalDays} 天後。`
               : `❌ 正確答案是「${current.word}」（${current.meaningZh}），已安排盡快複習。`;
@@ -2435,7 +3029,7 @@
             qState.answered = true;
             const ok = picked === current.meaningZh;
             if (ok) qState.score += 10;
-            QuizSrsEngine.updateSrs(sessionWord, ok);
+            QuizSrsEngine.updateSrs(sessionWord, ok ? "strong" : "forgot");
             qState.aiFeedback = ok
               ? `✅ 答對了！間隔複習已更新為 ${sessionWord.srs.intervalDays} 天後。`
               : `❌ 正確中文翻譯為「${current.meaningZh}」，已安排盡快複習。`;
@@ -2456,7 +3050,7 @@
               qState.answered = true;
               const ok = Boolean(grade.isCorrect);
               if (ok) qState.score += Number(grade.score) || 10;
-              QuizSrsEngine.updateSrs(sessionWord, ok);
+              QuizSrsEngine.updateSrs(sessionWord, ok ? "strong" : "forgot");
               qState.aiFeedback = `${ok ? "✅" : "⚠️"} 得分：${grade.score ?? (ok ? 100 : 40)}｜${grade.feedback || ""}（參考釋義：${current.meaningZh}）`;
             } catch (err) {
               qState.answered = true;
@@ -2475,6 +3069,8 @@
               qState.currentIndex += 1;
               qState.answered = false;
               qState.selectedChoice = null;
+              qState.revealOptions = false;
+              qState.hintStage = 0;
               qState.aiFeedback = "";
               qState.currentOptions = null;
               this.renderQuizQuestion();
@@ -2492,6 +3088,7 @@
         this.renderReadingTab();
         this.renderQuizHeader();
         this.renderArchiveList();
+        this.renderSavedAnalysesList();
       }
     };
 
