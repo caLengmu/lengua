@@ -394,6 +394,15 @@
     background: var(--accent-primary);
     color: #fff;
   }
+  .blank-slot-btn.pending {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border-color: var(--text-muted);
+  }
+  .blank-slot-btn.pending:hover {
+    background: var(--text-secondary);
+    color: #fff;
+  }
   .blank-slot-btn.filled {
     background: var(--success-bg);
     color: var(--success-text);
@@ -402,6 +411,52 @@
   .blank-slot-btn.filled:hover {
     background: var(--success-text);
     color: #fff;
+  }
+  .blank-slot-btn.wrong {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border-color: var(--danger-text);
+  }
+  .blank-slot-btn.wrong:hover {
+    background: var(--danger-text);
+    color: #fff;
+  }
+
+  /* 文意選填字庫參考列 (A~J 未公布前劃掉已選；公布答案後恢復無底色) */
+  .word-bank-box {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.75rem 0.9rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .wb-chip {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.22rem 0.55rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    transition: all 0.15s;
+  }
+  .wb-chip.used {
+    opacity: 0.5;
+    text-decoration: line-through;
+    background: var(--bg-tertiary);
+    color: var(--text-muted);
+    border-color: var(--border-color);
+  }
+  .opt-used-tag {
+    font-size: 0.72rem;
+    background: var(--bg-tertiary);
+    color: var(--text-muted);
+    padding: 0.08rem 0.4rem;
+    border-radius: 4px;
+    margin-left: 0.35rem;
   }
 
   /* Options Grid */
@@ -430,8 +485,51 @@
     transition: all 0.15s;
   }
   .opt-btn:hover { border-color: var(--accent-primary); }
+  .opt-btn.selected { background: var(--bg-tertiary); border-color: var(--text-muted); color: var(--text-primary); font-weight: 700; }
   .opt-btn.correct { background: var(--success-bg); border-color: var(--success-text); color: var(--success-text); font-weight: 700; }
   .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger-text); color: var(--danger-text); }
+
+  .reveal-btn {
+    padding: 0.5rem 0.95rem;
+    border-radius: 10px;
+    border: none;
+    background: var(--accent-primary);
+    color: #fff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    box-shadow: var(--shadow-sm);
+    transition: background-color 0.15s ease;
+  }
+  .reveal-btn:hover {
+    background: var(--accent-hover);
+  }
+  .reveal-btn.revealed {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border: 1.5px solid var(--success-text);
+  }
+  .reset-section-btn {
+    padding: 0.45rem 0.8rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .reset-section-btn:hover {
+    border-color: var(--danger-text);
+    color: var(--danger-text);
+    background: var(--danger-bg);
+  }
 
   /* Action Bar for Sentence & Discourse Breakdown */
   .analysis-toggles {
@@ -771,7 +869,7 @@ const SECTIONS_META = [
   { id: 'sec01_vocab',     order: 1,  title: '(1) 詞彙題',     type: 'single_q',  ready: true },
   { id: 'sec02_cloze1',    order: 2,  title: '(2) 綜合測驗一', type: 'passage_q', ready: true },
   { id: 'sec03_cloze2',    order: 3,  title: '(3) 綜合測驗二', type: 'passage_q', ready: true },
-  { id: 'sec04_banked',    order: 4,  title: '(4) 文意選填',   type: 'passage_q', ready: false },
+  { id: 'sec04_banked',    order: 4,  title: '(4) 文意選填',   type: 'passage_q', ready: true },
   { id: 'sec05_discourse', order: 5,  title: '(5) 篇章結構',   type: 'passage_q', ready: false },
   { id: 'sec06_reading1',  order: 6,  title: '(6) 閱讀測驗一', type: 'passage_q', ready: false },
   { id: 'sec07_reading2',  order: 7,  title: '(7) 閱讀測驗二', type: 'passage_q', ready: false },
@@ -860,7 +958,27 @@ const VOCAB_SEED = [
   { id: 'vc2_11', sectionId: 'sec03_cloze2', qNum: 20, word: 'deformation', syllables: 'de-for-ma-tion', pos: 'n.', cefr: 'C1', zh: '變形、扭曲', collocations: ['resist deformation (抗變形／不易變形)'], context: "Circular shapes are stronger and can resist deformation under pressure." },
   { id: 'vc2_12', sectionId: 'sec03_cloze2', qNum: 20, word: 'tolerate', syllables: 'tol-er-ate', pos: 'v.', cefr: 'B2', zh: '承受、忍受、容忍', collocations: ['tolerate extreme pressure / differences (承受極端壓力／差異)'], context: "Materials used in aircraft must tolerate extreme pressure changes." },
   { id: 'vc2_13', sectionId: 'sec03_cloze2', qNum: 20, word: 'disintegrate', syllables: 'dis-in-te-grate', pos: 'v.', cefr: 'C1', zh: '解體、碎裂、瓦解', collocations: ['disintegrate mid-flight (在飛行途中解體)'], context: "Round windows help keep planes from disintegrating mid-flight." },
-  { id: 'vc2_14', sectionId: 'sec03_cloze2', qNum: 20, word: 'integrity', syllables: 'in-teg-ri-ty', pos: 'n.', cefr: 'C1', zh: '完整性、健全性；正直', collocations: ['structural integrity (結構完整性)'] , context: "Round designs are also used on spacecraft for their greater structural integrity." }
+  { id: 'vc2_14', sectionId: 'sec03_cloze2', qNum: 20, word: 'integrity', syllables: 'in-teg-ri-ty', pos: 'n.', cefr: 'C1', zh: '完整性、健全性；正直', collocations: ['structural integrity (結構完整性)'] , context: "Round designs are also used on spacecraft for their greater structural integrity." },
+
+  // -------------------- (4) 文意選填：特技替身演員 (第 21~30 題) --------------------
+  { id: 'vb1_01', sectionId: 'sec04_banked', qNum: 21, word: 'stunt', syllables: 'stunt', pos: 'n.', cefr: 'B2', zh: '特技、驚險動作', collocations: ['stunt person / stuntman (特技替身演員)', 'perform dangerous stunts (表演危險特技)'], context: "A stunt person is paid to perform dangerous acts in the movie industry." },
+  { id: 'vb1_02', sectionId: 'sec04_banked', qNum: 21, word: 'daring', syllables: 'dar-ing', pos: 'adj.', cefr: 'B2', zh: '大膽的、勇敢無畏的', collocations: ['daring actions / rescue (大膽的行動／救援)'], context: "The stunt performer is paid to do daring actions too risky for regular actors." },
+  { id: 'vb1_03', sectionId: 'sec04_banked', qNum: 21, word: 'deem', syllables: 'deem', pos: 'v.', cefr: 'C1', zh: '認為、視為（常用被動 be deemed + adj.）', collocations: ['be deemed too risky (被認為太過冒險)', 'deem it necessary to + V (認為有必要做…)'], context: "Those scenes were deemed too risky for the lead actor to perform." },
+  { id: 'vb1_04', sectionId: 'sec04_banked', qNum: 21, word: 'risky', syllables: 'risk-y', pos: 'adj.', cefr: 'B1', zh: '冒險的、有風險的', collocations: ['too risky to perform (太危險而不適合親自演出)'], context: "Jumping from tall buildings is far too risky without proper safety gear." },
+  { id: 'vb1_05', sectionId: 'sec04_banked', qNum: 22, word: 'emerge', syllables: 'e-merge', pos: 'v.', cefr: 'B2', zh: '出現、浮現、興起', collocations: ['emerge out of necessity (出於必要而誕生)', 'emerge from the shadows (從暗處現身)'], context: "Stunt work emerged out of necessity over time as films became more action-packed." },
+  { id: 'vb1_06', sectionId: 'sec04_banked', qNum: 22, word: 'necessity', syllables: 'ne-ces-si-ty', pos: 'n.', cefr: 'B2', zh: '必要性、必需品', collocations: ['out of necessity (出於必要、迫於無奈)', 'basic necessities (基本生活必需品)'], context: "Many great inventions were created out of necessity." },
+  { id: 'vb1_07', sectionId: 'sec04_banked', qNum: 23, word: 'acrobatic', syllables: 'ac-ro-bat-ic', pos: 'adj.', cefr: 'C1', zh: '特技的、雜技般的', collocations: ['acrobatic acts / skills (特技動作／雜技身手)'], context: "In the early days of film, actors themselves shot acrobatic acts and dangerous scenes." },
+  { id: 'vb1_08', sectionId: 'sec04_banked', qNum: 23, word: 'desperate', syllables: 'des-per-ate', pos: 'adj.', cefr: 'B2', zh: '不顧一切的、走投無路的；極度渴望的', collocations: ['desperate enough to do sth (走投無路而甘願做某事)', 'be desperate for + N (極度渴望…)'], context: "Producers would hire anyone crazy or desperate enough to take the dangerous job." },
+  { id: 'vb1_09', sectionId: 'sec04_banked', qNum: 24, word: 'try out', syllables: 'try out', pos: 'phr. v.', cefr: 'B1', zh: '試驗、試用、嘗試', collocations: ['try out new techniques (試驗新技巧)'], context: "Untrained performers often tried out dangerous moves for the first time during shooting." },
+  { id: 'vb1_10', sectionId: 'sec04_banked', qNum: 25, word: 'severe', syllables: 'se-vere', pos: 'adj.', cefr: 'B2', zh: '嚴重的、劇烈的；嚴厲的', collocations: ['suffer light or severe injuries (受到輕傷或重傷)', 'severe weather (惡劣天氣)'], context: "Almost all early stunt performers suffered light or severe injuries." },
+  { id: 'vb1_11', sectionId: 'sec04_banked', qNum: 26, word: 'call for', syllables: 'call for', pos: 'phr. v.', cefr: 'B2', zh: '需要、要求；公開呼籲', collocations: ['call for dedicated stunt people (需要專職特技人員)', 'call for immediate action (呼籲立即採取行動)'], context: "Serial action movies called for the use of dedicated stunt people." },
+  { id: 'vb1_12', sectionId: 'sec04_banked', qNum: 26, word: 'dedicated', syllables: 'ded-i-cat-ed', pos: 'adj.', cefr: 'B2', zh: '專職的、專用的；全心投入的', collocations: ['dedicated stunt people (專職特技演員)', 'be dedicated to + N/V-ing (致力於…)'], context: "Action films required dedicated professionals trained specifically for dangerous scenes." },
+  { id: 'vb1_13', sectionId: 'sec04_banked', qNum: 27, word: 'masterful', syllables: 'mas-ter-ful', pos: 'adj.', cefr: 'C1', zh: '精湛的、熟練的', collocations: ['masterful skills on horseback (精湛的騎術)'], context: "Many cowboys with masterful skills on horseback found a new career in Hollywood." },
+  { id: 'vb1_14', sectionId: 'sec04_banked', qNum: 28, word: 'witness', syllables: 'wit-ness', pos: 'v./n.', cefr: 'B2', zh: '見證、目擊；目擊者', collocations: ['witness the development of (見證…的發展)'], context: "The 1960s and '70s witnessed the development of most modern stunt technology." },
+  { id: 'vb1_15', sectionId: 'sec04_banked', qNum: 28, word: 'evolve', syllables: 'e-volve', pos: 'v.', cefr: 'B2', zh: '演變、進化、逐步發展', collocations: ['evolve into + N (演變成…)', 'continue to evolve (持續演進)'], context: "Stunt technology has continued to evolve into the present day." },
+  { id: 'vb1_16', sectionId: 'sec04_banked', qNum: 29, word: 'lifelike', syllables: 'life-like', pos: 'adj.', cefr: 'C1', zh: '逼真的、栩栩如生的', collocations: ['lifelike scenes / images (逼真的場景／影像)'], context: "Modern CGI makes it possible to create very lifelike action scenes." },
+  { id: 'vb1_17', sectionId: 'sec04_banked', qNum: 30, word: 'realism', syllables: 're-al-ism', pos: 'n.', cefr: 'C1', zh: '真實感、寫實主義', collocations: ['demand for realism (對真實感的需求)'], context: "Audiences still appreciate the realism of an actual stunt over computer graphics." },
+  { id: 'vb1_18', sectionId: 'sec04_banked', qNum: 30, word: 'sensation', syllables: 'sen-sa-tion', pos: 'n.', cefr: 'B2', zh: '感覺、刺激感；轟動', collocations: ['thrilling sensation (令人腎上腺素飆升的刺激感)', 'cause a sensation (引起轟動)'], context: "Nothing beats the thrilling sensation of watching a real stunt performed live." }
 ];
 
 /* =====================================================================
@@ -1511,6 +1629,358 @@ const PASSAGES_DATA = [
         }
       ]
     }
+  },
+  {
+    id: 'p_banked',
+    sectionId: 'sec04_banked',
+    isBankedCloze: true,
+    title: '三、文意選填（第 21 至 30 題）：好萊塢特技替身演員的演進史',
+    sharedOptions: [
+          { key: 'A', text: 'possible', pos: 'adj.', zh: '可能的' },
+          { key: 'B', text: 'sensation', pos: 'n.', zh: '感覺、刺激感' },
+          { key: 'C', text: 'risky', pos: 'adj.', zh: '冒險的、有風險的' },
+          { key: 'D', text: 'cost', pos: 'v./n.', zh: '使喪失（生命）；花費' },
+          { key: 'E', text: 'witnessed', pos: 'v.', zh: '見證（過去式）' },
+          { key: 'F', text: 'professional', pos: 'adj.', zh: '專業的' },
+          { key: 'G', text: 'called for', pos: 'phr. v.', zh: '需要、要求' },
+          { key: 'H', text: 'tried out', pos: 'phr. v.', zh: '試驗、嘗試' },
+          { key: 'I', text: 'necessity', pos: 'n.', zh: '必要性' },
+          { key: 'J', text: 'career', pos: 'n.', zh: '職業生涯' }
+        ],
+    fullPassageAudio: "A stunt person is a man or a woman who performs dangerous acts, usually in the television or movie industry. In this line of work, the person is paid to do daring actions that are deemed too risky for the regular actor to perform, including jumping from heights, crashing cars, or fighting with weapons. Stunt work emerged out of necessity over time. In the early days of the film industry, actors themselves shot acrobatic acts and dangerous scenes, until they began to get injured. There were, however, no professional crew members to perform impressive stunts at that time. If something dangerous needed to be done for a scene, the producers would hire anyone crazy or desperate enough to do it. These people were not trained to perform stunts, so they often tried out things for the first time during the actual shooting. They had to learn from their own mistakes, which cost some their lives, and almost all suffered light or severe injuries. Beginning around 1910, audiences developed a taste for serial action movies, which called for the use of dedicated stunt people to perform in dangerous scenes. Such demand increased with the rise of western movies, and many cowboys with masterful skills on horseback found a new career as a stunt person. Tom Mix and Yakima Canutt were among the most famous. The 1960s and '70s witnessed the development of most modern stunt technology, like air rams and bullet squibs. That technology has continued to evolve into the present. Today, CGI (computer generated imagery) is widely used in filmmaking, and it is now possible to create very lifelike scenes without using real stunt people. However, CGI has difficulties of its own, and there will always be a demand for the realism and thrilling sensation of an actual stunt. So the stunt industry is probably in no immediate danger of dying off.",
+    paragraphs: [
+      {
+        num: 1,
+        text: `A stunt person is a man or a woman who performs dangerous acts, usually in the television or movie industry. In this line of work, the person is paid to do daring actions that are deemed too {{21}} for the regular actor to perform, including jumping from heights, crashing cars, or fighting with weapons.`
+      },
+      {
+        num: 2,
+        text: `Stunt work emerged out of {{22}} over time. In the early days of the film industry, actors themselves shot acrobatic acts and dangerous scenes, until they began to get injured. There were, however, no {{23}} crew members to perform impressive stunts at that time. If something dangerous needed to be done for a scene, the producers would hire anyone crazy or desperate enough to do it. These people were not trained to perform stunts, so they often {{24}} things for the first time during the actual shooting. They had to learn from their own mistakes, which {{25}} some their lives, and almost all suffered light or severe injuries.`
+      },
+      {
+        num: 3,
+        text: `Beginning around 1910, audiences developed a taste for serial action movies, which {{26}} the use of dedicated stunt people to perform in dangerous scenes. Such demand increased with the rise of western movies, and many cowboys with masterful skills on horseback found a new {{27}} as a stunt person. Tom Mix and Yakima Canutt were among the most famous. The 1960s and '70s {{28}} the development of most modern stunt technology, like air rams and bullet squibs. That technology has continued to evolve into the present.`
+      },
+      {
+        num: 4,
+        text: `Today, CGI (computer generated imagery) is widely used in filmmaking, and it is now {{29}} to create very lifelike scenes without using real stunt people. However, CGI has difficulties of its own, and there will always be a demand for the realism and thrilling {{30}} of an actual stunt. So the stunt industry is probably in no immediate danger of dying off.`
+      }
+    ],
+    questions: [
+      {
+        num: 21, answer: 'C', answerText: 'risky',
+        contextSnippet: "In this line of work, the person is paid to do daring actions that are deemed too [ 21 ] for the regular actor to perform...",
+        options: [
+          { key: 'A', text: 'possible', pos: 'adj.', zh: '可能的' },
+          { key: 'B', text: 'sensation', pos: 'n.', zh: '感覺、刺激感' },
+          { key: 'C', text: 'risky', pos: 'adj.', zh: '冒險的、有風險的' },
+          { key: 'D', text: 'cost', pos: 'v./n.', zh: '使喪失（生命）；花費' },
+          { key: 'E', text: 'witnessed', pos: 'v.', zh: '見證（過去式）' },
+          { key: 'F', text: 'professional', pos: 'adj.', zh: '專業的' },
+          { key: 'G', text: 'called for', pos: 'phr. v.', zh: '需要、要求' },
+          { key: 'H', text: 'tried out', pos: 'phr. v.', zh: '試驗、嘗試' },
+          { key: 'I', text: 'necessity', pos: 'n.', zh: '必要性' },
+          { key: 'J', text: 'career', pos: 'n.', zh: '職業生涯' }
+        ],
+        explanation: "<strong>【詞性判斷：形容詞】</strong>結構為 <code>too + adj. + for sb to V</code>（對一般演員來說太過…而不適合親自演出），搭配前文 daring actions（大膽動作），選 <strong>(C) risky</strong>（冒險的）。"
+      },
+      {
+        num: 22, answer: 'I', answerText: 'necessity',
+        contextSnippet: "Stunt work emerged out of [ 22 ] over time.",
+        options: [
+          { key: 'A', text: 'possible', pos: 'adj.', zh: '可能的' },
+          { key: 'B', text: 'sensation', pos: 'n.', zh: '感覺、刺激感' },
+          { key: 'C', text: 'risky', pos: 'adj.', zh: '冒險的、有風險的' },
+          { key: 'D', text: 'cost', pos: 'v./n.', zh: '使喪失（生命）；花費' },
+          { key: 'E', text: 'witnessed', pos: 'v.', zh: '見證（過去式）' },
+          { key: 'F', text: 'professional', pos: 'adj.', zh: '專業的' },
+          { key: 'G', text: 'called for', pos: 'phr. v.', zh: '需要、要求' },
+          { key: 'H', text: 'tried out', pos: 'phr. v.', zh: '試驗、嘗試' },
+          { key: 'I', text: 'necessity', pos: 'n.', zh: '必要性' },
+          { key: 'J', text: 'career', pos: 'n.', zh: '職業生涯' }
+        ],
+        explanation: "<strong>【詞性判斷：名詞】</strong>介系詞片語 <code>out of + 抽象名詞</code> 表示「出於…」，後文接著說明早期演員親自上陣卻頻頻受傷，因此特技工作是「出於實際需要（<strong>(I) necessity</strong>）」而誕生的。"
+      },
+      {
+        num: 23, answer: 'F', answerText: 'professional',
+        contextSnippet: "There were, however, no [ 23 ] crew members to perform impressive stunts at that time.",
+        options: [
+          { key: 'A', text: 'possible', pos: 'adj.', zh: '可能的' },
+          { key: 'B', text: 'sensation', pos: 'n.', zh: '感覺、刺激感' },
+          { key: 'C', text: 'risky', pos: 'adj.', zh: '冒險的、有風險的' },
+          { key: 'D', text: 'cost', pos: 'v./n.', zh: '使喪失（生命）；花費' },
+          { key: 'E', text: 'witnessed', pos: 'v.', zh: '見證（過去式）' },
+          { key: 'F', text: 'professional', pos: 'adj.', zh: '專業的' },
+          { key: 'G', text: 'called for', pos: 'phr. v.', zh: '需要、要求' },
+          { key: 'H', text: 'tried out', pos: 'phr. v.', zh: '試驗、嘗試' },
+          { key: 'I', text: 'necessity', pos: 'n.', zh: '必要性' },
+          { key: 'J', text: 'career', pos: 'n.', zh: '職業生涯' }
+        ],
+        explanation: "<strong>【詞性判斷：形容詞】</strong>修飾後方名詞片語 crew members，且與後文 <code>These people were not trained</code>（這些人未受過訓練）互相呼應，當時沒有「專業的（<strong>(F) professional</strong>）」特技團隊。"
+      },
+      {
+        num: 24, answer: 'H', answerText: 'tried out',
+        contextSnippet: "These people were not trained to perform stunts, so they often [ 24 ] things for the first time during the actual shooting.",
+        options: [
+          { key: 'A', text: 'possible', pos: 'adj.', zh: '可能的' },
+          { key: 'B', text: 'sensation', pos: 'n.', zh: '感覺、刺激感' },
+          { key: 'C', text: 'risky', pos: 'adj.', zh: '冒險的、有風險的' },
+          { key: 'D', text: 'cost', pos: 'v./n.', zh: '使喪失（生命）；花費' },
+          { key: 'E', text: 'witnessed', pos: 'v.', zh: '見證（過去式）' },
+          { key: 'F', text: 'professional', pos: 'adj.', zh: '專業的' },
+          { key: 'G', text: 'called for', pos: 'phr. v.', zh: '需要、要求' },
+          { key: 'H', text: 'tried out', pos: 'phr. v.', zh: '試驗、嘗試' },
+          { key: 'I', text: 'necessity', pos: 'n.', zh: '必要性' },
+          { key: 'J', text: 'career', pos: 'n.', zh: '職業生涯' }
+        ],
+        explanation: "<strong>【詞性判斷：過去式及物動詞片語】</strong>主詞為 they，受詞為 things，且時態為過去式。因為沒有受過訓練，只能直到正式開拍時才第一次「試驗、嘗試（<strong>(H) tried out</strong>）」這些危險動作。"
+      },
+      {
+        num: 25, answer: 'D', answerText: 'cost',
+        contextSnippet: "They had to learn from their own mistakes, which [ 25 ] some their lives, and almost all suffered light or severe injuries.",
+        options: [
+          { key: 'A', text: 'possible', pos: 'adj.', zh: '可能的' },
+          { key: 'B', text: 'sensation', pos: 'n.', zh: '感覺、刺激感' },
+          { key: 'C', text: 'risky', pos: 'adj.', zh: '冒險的、有風險的' },
+          { key: 'D', text: 'cost', pos: 'v./n.', zh: '使喪失（生命）；花費' },
+          { key: 'E', text: 'witnessed', pos: 'v.', zh: '見證（過去式）' },
+          { key: 'F', text: 'professional', pos: 'adj.', zh: '專業的' },
+          { key: 'G', text: 'called for', pos: 'phr. v.', zh: '需要、要求' },
+          { key: 'H', text: 'tried out', pos: 'phr. v.', zh: '試驗、嘗試' },
+          { key: 'I', text: 'necessity', pos: 'n.', zh: '必要性' },
+          { key: 'J', text: 'career', pos: 'n.', zh: '職業生涯' }
+        ],
+        explanation: "<strong>【詞性判斷：過去式動詞】</strong>固定句型 <code>cost sb their life/lives</code>（使某人付出生命的代價），cost 的三態同形，與後半句 suffered 並列過去式，故選 <strong>(D) cost</strong>。"
+      },
+      {
+        num: 26, answer: 'G', answerText: 'called for',
+        contextSnippet: "Beginning around 1910, audiences developed a taste for serial action movies, which [ 26 ] the use of dedicated stunt people...",
+        options: [
+          { key: 'A', text: 'possible', pos: 'adj.', zh: '可能的' },
+          { key: 'B', text: 'sensation', pos: 'n.', zh: '感覺、刺激感' },
+          { key: 'C', text: 'risky', pos: 'adj.', zh: '冒險的、有風險的' },
+          { key: 'D', text: 'cost', pos: 'v./n.', zh: '使喪失（生命）；花費' },
+          { key: 'E', text: 'witnessed', pos: 'v.', zh: '見證（過去式）' },
+          { key: 'F', text: 'professional', pos: 'adj.', zh: '專業的' },
+          { key: 'G', text: 'called for', pos: 'phr. v.', zh: '需要、要求' },
+          { key: 'H', text: 'tried out', pos: 'phr. v.', zh: '試驗、嘗試' },
+          { key: 'I', text: 'necessity', pos: 'n.', zh: '必要性' },
+          { key: 'J', text: 'career', pos: 'n.', zh: '職業生涯' }
+        ],
+        explanation: "<strong>【詞性判斷：過去式及物動詞片語】</strong>先行詞為 serial action movies（系列動作片），動作片興起進而「需要（<strong>(G) called for</strong>）」聘用專職特技人員。"
+      },
+      {
+        num: 27, answer: 'J', answerText: 'career',
+        contextSnippet: "...many cowboys with masterful skills on horseback found a new [ 27 ] as a stunt person.",
+        options: [
+          { key: 'A', text: 'possible', pos: 'adj.', zh: '可能的' },
+          { key: 'B', text: 'sensation', pos: 'n.', zh: '感覺、刺激感' },
+          { key: 'C', text: 'risky', pos: 'adj.', zh: '冒險的、有風險的' },
+          { key: 'D', text: 'cost', pos: 'v./n.', zh: '使喪失（生命）；花費' },
+          { key: 'E', text: 'witnessed', pos: 'v.', zh: '見證（過去式）' },
+          { key: 'F', text: 'professional', pos: 'adj.', zh: '專業的' },
+          { key: 'G', text: 'called for', pos: 'phr. v.', zh: '需要、要求' },
+          { key: 'H', text: 'tried out', pos: 'phr. v.', zh: '試驗、嘗試' },
+          { key: 'I', text: 'necessity', pos: 'n.', zh: '必要性' },
+          { key: 'J', text: 'career', pos: 'n.', zh: '職業生涯' }
+        ],
+        explanation: "<strong>【詞性判斷：單數可數名詞】</strong>冠詞 a 加上形容詞 new，後面需要單數可數名詞，搭配後方 <code>as a stunt person</code>（作為特技演員），表示牛仔們找到了新的「職業生涯（<strong>(J) career</strong>）」。"
+      },
+      {
+        num: 28, answer: 'E', answerText: 'witnessed',
+        contextSnippet: "The 1960s and '70s [ 28 ] the development of most modern stunt technology, like air rams and bullet squibs.",
+        options: [
+          { key: 'A', text: 'possible', pos: 'adj.', zh: '可能的' },
+          { key: 'B', text: 'sensation', pos: 'n.', zh: '感覺、刺激感' },
+          { key: 'C', text: 'risky', pos: 'adj.', zh: '冒險的、有風險的' },
+          { key: 'D', text: 'cost', pos: 'v./n.', zh: '使喪失（生命）；花費' },
+          { key: 'E', text: 'witnessed', pos: 'v.', zh: '見證（過去式）' },
+          { key: 'F', text: 'professional', pos: 'adj.', zh: '專業的' },
+          { key: 'G', text: 'called for', pos: 'phr. v.', zh: '需要、要求' },
+          { key: 'H', text: 'tried out', pos: 'phr. v.', zh: '試驗、嘗試' },
+          { key: 'I', text: 'necessity', pos: 'n.', zh: '必要性' },
+          { key: 'J', text: 'career', pos: 'n.', zh: '職業生涯' }
+        ],
+        explanation: "<strong>【詞性判斷：過去式及物動詞】</strong>英文常用「年代／地點 + <strong>witnessed</strong> + 重大事件」表示「某時代見證了…的發展」，主詞為 1960s and '70s，受詞為 the development，故選 <strong>(E) witnessed</strong>。"
+      },
+      {
+        num: 29, answer: 'A', answerText: 'possible',
+        contextSnippet: "Today, CGI (computer generated imagery) is widely used in filmmaking, and it is now [ 29 ] to create very lifelike scenes without using real stunt people.",
+        options: [
+          { key: 'A', text: 'possible', pos: 'adj.', zh: '可能的' },
+          { key: 'B', text: 'sensation', pos: 'n.', zh: '感覺、刺激感' },
+          { key: 'C', text: 'risky', pos: 'adj.', zh: '冒險的、有風險的' },
+          { key: 'D', text: 'cost', pos: 'v./n.', zh: '使喪失（生命）；花費' },
+          { key: 'E', text: 'witnessed', pos: 'v.', zh: '見證（過去式）' },
+          { key: 'F', text: 'professional', pos: 'adj.', zh: '專業的' },
+          { key: 'G', text: 'called for', pos: 'phr. v.', zh: '需要、要求' },
+          { key: 'H', text: 'tried out', pos: 'phr. v.', zh: '試驗、嘗試' },
+          { key: 'I', text: 'necessity', pos: 'n.', zh: '必要性' },
+          { key: 'J', text: 'career', pos: 'n.', zh: '職業生涯' }
+        ],
+        explanation: "<strong>【詞性判斷：形容詞】</strong>虛主詞句型 <code>it is + adj. + to V</code>（做某事是…的），透過電腦合成影像（CGI）如今已經「有可能（<strong>(A) possible</strong>）」不靠真人替身就拍出逼真畫面。"
+      },
+      {
+        num: 30, answer: 'B', answerText: 'sensation',
+        contextSnippet: "However, CGI has difficulties of its own, and there will always be a demand for the realism and thrilling [ 30 ] of an actual stunt.",
+        options: [
+          { key: 'A', text: 'possible', pos: 'adj.', zh: '可能的' },
+          { key: 'B', text: 'sensation', pos: 'n.', zh: '感覺、刺激感' },
+          { key: 'C', text: 'risky', pos: 'adj.', zh: '冒險的、有風險的' },
+          { key: 'D', text: 'cost', pos: 'v./n.', zh: '使喪失（生命）；花費' },
+          { key: 'E', text: 'witnessed', pos: 'v.', zh: '見證（過去式）' },
+          { key: 'F', text: 'professional', pos: 'adj.', zh: '專業的' },
+          { key: 'G', text: 'called for', pos: 'phr. v.', zh: '需要、要求' },
+          { key: 'H', text: 'tried out', pos: 'phr. v.', zh: '試驗、嘗試' },
+          { key: 'I', text: 'necessity', pos: 'n.', zh: '必要性' },
+          { key: 'J', text: 'career', pos: 'n.', zh: '職業生涯' }
+        ],
+        explanation: "<strong>【詞性判斷：名詞】</strong>對等連接詞 <code>and</code> 連接兩個名詞片語：the realism（真實感）與 thrilling [ 30 ]（令人刺激的…），選名詞 <strong>(B) sensation</strong>（感覺、刺激感）。"
+      }
+    ],
+    sentences: [
+      {
+        pNum: 1, sNum: 1,
+        en: "A stunt person is a man or a woman who performs dangerous acts, usually in the television or movie industry.",
+        zh: "特技替身演員是指通常在電視或電影產業中表演危險動作的男性或女性。",
+        chunks: [
+          { text: "A stunt person is a man or a woman", role: "主幹定義句 (S + be + SC)", type: "c1" },
+          { text: "who performs dangerous acts,", role: "關係子句修飾人", type: "c2" },
+          { text: "usually in the television or movie industry.", role: "領域範圍副詞片語", type: "c3" }
+        ],
+        grammar: "<strong>who</strong> 引導關係子句修飾先行詞 a man or a woman（視為單數概念，動詞 performs 加 -s）。",
+        vocabIds: ['vb1_01']
+      },
+      {
+        pNum: 1, sNum: 2,
+        en: "In this line of work, the person is paid to do daring actions that are deemed too risky for the regular actor to perform, including jumping from heights, crashing cars, or fighting with weapons.",
+        zh: "在這一行中，特技演員領取酬勞去執行那些被認為對一般演員而言太過冒險的大膽動作，包括從高處跳下、撞車或持武器打鬥。",
+        chunks: [
+          { text: "In this line of work, the person is paid to do daring actions", role: "被動主幹（in this line of work 在這一行）", type: "c1" },
+          { text: "that are deemed too risky for the regular actor to perform,", role: "關係子句（be deemed + too adj. + for sb to V，第21題）", type: "c2" },
+          { text: "including jumping from heights, crashing cars, or fighting with weapons.", role: "介系詞 including + 三個並列動名詞舉例", type: "c3" }
+        ],
+        grammar: "1. <strong>be deemed + 形容詞</strong>（被認為是…，主動為 deem O + adj.）。<br>2. <strong>too + adj. + for sb to V</strong>：對某人而言太…以致於無法做某事。",
+        vocabIds: ['vb1_02', 'vb1_03', 'vb1_04']
+      },
+      {
+        pNum: 2, sNum: 3,
+        en: "Stunt work emerged out of necessity over time. In the early days of the film industry, actors themselves shot acrobatic acts and dangerous scenes, until they began to get injured.",
+        zh: "特技工作是隨著時間推移、出於實際需要而誕生的。在電影工業的早期，演員們都是親自拍攝雜技動作和危險場景，直到他們開始頻頻受傷。",
+        chunks: [
+          { text: "Stunt work emerged out of necessity over time.", role: "第二段主題句（第22題考點）", type: "c1" },
+          { text: "In the early days of the film industry, actors themselves shot acrobatic acts and dangerous scenes,", role: "早期背景事實（反身代名詞 themselves 表強調）", type: "c2" },
+          { text: "until they began to get injured.", role: "時間轉折點（until 直到…才改變）", type: "c3" }
+        ],
+        grammar: "<strong>get injured</strong>（= be injured）：受傷，get 搭配過去分詞常用來強調動作或狀態的發生。",
+        vocabIds: ['vb1_05', 'vb1_06', 'vb1_07']
+      },
+      {
+        pNum: 2, sNum: 4,
+        en: "There were, however, no professional crew members to perform impressive stunts at that time. If something dangerous needed to be done for a scene, the producers would hire anyone crazy or desperate enough to do it.",
+        zh: "然而，當時並沒有專業的工作人員來執行令人驚嘆的特技。如果某場戲需要完成危險動作，製片人就會雇用任何夠瘋狂或夠走投無路的人來做。",
+        chunks: [
+          { text: "There were, however, no professional crew members to perform impressive stunts at that time.", role: "however 轉折點出專業人才缺乏（第23題）", type: "c1" },
+          { text: "If something dangerous needed to be done for a scene,", role: "條件子句（形容詞 dangerous 後位修飾複合代名詞 something）", type: "c2" },
+          { text: "the producers would hire anyone crazy or desperate enough to do it.", role: "主要子句（adj. + enough to V 夠…而願意做某事）", type: "c3" }
+        ],
+        grammar: "1. 形容詞修飾 <strong>something / anyone</strong> 等不定代名詞時，必須放在<strong>後方</strong>（something dangerous / anyone crazy）。<br>2. <strong>enough</strong> 修飾形容詞時放形容詞<strong>後方</strong>（desperate enough to do it）。",
+        vocabIds: ['vb1_08']
+      },
+      {
+        pNum: 2, sNum: 5,
+        en: "These people were not trained to perform stunts, so they often tried out things for the first time during the actual shooting. They had to learn from their own mistakes, which cost some their lives, and almost all suffered light or severe injuries.",
+        zh: "這些人並未受過表演特技的訓練，因此他們經常在實際開拍時才第一次嘗試這些動作。他們必須從自己的錯誤中學習，這讓部分人付出了生命的代價，而且幾乎所有人都曾受過輕傷或重傷。",
+        chunks: [
+          { text: "These people were not trained to perform stunts,", role: "原因子句", type: "c2" },
+          { text: "so they often tried out things for the first time during the actual shooting.", role: "結果子句（第24題考點）", type: "c1" },
+          { text: "They had to learn from their own mistakes, which cost some their lives, and almost all suffered light or severe injuries.", role: "非限定關代 which 指代前整件事 + 慘痛代價（第25題）", type: "c3" }
+        ],
+        grammar: "逗號後的 <strong>which</strong> 為非限定關係代名詞，代替前面「未受訓就直接在現場試做特技」這整件事，視為單數。",
+        vocabIds: ['vb1_09', 'vb1_10']
+      },
+      {
+        pNum: 3, sNum: 6,
+        en: "Beginning around 1910, audiences developed a taste for serial action movies, which called for the use of dedicated stunt people to perform in dangerous scenes.",
+        zh: "大約從 1910 年開始，觀眾培養出對系列動作電影的喜愛，這使得電影需要任用專職的特技演員來演出危險場景。",
+        chunks: [
+          { text: "Beginning around 1910,", role: "時間分詞片語（時代轉折點）", type: "c2" },
+          { text: "audiences developed a taste for serial action movies,", role: "主要子句（develop a taste for 培養出對…的喜愛）", type: "c1" },
+          { text: "which called for the use of dedicated stunt people to perform in dangerous scenes.", role: "非限定關係子句（第26題考點）", type: "c3" }
+        ],
+        grammar: "<strong>develop a taste for + N</strong>：培養出對…的興趣／品味。",
+        vocabIds: ['vb1_11', 'vb1_12']
+      },
+      {
+        pNum: 3, sNum: 7,
+        en: "Such demand increased with the rise of western movies, and many cowboys with masterful skills on horseback found a new career as a stunt person. Tom Mix and Yakima Canutt were among the most famous.",
+        zh: "隨著西部片的興起，這樣的需求隨之增加，許多擁有精湛騎術的牛仔也因此找到了作為特技演員的新職業生涯。湯姆・米克斯和亞基馬・卡努特便是其中最著名的代表。",
+        chunks: [
+          { text: "Such demand increased with the rise of western movies,", role: "背景原因（西部片興起帶動需求）", type: "c2" },
+          { text: "and many cowboys with masterful skills on horseback found a new career as a stunt person.", role: "主要結果（第27題考點）", type: "c1" },
+          { text: "Tom Mix and Yakima Canutt were among the most famous.", role: "具體人名舉例", type: "c3" }
+        ],
+        grammar: "<strong>with + 名詞片語</strong>（with masterful skills on horseback）作形容詞片語，後位修飾 many cowboys。",
+        vocabIds: ['vb1_13']
+      },
+      {
+        pNum: 3, sNum: 8,
+        en: "The 1960s and '70s witnessed the development of most modern stunt technology, like air rams and bullet squibs. That technology has continued to evolve into the present.",
+        zh: "1960 與 1970 年代見證了大多數現代特技技術的發展，例如氣動彈射板與子彈爆破裝置。這項技術一直持續演進至今。",
+        chunks: [
+          { text: "The 1960s and '70s witnessed the development of most modern stunt technology,", role: "無生物主詞 + witnessed（第28題考點）", type: "c1" },
+          { text: "like air rams and bullet squibs.", role: "具體科技器材舉例", type: "c2" },
+          { text: "That technology has continued to evolve into the present.", role: "現在完成式銜接至現代", type: "c3" }
+        ],
+        grammar: "<strong>has continued to evolve</strong> 使用現在完成式，表示從 1960-70 年代開始發展並一路延續到現在。",
+        vocabIds: ['vb1_14', 'vb1_15']
+      },
+      {
+        pNum: 4, sNum: 9,
+        en: "Today, CGI (computer generated imagery) is widely used in filmmaking, and it is now possible to create very lifelike scenes without using real stunt people.",
+        zh: "如今，電腦合成影像（CGI）被廣泛運用於電影製作中，現在不用真人特技演員也有可能創造出非常逼真的場景。",
+        chunks: [
+          { text: "Today, CGI (computer generated imagery) is widely used in filmmaking,", role: "現代科技現況", type: "c2" },
+          { text: "and it is now possible to create very lifelike scenes", role: "虛主詞 it + be + adj. + 真正主詞 to V（第29題）", type: "c1" },
+          { text: "without using real stunt people.", role: "方式條件片語", type: "c3" }
+        ],
+        grammar: "<strong>it is possible to + V</strong>：it 為形式主詞，代替後方的不定詞片語 to create very lifelike scenes。",
+        vocabIds: ['vb1_16']
+      },
+      {
+        pNum: 4, sNum: 10,
+        en: "However, CGI has difficulties of its own, and there will always be a demand for the realism and thrilling sensation of an actual stunt. So the stunt industry is probably in no immediate danger of dying off.",
+        zh: "然而，電腦合成影像也有其自身的難題，而且觀眾對於真人特技的真實感與驚險刺激感永遠會有需求。因此，特技產業短期內大概不會有消失的危險。",
+        chunks: [
+          { text: "However, CGI has difficulties of its own,", role: "轉折讓步（指出特效侷限）", type: "c2" },
+          { text: "and there will always be a demand for the realism and thrilling sensation of an actual stunt.", role: "核心論點（真人特技無可取代之處，第30題）", type: "c1" },
+          { text: "So the stunt industry is probably in no immediate danger of dying off.", role: "全篇結論（in no danger of V-ing 沒有…的危險）", type: "c3" }
+        ],
+        grammar: "<strong>in no danger of + V-ing</strong>：沒有發生某事的危險；<strong>die off</strong>：相繼死去、逐漸消失。",
+        vocabIds: ['vb1_17', 'vb1_18']
+      }
+    ],
+    discourseAnalysis: {
+      overallStructure: "<strong>「職業定義（第一段） → 早期草創與代價（第二段） → 專業化與技術演進（第三段） → 數位特效衝擊與未來展望（第四段）」</strong>的標準四段式「時間軸演進（Chronological Development）」說明文。掌握各段開頭的時間標記，就能精準掌握文章脈絡。",
+      paragraphsBreakdown: [
+        {
+          paraTitle: "第一段：核心定義（Definition）",
+          internalLogic: "開門見山定義何謂 <code>stunt person</code>（特技替身演員），並以從高處跳下、撞車、武器打鬥三個具體畫面說明工作內容。"
+        },
+        {
+          paraTitle: "第二段：早期草創期（In the early days — 混亂與傷亡）",
+          internalLogic: "點出特技工作「出於必要而誕生（<code>emerged out of necessity</code>）」。先寫演員親自上陣受傷，再用 <code>however</code> 轉折點出當時缺乏專業人員，導致未受訓者直接在現場試做、付出生命與重傷代價。"
+        },
+        {
+          paraTitle: "第三段：專業化與技術發展期（Around 1910 → 1960s-'70s）",
+          internalLogic: "依時間軸推進：<code>1910 年代</code>動作片與西部片興起，讓精通騎術的牛仔轉型為專職特技演員 → <code>1960-70 年代</code>現代特技器材誕生並演進至今。"
+        },
+        {
+          paraTitle: "第四段：當代挑戰與結論（Today — CGI 特效 vs. 真人價值）",
+          internalLogic: "先肯定現代 <code>CGI</code> 技術能取代部分危險拍攝（讓步），再用 <code>However</code> 轉折指出 CGI 有其侷限，而真人特技的「真實感（<code>realism</code>）與刺激感（<code>thrilling sensation</code>）」無可取代，最後用 <code>So</code> 總結該產業不會消失。"
+        }
+      ]
+    }
   }
 ];
 
@@ -1525,7 +1995,8 @@ let dbInstance = null;
 let vocabStateMap = {};
 
 // 記錄使用者在本次瀏覽階段中的作答狀態，切換分頁或開啟彈窗時保留作答紀錄
-let userAnswersMap = {}; // { 'q1': 'B', 'p_11': 'A' }
+let userAnswersMap = {}; // { 'q1': 'B', 'p_11': 'A', 'p_21': 'C' }
+let revealedMap = {};    // { 'p_banked': true } 記錄題組是否已按下 [公布答案]
 
 function initFallbackMemory() {
   VOCAB_SEED.forEach(v => {
@@ -1801,7 +2272,7 @@ function renderSectionNav() {
     btn.addEventListener('click', () => {
       const sec = SECTIONS_META.find(s => s.id === btn.dataset.sec);
       if (!sec.ready) {
-        alert(`「${sec.title}」模組架構已預留完成！目前開放 (1) 詞彙題、(2) 綜合測驗一、(3) 綜合測驗二。`);
+        alert(`「${sec.title}」模組架構已預留完成！目前開放 (1) 詞彙題、(2) 綜合測驗一、(3) 綜合測驗二、(4) 文意選填。`);
         return;
       }
       window.speechSynthesis.cancel();
@@ -1859,11 +2330,38 @@ function renderMainContent() {
    - 作答後在英文句子與選項之間顯示句子的中譯
    - 逐句解說 & 篇章/語境邏輯解說皆以 Modal 彈出視窗呈現（右上角附 X 關閉）
    ===================================================================== */
+function resetCurrentSectionAnswers() {
+  const sec = SECTIONS_META.find(s => s.id === currentSectionId);
+  if (!sec) return;
+  if (sec.type === 'single_q') {
+    QUESTIONS_DATA.filter(q => q.sectionId === currentSectionId).forEach(q => {
+      delete userAnswersMap[q.id];
+    });
+  } else if (sec.type === 'passage_q') {
+    PASSAGES_DATA.filter(p => p.sectionId === currentSectionId).forEach(p => {
+      delete revealedMap[p.id];
+      p.questions.forEach(q => {
+        delete userAnswersMap[`p_${q.num}`];
+      });
+    });
+  }
+  window.speechSynthesis.cancel();
+  resetTtsButtons();
+  renderMainContent();
+}
+
 function renderSingleQuestions() {
   const container = document.getElementById('questionsContainer');
   const qs = QUESTIONS_DATA.filter(q => q.sectionId === currentSectionId);
 
-  container.innerHTML = qs.map(q => {
+  const sectionToolbarHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; flex-wrap:wrap; gap:0.5rem;">
+      <span style="font-size:0.85rem; color:var(--text-secondary); font-weight:600;">一、詞彙題（第 1 至 10 題）</span>
+      <button class="reset-section-btn" onclick="resetCurrentSectionAnswers()">🔄 重新作答</button>
+    </div>
+  `;
+
+  container.innerHTML = sectionToolbarHTML + qs.map(q => {
     const answeredKey = userAnswersMap[q.id];
     const isAnswered = Boolean(answeredKey);
 
@@ -1990,6 +2488,65 @@ function openSingleDiscModal(qid) {
    - 逐句解說 & 篇章解說皆以 Modal 彈出視窗呈現（右上角附 X 關閉）
    - 逐句解說中，每個英文句子與 Chunking 之間加入句子的中譯
    ===================================================================== */
+function syncPassageSlotsAndBank(p) {
+  const isRevealed = Boolean(revealedMap[p.id]);
+
+  p.questions.forEach(q => {
+    const slot = document.getElementById(`slot-${q.num}`);
+    if (!slot) return;
+    const chosenKey = userAnswersMap[`p_${q.num}`];
+    slot.classList.remove('pending', 'filled', 'wrong');
+
+    if (p.isBankedCloze) {
+      if (!isRevealed) {
+        // 尚未按 [公布答案]：若已選則灰底顯示所選單字，未選則恢復題號 ✍
+        if (chosenKey) {
+          const chosenOpt = p.sharedOptions.find(o => o.key === chosenKey);
+          slot.textContent = `${q.num}. ${chosenOpt ? chosenOpt.text : ''} ✍`;
+          slot.classList.add('pending');
+        } else {
+          slot.textContent = `${q.num} ✍`;
+        }
+      } else {
+        // 已按 [公布答案]：答對綠底，答錯紅底並修正為正確答案
+        slot.textContent = `${q.num}. ${q.answerText} ✍`;
+        if (chosenKey === q.answer) {
+          slot.classList.add('filled');
+        } else {
+          slot.classList.add('wrong');
+        }
+      }
+    } else {
+      // 一般綜合測驗（即時作答）
+      if (chosenKey) {
+        slot.textContent = `${q.num}. ${q.answerText} ✍`;
+        if (chosenKey === q.answer) slot.classList.add('filled');
+        else slot.classList.add('wrong');
+      } else {
+        slot.textContent = `${q.num} ✍`;
+      }
+    }
+  });
+
+  // 同步上方選項字庫列（文意選填專用）
+  if (p.isBankedCloze) {
+    const wbContainer = document.getElementById(`wb-${p.id}`);
+    if (wbContainer) {
+      wbContainer.querySelectorAll('.wb-chip').forEach(chip => {
+        const k = chip.dataset.wbKey;
+        if (isRevealed) {
+          // 按 [公布答案] 後，選項字庫恢復成無底色（移除 used 劃線與灰底）
+          chip.classList.remove('used');
+        } else {
+          // 公布前：已被任何一題選走的選項劃掉並呈灰底
+          const isUsed = p.questions.some(qItem => userAnswersMap[`p_${qItem.num}`] === k);
+          chip.classList.toggle('used', isUsed);
+        }
+      });
+    }
+  }
+}
+
 function renderPassageSection() {
   const container = document.getElementById('questionsContainer');
   const passages = PASSAGES_DATA.filter(p => p.sectionId === currentSectionId);
@@ -2002,6 +2559,7 @@ function renderPassageSection() {
   };
 
   container.innerHTML = passages.map(p => {
+    const isRevealed = Boolean(revealedMap[p.id]);
     const paragraphsHTML = p.paragraphs.map(para => `
       <p class="passage-para">
         <span class="para-label">第 ${para.num} 段</span>
@@ -2009,23 +2567,48 @@ function renderPassageSection() {
       </p>
     `).join('');
 
+    // 若為文意選填 (isBankedCloze)，在文章上方顯示選項字庫列（一開始不顯示詞性）
+    const wordBankHTML = p.isBankedCloze && p.sharedOptions ? `
+      <div class="word-bank-box" id="wb-${p.id}">
+        <div style="width:100%; font-size:0.78rem; font-weight:800; color:var(--accent-primary); margin-bottom:0.2rem;">
+          📌 選項字庫（作答後將暫時劃掉已選項目，按「公布答案」後統一批改）：
+        </div>
+        ${p.sharedOptions.map(opt => `
+          <span class="wb-chip" data-wb-key="${opt.key}"><strong>(${opt.key})</strong> ${opt.text}</span>
+        `).join('')}
+      </div>
+    ` : '';
+
+    // 文意選填專屬 [公布答案] 按鈕
+    const revealBtnHTML = p.isBankedCloze ? `
+      <button class="reveal-btn ${isRevealed ? 'revealed' : ''}" id="btnReveal-${p.id}" onclick="revealBankedCloze('${p.id}')">
+        ${isRevealed ? '✅ 已公布答案（點擊題號可看解析）' : '📢 公布答案'}
+      </button>
+    ` : '';
+
     return `
       <article class="card">
         <div class="q-header">
           <span class="q-badge">${p.title}</span>
-          <button class="tts-btn" data-speak="${escapeAttr(p.fullPassageAudio)}">🔊 朗讀整篇文章</button>
+          <div style="display:flex; gap:0.4rem; align-items:center; flex-wrap:wrap;">
+            <button class="tts-btn" data-speak="${escapeAttr(p.fullPassageAudio)}">🔊 朗讀整篇文章</button>
+            <button class="reset-section-btn" onclick="resetCurrentSectionAnswers()">🔄 重新作答</button>
+          </div>
         </div>
 
         <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.75rem;">
           💡 點擊文章中的 <strong>題號 ✍</strong> 即可直接彈出選項作答，無需上下滑動頁面。
         </div>
 
+        ${wordBankHTML}
+
         <div>
           ${paragraphsHTML}
         </div>
 
-        <!-- 文章層級的 [逐句解說] 與 [篇章解說] 彈窗按鈕 -->
+        <!-- 文章層級功能按鈕列：[公布答案]、[逐句解說]、[篇章解說] -->
         <div class="analysis-toggles">
+          ${revealBtnHTML}
           <button class="toggle-pill" onclick="openPassageSentModal('${p.id}')">🔍 逐句解說（單字＋意群句構）</button>
           <button class="toggle-pill" onclick="openPassageDiscModal('${p.id}')">🧭 篇章解說（段落內部與全文架構）</button>
         </div>
@@ -2033,21 +2616,10 @@ function renderPassageSection() {
     `;
   }).join('');
 
-  // 還原已作答空格的外觀
-  passages.forEach(p => {
-    p.questions.forEach(q => {
-      const savedAns = userAnswersMap[`p_${q.num}`];
-      if (savedAns) {
-        const slot = document.getElementById(`slot-${q.num}`);
-        if (slot) {
-          slot.textContent = `${q.num}. ${q.answerText} ✍`;
-          slot.classList.add('filled');
-        }
-      }
-    });
-  });
+  // 同步還原所有空格與字庫外觀
+  passages.forEach(p => syncPassageSlotsAndBank(p));
 
-  // 綁定點擊文章內的 [ 11 ✍ ] 彈出作答視窗
+  // 綁定點擊文章內的 [ 題號 ✍ ] 彈出作答視窗
   container.querySelectorAll('.blank-slot-btn').forEach(slotBtn => {
     slotBtn.addEventListener('click', () => {
       const pid = slotBtn.dataset.pid;
@@ -2057,66 +2629,117 @@ function renderPassageSection() {
   });
 }
 
+function revealBankedCloze(pid) {
+  const passage = PASSAGES_DATA.find(p => p.id === pid);
+  if (!passage) return;
+  revealedMap[pid] = true;
+  syncPassageSlotsAndBank(passage);
+
+  const btn = document.getElementById(`btnReveal-${pid}`);
+  if (btn) {
+    btn.classList.add('revealed');
+    btn.textContent = '✅ 已公布答案（點擊題號可看解析）';
+  }
+}
+
 function openPassageQuizModal(pid, qnum) {
   const passage = PASSAGES_DATA.find(p => p.id === pid);
   if (!passage) return;
   const q = passage.questions.find(item => item.num === qnum);
   if (!q) return;
 
-  const savedChosen = userAnswersMap[`p_${q.num}`];
-  const isAnswered = Boolean(savedChosen);
-
   const renderQuizBody = (chosenKey) => {
-    const answered = Boolean(chosenKey);
-    const filledSentence = q.contextSnippet.replace(/\[\s*\d+\s*\]/, `【 ${q.answerText} 】`);
+    const isBanked = Boolean(passage.isBankedCloze);
+    const isRevealed = isBanked ? Boolean(revealedMap[passage.id]) : Boolean(chosenKey);
+
+    // 語境句子顯示：文意選填未公布答案前顯示目前所選單字；公布答案後顯示正確答案
+    let displaySnippet = q.contextSnippet;
+    if (isBanked && !isRevealed && chosenKey) {
+      const chosenOpt = q.options.find(o => o.key === chosenKey);
+      displaySnippet = q.contextSnippet.replace(/\[\s*\d+\s*\]/, `【 ${chosenOpt ? chosenOpt.text : ''} 】`);
+    } else if (isRevealed) {
+      displaySnippet = q.contextSnippet.replace(/\[\s*\d+\s*\]/, `【 ${q.answerText} 】`);
+    }
 
     return `
       <div class="sent-breakdown-card" style="margin-bottom:0.9rem;">
         <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.3rem;">題目所在語境：</div>
-        <div style="font-weight:600; line-height:1.7;">${answered ? filledSentence : q.contextSnippet}</div>
+        <div style="font-weight:600; line-height:1.7;">${displaySnippet}</div>
       </div>
 
       <div class="options-grid" id="modalQuizOptions">
         ${q.options.map(opt => {
           let cls = '';
-          if (answered) {
+          if (isRevealed) {
             if (opt.key === q.answer) cls = 'correct';
             else if (opt.key === chosenKey) cls = 'wrong';
+          } else if (isBanked && opt.key === chosenKey) {
+            // 文意選填尚未公布答案前：僅以灰底顯示目前選擇
+            cls = 'selected';
           }
+
+          // 若此選項目前被其他題目選走，標註提示（直接點選仍可改選並自動清空原題）
+          const usedInOtherQ = isBanked && !isRevealed
+            ? passage.questions.find(otherQ => otherQ.num !== q.num && userAnswersMap[`p_${otherQ.num}`] === opt.key)
+            : null;
+
           return `
             <button class="opt-btn ${cls}" data-key="${opt.key}">
-              <span><strong>(${opt.key})</strong> ${opt.text}</span>
-              <span class="opt-zh ${answered ? '' : 'hidden'}" style="font-size:0.85rem;">${opt.zh}</span>
+              <span>
+                <strong>(${opt.key})</strong> ${opt.text}
+                ${isRevealed && opt.pos ? `<small style="color:var(--text-muted); font-weight:600;">(${opt.pos})</small>` : ''}
+                ${usedInOtherQ ? `<span class="opt-used-tag">原用於第${usedInOtherQ.num}題・點選將自動移轉</span>` : ''}
+              </span>
+              <span class="opt-zh ${isRevealed ? '' : 'hidden'}" style="font-size:0.85rem;">${opt.zh}</span>
             </button>
           `;
         }).join('')}
       </div>
 
-      <div id="modalQuizExp" class="${answered ? '' : 'hidden'}" style="font-size:0.94rem; background:var(--bg-tertiary); padding:0.9rem; border-radius:10px; border-left:4px solid var(--success-text); line-height:1.65;">
+      ${isBanked && !isRevealed ? `
+        <div style="font-size:0.84rem; color:var(--text-secondary); background:var(--bg-tertiary); padding:0.65rem 0.85rem; border-radius:8px;">
+          💡 點選選項即可暫存答案並自動關閉視窗（可隨時重開改選）；全部填完後請點擊文章下方的 <strong>「📢 公布答案」</strong> 查看批改結果與解題關鍵。
+        </div>
+      ` : ''}
+
+      <div id="modalQuizExp" class="${isRevealed ? '' : 'hidden'}" style="font-size:0.94rem; background:var(--bg-tertiary); padding:0.9rem; border-radius:10px; border-left:4px solid var(--success-text); line-height:1.65;">
         <strong>✅ 解題關鍵：</strong>${q.explanation}
       </div>
     `;
   };
 
-  openModal(`第 ${q.num} 題 ✍ 作答與解析`, renderQuizBody(savedChosen));
+  const modalTitle = passage.isBankedCloze && !revealedMap[passage.id]
+    ? `第 ${q.num} 題 ✍ 選擇答案`
+    : `第 ${q.num} 題 ✍ 作答與解析`;
+
+  openModal(modalTitle, renderQuizBody(userAnswersMap[`p_${q.num}`]));
 
   const bindModalOptions = () => {
     const bodyEl = document.getElementById('globalModalBody');
     bodyEl.querySelectorAll('#modalQuizOptions .opt-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const chosen = btn.dataset.key;
-        userAnswersMap[`p_${q.num}`] = chosen;
 
-        // 同步更新文章中的空格按鈕文字與狀態
-        const slot = document.getElementById(`slot-${q.num}`);
-        if (slot) {
-          slot.textContent = `${q.num}. ${q.answerText} ✍`;
-          slot.classList.add('filled');
+        // 若為文意選填且尚未公布答案：允許直接改選，若該選項原本被別題選走，自動把原本那題清空
+        if (passage.isBankedCloze && !revealedMap[passage.id]) {
+          passage.questions.forEach(otherQ => {
+            if (otherQ.num !== q.num && userAnswersMap[`p_${otherQ.num}`] === chosen) {
+              delete userAnswersMap[`p_${otherQ.num}`];
+            }
+          });
+          userAnswersMap[`p_${q.num}`] = chosen;
+          syncPassageSlotsAndBank(passage);
+          closeModal(); // 選好後自動關閉彈窗，方便繼續閱讀下一句
+          return;
         }
 
-        // 重新渲染彈窗內容以顯示答案、選項中譯與解析
-        bodyEl.innerHTML = renderQuizBody(chosen);
-        bindModalOptions();
+        // 一般綜合測驗（或已公布答案狀態）
+        if (!passage.isBankedCloze) {
+          userAnswersMap[`p_${q.num}`] = chosen;
+          syncPassageSlotsAndBank(passage);
+          bodyEl.innerHTML = renderQuizBody(chosen);
+          bindModalOptions();
+        }
       });
     });
   };
