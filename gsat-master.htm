@@ -41,6 +41,7 @@
     --chunk-3: #2E6F40;
     --shadow-sm: 0 2px 6px rgba(0,0,0,0.05);
     --shadow-md: 0 6px 18px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.22);
   }
 
   /* 手機版專屬字級放大設定 (螢幕寬度 <= 768px 時自動生效) */
@@ -80,6 +81,7 @@
     --chunk-3: #68D391;
     --shadow-sm: 0 2px 6px rgba(0,0,0,0.3);
     --shadow-md: 0 6px 18px rgba(0,0,0,0.45);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.65);
   }
 
   /* 主題三：護眼豆沙綠 (Sage) */
@@ -105,6 +107,7 @@
     --chunk-3: #1B4F72;
     --shadow-sm: 0 2px 6px rgba(20,40,25,0.06);
     --shadow-md: 0 6px 18px rgba(20,40,25,0.1);
+    --shadow-lg: 0 12px 32px rgba(20,40,25,0.22);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -333,14 +336,26 @@
   }
   .tts-btn.playing { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
 
-  .q-stem { font-size: 1.06rem; font-weight: 500; margin-bottom: 1rem; line-height: 1.75; }
+  .q-stem { font-size: 1.06rem; font-weight: 500; margin-bottom: 0.75rem; line-height: 1.75; }
+
+  /* 句子中譯顯示框（作答後出現於英文句子與選項之間 / 逐句解說中） */
+  .sentence-zh-box {
+    background: var(--accent-soft);
+    color: var(--text-primary);
+    border-left: 3.5px solid var(--accent-primary);
+    padding: 0.55rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.94rem;
+    font-weight: 500;
+    margin-bottom: 0.85rem;
+    line-height: 1.6;
+  }
 
   /* Passage Specific Styling */
   .passage-para {
-    margin-bottom: 1rem;
-    line-height: 1.8;
+    margin-bottom: 1.05rem;
+    line-height: 1.95;
     font-size: 1.05rem;
-    text-align: justify;
   }
   .para-label {
     display: inline-block;
@@ -353,21 +368,40 @@
     margin-right: 0.35rem;
     vertical-align: middle;
   }
-  .blank-slot {
-    display: inline-block;
-    min-width: 4.5rem;
-    padding: 0 0.4rem;
-    border-bottom: 2px solid var(--accent-primary);
+
+  /* 文章中可點擊作答的空格按鈕 (11 ✍) */
+  .blank-slot-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-width: 4.4rem;
+    padding: 0.05rem 0.55rem;
+    margin: 0 0.15rem;
+    border: 1.5px solid var(--accent-primary);
+    border-bottom-width: 2.5px;
     color: var(--accent-primary);
+    font-family: inherit;
+    font-size: 0.95em;
     font-weight: 800;
-    text-align: center;
     background: var(--accent-soft);
-    border-radius: 4px 4px 0 0;
+    border-radius: 8px;
+    cursor: pointer;
+    vertical-align: baseline;
+    transition: transform 0.12s ease, background-color 0.15s ease;
   }
-  .blank-slot.filled {
+  .blank-slot-btn:hover {
+    transform: translateY(-1px);
+    background: var(--accent-primary);
+    color: #fff;
+  }
+  .blank-slot-btn.filled {
     background: var(--success-bg);
     color: var(--success-text);
-    border-bottom-color: var(--success-text);
+    border-color: var(--success-text);
+  }
+  .blank-slot-btn.filled:hover {
+    background: var(--success-text);
+    color: #fff;
   }
 
   /* Options Grid */
@@ -381,7 +415,7 @@
 
   .opt-btn {
     text-align: left;
-    padding: 0.7rem 0.9rem;
+    padding: 0.72rem 0.9rem;
     border-radius: 10px;
     border: 1.5px solid var(--border-color);
     background: var(--bg-primary);
@@ -392,6 +426,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 0.5rem;
     transition: all 0.15s;
   }
   .opt-btn:hover { border-color: var(--accent-primary); }
@@ -403,31 +438,109 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    padding-top: 0.75rem;
+    padding-top: 0.85rem;
     border-top: 1px dashed var(--border-color);
   }
 
   .toggle-pill {
-    padding: 0.48rem 0.88rem;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-    background: var(--bg-tertiary);
-    color: var(--text-primary);
-    font-size: 0.86rem;
+    padding: 0.5rem 0.92rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--accent-primary);
+    background: var(--accent-soft);
+    color: var(--accent-primary);
+    font-size: 0.88rem;
     font-weight: 700;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: all 0.15s ease;
   }
-  .toggle-pill.active { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
+  .toggle-pill:hover {
+    background: var(--accent-primary);
+    color: #fff;
+  }
 
-  .analysis-panel {
-    margin-top: 0.95rem;
-    padding: 1rem;
-    background: var(--bg-tertiary);
-    border-radius: 12px;
-    border-left: 4px solid var(--accent-primary);
+  /* =====================================================================
+     通用彈出視窗 (Modal Overlay & Dialog) - 避免頁面上下來回滑動
+     ===================================================================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: 500;
     display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem;
   }
-  .analysis-panel.open { display: block; }
+  .modal-backdrop.open {
+    display: flex;
+    animation: modalFade 0.16s ease-out;
+  }
+  @keyframes modalFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .modal-dialog {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    width: min(760px, 100%);
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .modal-header {
+    padding: 0.9rem 1.15rem;
+    background: var(--bg-tertiary);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .modal-title {
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--accent-primary);
+  }
+
+  .modal-close-btn {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .modal-close-btn:hover {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border-color: var(--danger-text);
+  }
+
+  .modal-body {
+    padding: 1.15rem;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
 
   .panel-section-title {
     font-size: 0.88rem;
@@ -443,16 +556,17 @@
 
   /* Sentence-by-sentence Card inside Passage Breakdown */
   .sent-breakdown-card {
-    background: var(--bg-secondary);
+    background: var(--bg-primary);
     border: 1px solid var(--border-color);
     border-radius: 12px;
-    padding: 0.9rem;
-    margin-bottom: 0.9rem;
+    padding: 0.95rem;
+    margin-bottom: 1rem;
   }
 
   /* Chunking Visual */
   .chunk-box {
-    background: var(--bg-primary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
     padding: 0.75rem;
     border-radius: 8px;
     margin: 0.5rem 0 0.75rem;
@@ -465,7 +579,7 @@
     padding: 0.12rem 0.38rem;
     margin: 0.12rem 0.15rem;
     border-radius: 6px;
-    background: var(--bg-secondary);
+    background: var(--bg-tertiary);
     border-bottom: 2.5px solid var(--chunk-1);
   }
   .chunk-seg.c2 { border-bottom-color: var(--chunk-2); }
@@ -481,11 +595,11 @@
 
   /* Discourse Architecture Box */
   .discourse-card {
-    background: var(--bg-secondary);
+    background: var(--bg-primary);
     border: 1px solid var(--border-color);
     border-radius: 10px;
-    padding: 0.85rem;
-    margin-bottom: 0.7rem;
+    padding: 0.9rem;
+    margin-bottom: 0.75rem;
   }
   .discourse-role-badge {
     display: inline-block;
@@ -500,7 +614,7 @@
 
   /* Vocab Chips in Sentence Analysis */
   .vocab-item-card {
-    background: var(--bg-primary);
+    background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: 10px;
     padding: 0.75rem;
@@ -590,6 +704,17 @@
     </div>
   </div>
 
+  <!-- 共用彈出視窗 (Modal) -->
+  <div class="modal-backdrop" id="globalModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <span class="modal-title" id="globalModalTitle">解說視窗</span>
+        <button class="modal-close-btn" id="globalModalClose" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="modal-body" id="globalModalBody"></div>
+    </div>
+  </div>
+
   <main class="container">
     <!-- 11大題型順序導覽列 -->
     <nav class="section-nav" id="sectionNav" aria-label="111學測題型導覽"></nav>
@@ -634,11 +759,11 @@
 <script>
 /**
  * =====================================================================
- * 【架構總覽（方便未來擴充與抽離資料檔）】
- * 1. SECTIONS_META : 定義 11 大題型順序與類型 ('single_q' 單題 | 'passage_q' 題組文章)
- * 2. VOCAB_SEED    : 依 11 大題順序排列的單字庫（預設收錄超過 CEFR A2 等級關鍵字）
- * 3. QUESTIONS_DATA: 單句題型資料（目前為 (1) 詞彙題 1~10 題）
- * 4. PASSAGES_DATA : 題組文章資料（目前已啟用 (2) 綜合測驗一 11~15 題，包含整篇朗讀、逐句解說、篇章解說）
+ * 【架構總覽】
+ * 1. SECTIONS_META : 定義 11 大題型順序與類型
+ * 2. VOCAB_SEED    : 依 11 大題順序排列的單字庫（超過 CEFR A2 等級關鍵字）
+ * 3. QUESTIONS_DATA: 單句題型資料 ((1) 詞彙題 1~10 題，含句子的中譯)
+ * 4. PASSAGES_DATA : 題組文章資料 ((2) 綜合測驗一 11~15 題、(3) 綜合測驗二 16~20 題，含逐句中譯)
  * =====================================================================
  */
 
@@ -746,6 +871,7 @@ const QUESTIONS_DATA = [
     id: 'q1', sectionId: 'sec01_vocab', num: 1,
     fullSentence: "When Jeffery doesn't feel like cooking, he often orders pizza online and has it delivered to his house.",
     displayStem: "When Jeffery doesn't feel like cooking, he often orders pizza online and has it _______ to his house.",
+    zhTranslation: "當傑佛瑞不想煮飯時，他經常在網路上訂購披薩，並請人把披薩外送到他家。",
     options: [
       { key: 'A', text: 'advanced', zh: '推進；預付' },
       { key: 'B', text: 'delivered', zh: '遞送、外送' },
@@ -766,6 +892,7 @@ const QUESTIONS_DATA = [
     id: 'q2', sectionId: 'sec01_vocab', num: 2,
     fullSentence: "Jane is the best assistant I have ever had. I cannot imagine running my office without her help.",
     displayStem: "Jane is the best _______ I have ever had. I cannot imagine running my office without her help.",
+    zhTranslation: "珍是我遇過最棒的助理。我無法想像沒有她的幫忙要怎麼經營我的辦公室。",
     options: [
       { key: 'A', text: 'assistant', zh: '助理' },
       { key: 'B', text: 'influence', zh: '影響' },
@@ -787,6 +914,7 @@ const QUESTIONS_DATA = [
     id: 'q3', sectionId: 'sec01_vocab', num: 3,
     fullSentence: "The temple celebrated the Mazu Festival by hosting ten days of lion dances, Taiwanese operas, and traditional hand puppet shows.",
     displayStem: "The temple celebrated the Mazu Festival by hosting ten days of lion dances, Taiwanese operas, and traditional hand _______ shows.",
+    zhTranslation: "這座廟宇藉由舉辦為期十天的舞獅、歌仔戲與傳統布袋戲表演來慶祝媽祖文化節。",
     options: [
       { key: 'A', text: 'chat', zh: '聊天' },
       { key: 'B', text: 'quiz', zh: '小考、測驗' },
@@ -807,6 +935,7 @@ const QUESTIONS_DATA = [
     id: 'q4', sectionId: 'sec01_vocab', num: 4,
     fullSentence: "The new vaccine was banned by the Food and Drug Administration due to its potentially fatal side effects.",
     displayStem: "The new vaccine was banned by the Food and Drug Administration due to its _______ fatal side effects.",
+    zhTranslation: "這款新疫苗因為具有可能致命的副作用，而遭到食品藥物管理局禁止使用。",
     options: [
       { key: 'A', text: 'potentially', zh: '潛在地、可能地' },
       { key: 'B', text: 'delicately', zh: '精緻地、微妙地' },
@@ -827,6 +956,7 @@ const QUESTIONS_DATA = [
     id: 'q5', sectionId: 'sec01_vocab', num: 5,
     fullSentence: "Tagging the photos with dates and keywords helps you sort them easily in your file.",
     displayStem: "_______ the photos with dates and keywords helps you sort them easily in your file.",
+    zhTranslation: "用日期和關鍵字為照片加上標籤，能幫助你在檔案夾裡輕鬆地將它們分類。",
     options: [
       { key: 'A', text: 'Tagging', zh: '加標籤、標記' },
       { key: 'B', text: 'Flocking', zh: '群集、蜂擁' },
@@ -847,6 +977,7 @@ const QUESTIONS_DATA = [
     id: 'q6', sectionId: 'sec01_vocab', num: 6,
     fullSentence: "An agreeable person is usually pleasant and easy to get along with, but don't expect that he or she will always say 'yes' to everything.",
     displayStem: "An _______ person is usually pleasant and easy to get along with, but don't expect that he or she will always say \"yes\" to everything.",
+    zhTranslation: "隨和的人通常令人愉快且容易相處，但別期待他或她凡事都會說「好」。",
     options: [
       { key: 'A', text: 'enormous', zh: '巨大的' },
       { key: 'B', text: 'intimate', zh: '親密的' },
@@ -867,6 +998,7 @@ const QUESTIONS_DATA = [
     id: 'q7', sectionId: 'sec01_vocab', num: 7,
     fullSentence: "Hidden deep in a small alley among various tiny shops, the entrance of the Michelin star restaurant is barely visible to passersby.",
     displayStem: "Hidden deep in a small alley among various tiny shops, the entrance of the Michelin star restaurant is barely _______ to passersby.",
+    zhTranslation: "深藏在眾多小店之間的一條小巷裡，這家米其林星級餐廳的入口對路人而言幾乎看不見。",
     options: [
       { key: 'A', text: 'identical', zh: '完全相同的' },
       { key: 'B', text: 'visible', zh: '看得見的' },
@@ -887,6 +1019,7 @@ const QUESTIONS_DATA = [
     id: 'q8', sectionId: 'sec01_vocab', num: 8,
     fullSentence: "The original budget for my round-island trip was NT$5,000, but the eventual cost is likely to be 50 percent higher.",
     displayStem: "The original budget for my round-island trip was NT$5,000, but the _______ cost is likely to be 50 percent higher.",
+    zhTranslation: "我原本的環島旅行預算是新台幣 5,000 元，但最終的花費很可能會高出百分之五十。",
     options: [
       { key: 'A', text: 'moderate', zh: '適度的、中等的' },
       { key: 'B', text: 'absolute', zh: '絕對的' },
@@ -907,6 +1040,7 @@ const QUESTIONS_DATA = [
     id: 'q9', sectionId: 'sec01_vocab', num: 9,
     fullSentence: "After watching a TV program on natural history, Adam decided to go on a quest for dinosaur fossils in South Dakota.",
     displayStem: "After watching a TV program on natural history, Adam decided to go on a _______ for dinosaur fossils in South Dakota.",
+    zhTranslation: "在看完一個關於自然歷史的電視節目後，亞當決定踏上前往南達科他州尋找恐龍化石的探索之旅。",
     options: [
       { key: 'A', text: 'trial', zh: '試驗；審判' },
       { key: 'B', text: 'route', zh: '路線' },
@@ -927,6 +1061,7 @@ const QUESTIONS_DATA = [
     id: 'q10', sectionId: 'sec01_vocab', num: 10,
     fullSentence: "With pink cherry blossoms blooming everywhere, the valley blushes like a young bride under the bright spring sunshine.",
     displayStem: "With pink cherry blossoms blooming everywhere, the valley _______ like a young bride under the bright spring sunshine.",
+    zhTranslation: "隨著粉紅色的櫻花在各處盛開，整座山谷在明媚的春日陽光下宛如年輕新娘般羞紅了臉。",
     options: [
       { key: 'A', text: 'bounces', zh: '彈跳' },
       { key: 'B', text: 'blushes', zh: '臉紅、泛紅' },
@@ -946,8 +1081,9 @@ const QUESTIONS_DATA = [
 ];
 
 /* =====================================================================
-   【資料區 4：題組文章庫 ((2) 綜合測驗一：Hay-on-Wye 書鎮)】
-   包含：整篇朗讀文本、挖空段落、子題選項、逐句精析(單字+意群文法)、篇章架構解說
+   【資料區 4：題組文章庫 ((2) 綜合測驗一 & (3) 綜合測驗二)】
+   注意：文章空格使用 <button class="blank-slot-btn" data-pid="..." data-qnum="11">11 ✍</button>
+   點擊即可直接彈出作答視窗，無需上下滑動！
    ===================================================================== */
 const PASSAGES_DATA = [
   {
@@ -958,23 +1094,21 @@ const PASSAGES_DATA = [
     paragraphs: [
       {
         num: 1,
-        role: '第一段：下定義與起源背景（Definition & Origin）',
-        html: `A book town is a rural town in which second-hand and antiquarian bookshops are concentrated. The concept was <span class="blank-slot" id="slot-11">11</span> by Richard Booth, who opened the first second-hand bookshop in Hay-on-Wye, UK in 1961. Following him, many local people opened their own bookshops, and the small town soon became a model of sustainable rural development and tourism. Since the 1970s, book towns like Hay-on-Wye <span class="blank-slot" id="slot-12">12</span> up all over the world.`
+        html: `A book town is a rural town in which second-hand and antiquarian bookshops are concentrated. The concept was <button class="blank-slot-btn" id="slot-11" data-pid="p_cloze1" data-qnum="11">11 ✍</button> by Richard Booth, who opened the first second-hand bookshop in Hay-on-Wye, UK in 1961. Following him, many local people opened their own bookshops, and the small town soon became a model of sustainable rural development and tourism. Since the 1970s, book towns like Hay-on-Wye <button class="blank-slot-btn" id="slot-12" data-pid="p_cloze1" data-qnum="12">12 ✍</button> up all over the world.`
       },
       {
         num: 2,
-        role: '第二段：同中求異與各國特色舉例（Contrast & Examples）',
-        html: `Although all book towns have a great number of bookshops, that's where the similarities <span class="blank-slot" id="slot-13">13</span>. Each of these towns shows unique features of its own. Some have many small private shops, while others have organizations steered by volunteers. Some even run regular activities to attract visitors. For example, an annual book festival is held in Hay-on-Wye. Clunes, in Australia, holds a monthly book talk that hosts authors to discuss their latest <span class="blank-slot" id="slot-14">14</span>.`
+        html: `Although all book towns have a great number of bookshops, that's where the similarities <button class="blank-slot-btn" id="slot-13" data-pid="p_cloze1" data-qnum="13">13 ✍</button>. Each of these towns shows unique features of its own. Some have many small private shops, while others have organizations steered by volunteers. Some even run regular activities to attract visitors. For example, an annual book festival is held in Hay-on-Wye. Clunes, in Australia, holds a monthly book talk that hosts authors to discuss their latest <button class="blank-slot-btn" id="slot-14" data-pid="p_cloze1" data-qnum="14">14 ✍</button>.`
       },
       {
         num: 3,
-        role: '第三段：數位時代下的核心價值總結（Significance & Conclusion）',
-        html: `As digital reading is changing our traditional way of reading, book towns like Hay-on-Wye are particularly important to <span class="blank-slot" id="slot-15">15</span>. The feel of a book, the smell, the weight, and the knowledge that a particular book might be more than a hundred years old — all these highlight the importance of preserving the physical book as a complement to technology.`
+        html: `As digital reading is changing our traditional way of reading, book towns like Hay-on-Wye are particularly important to <button class="blank-slot-btn" id="slot-15" data-pid="p_cloze1" data-qnum="15">15 ✍</button>. The feel of a book, the smell, the weight, and the knowledge that a particular book might be more than a hundred years old — all these highlight the importance of preserving the physical book as a complement to technology.`
       }
     ],
     questions: [
       {
         num: 11, answer: 'A', answerText: 'initiated',
+        contextSnippet: "The concept was [ 11 ] by Richard Booth, who opened the first second-hand bookshop in Hay-on-Wye, UK in 1961.",
         options: [
           { key: 'A', text: 'initiated', zh: '發起、創始' },
           { key: 'B', text: 'represented', zh: '代表' },
@@ -985,6 +1119,7 @@ const PASSAGES_DATA = [
       },
       {
         num: 12, answer: 'D', answerText: 'have been springing',
+        contextSnippet: "Since the 1970s, book towns like Hay-on-Wye [ 12 ] up all over the world.",
         options: [
           { key: 'A', text: 'spring', zh: '現在簡單式' },
           { key: 'B', text: 'sprang', zh: '過去簡單式' },
@@ -995,6 +1130,7 @@ const PASSAGES_DATA = [
       },
       {
         num: 13, answer: 'C', answerText: 'end',
+        contextSnippet: "Although all book towns have a great number of bookshops, that's where the similarities [ 13 ].",
         options: [
           { key: 'A', text: 'form', zh: '形成' },
           { key: 'B', text: 'count', zh: '重要、計算' },
@@ -1005,6 +1141,7 @@ const PASSAGES_DATA = [
       },
       {
         num: 14, answer: 'B', answerText: 'releases',
+        contextSnippet: "Clunes, in Australia, holds a monthly book talk that hosts authors to discuss their latest [ 14 ].",
         options: [
           { key: 'A', text: 'trends', zh: '趨勢' },
           { key: 'B', text: 'releases', zh: '新發行作品（新書）' },
@@ -1015,6 +1152,7 @@ const PASSAGES_DATA = [
       },
       {
         num: 15, answer: 'D', answerText: 'keep the printed word alive',
+        contextSnippet: "As digital reading is changing our traditional way of reading, book towns like Hay-on-Wye are particularly important to [ 15 ].",
         options: [
           { key: 'A', text: 'get their worldwide fame', zh: '獲得世界名聲' },
           { key: 'B', text: 'conform to the new mode', zh: '順應新模式' },
@@ -1028,6 +1166,7 @@ const PASSAGES_DATA = [
       {
         pNum: 1, sNum: 1,
         en: "A book town is a rural town in which second-hand and antiquarian bookshops are concentrated.",
+        zh: "書鎮是指二手書店與古董書店高度集中的鄉村小鎮。",
         chunks: [
           { text: "A book town is a rural town", role: "主幹定義句 (S + be + SC)", type: "c1" },
           { text: "in which second-hand and antiquarian bookshops are concentrated.", role: "介系詞＋關代子句 (= where)，修飾 rural town", type: "c2" }
@@ -1038,6 +1177,7 @@ const PASSAGES_DATA = [
       {
         pNum: 1, sNum: 2,
         en: "The concept was initiated by Richard Booth, who opened the first second-hand bookshop in Hay-on-Wye, UK in 1961.",
+        zh: "這個概念是由理查・布斯（Richard Booth）所發起的，他於 1961 年在英國海伊鎮（Hay-on-Wye）開設了第一家二手書店。",
         chunks: [
           { text: "The concept was initiated by Richard Booth,", role: "被動主幹（第11題考點）", type: "c1" },
           { text: "who opened the first second-hand bookshop", role: "非限定關係子句（補充說明人名）", type: "c2" },
@@ -1049,6 +1189,7 @@ const PASSAGES_DATA = [
       {
         pNum: 1, sNum: 3,
         en: "Following him, many local people opened their own bookshops, and the small town soon became a model of sustainable rural development and tourism.",
+        zh: "跟隨他的腳步，許多當地居民也開設了自己的書店，這座小鎮很快便成為永續鄉村發展與觀光旅遊的典範。",
         chunks: [
           { text: "Following him,", role: "分詞片語（跟隨他的腳步）", type: "c2" },
           { text: "many local people opened their own bookshops,", role: "對等子句 1", type: "c1" },
@@ -1060,6 +1201,7 @@ const PASSAGES_DATA = [
       {
         pNum: 1, sNum: 4,
         en: "Since the 1970s, book towns like Hay-on-Wye have been springing up all over the world.",
+        zh: "自 1970 年代以來，像海伊鎮這樣的書鎮便如雨後春筍般在世界各地湧現。",
         chunks: [
           { text: "Since the 1970s,", role: "完成式時間標記", type: "c2" },
           { text: "book towns like Hay-on-Wye", role: "主詞（like 為介系詞「像」）", type: "c1" },
@@ -1071,6 +1213,7 @@ const PASSAGES_DATA = [
       {
         pNum: 2, sNum: 5,
         en: "Although all book towns have a great number of bookshops, that's where the similarities end.",
+        zh: "雖然所有的書鎮都擁有大量的書店，但它們的相似之處也就到此為止。",
         chunks: [
           { text: "Although all book towns have a great number of bookshops,", role: "讓步副詞子句（承認共同點）", type: "c2" },
           { text: "that's where the similarities end.", role: "主要子句（轉折核心，第13題考點）", type: "c1" }
@@ -1081,6 +1224,7 @@ const PASSAGES_DATA = [
       {
         pNum: 2, sNum: 6,
         en: "Each of these towns shows unique features of its own.",
+        zh: "這些書鎮中的每一座都展現出屬於自己的獨特風貌。",
         chunks: [
           { text: "Each of these towns", role: "單數主詞（Each of + 複數名詞）", type: "c1" },
           { text: "shows unique features of its own.", role: "單數動詞 + 受詞（第二段主題句）", type: "c3" }
@@ -1091,6 +1235,7 @@ const PASSAGES_DATA = [
       {
         pNum: 2, sNum: 7,
         en: "Some have many small private shops, while others have organizations steered by volunteers.",
+        zh: "有些書鎮擁有許多小型私人書店，而另一些則是由志工帶領營運的組織。",
         chunks: [
           { text: "Some have many small private shops,", role: "分項例證 A", type: "c1" },
           { text: "while others have organizations", role: "對比連接詞 while + 分項例證 B", type: "c2" },
@@ -1102,6 +1247,7 @@ const PASSAGES_DATA = [
       {
         pNum: 2, sNum: 8,
         en: "Some even run regular activities to attract visitors. For example, an annual book festival is held in Hay-on-Wye. Clunes, in Australia, holds a monthly book talk that hosts authors to discuss their latest releases.",
+        zh: "有些甚至會定期舉辦活動來吸引遊客。例如，海伊鎮每年都會舉辦一場年度書展；而澳洲的克倫斯（Clunes）則每個月舉辦讀書座談會，邀請作家前來討論他們的最新著作。",
         chunks: [
           { text: "Some even run regular activities to attract visitors.", role: "總說（定期舉辦活動）", type: "c1" },
           { text: "For example, an annual book festival is held in Hay-on-Wye.", role: "具體實例 1（英國海伊鎮年度書展）", type: "c2" },
@@ -1113,6 +1259,7 @@ const PASSAGES_DATA = [
       {
         pNum: 3, sNum: 9,
         en: "As digital reading is changing our traditional way of reading, book towns like Hay-on-Wye are particularly important to keep the printed word alive.",
+        zh: "隨著數位閱讀正在改變我們傳統的閱讀方式，像海伊鎮這樣的書鎮對於延續紙本文字的生命力顯得格外重要。",
         chunks: [
           { text: "As digital reading is changing our traditional way of reading,", role: "時代背景子句 (As = 隨著／因為)", type: "c2" },
           { text: "book towns like Hay-on-Wye are particularly important", role: "核心論點 (S + be + adj.)", type: "c1" },
@@ -1124,6 +1271,7 @@ const PASSAGES_DATA = [
       {
         pNum: 3, sNum: 10,
         en: "The feel of a book, the smell, the weight, and the knowledge that a particular book might be more than a hundred years old — all these highlight the importance of preserving the physical book as a complement to technology.",
+        zh: "一本書的觸感、氣味、重量，以及知道某本書可能已有超過百年歷史的感受——這一切都凸顯了將實體書保存下來、作為科技互補品的重要性。",
         chunks: [
           { text: "The feel of a book, the smell, the weight, and the knowledge [that a particular book might be more than a hundred years old]", role: "四項並列具象感官與歷史感（含 that 同位語子句）", type: "c2" },
           { text: "— all these highlight the importance", role: "總括代名詞 all these + 核心動詞", type: "c1" },
@@ -1159,23 +1307,21 @@ const PASSAGES_DATA = [
     paragraphs: [
       {
         num: 1,
-        role: '第一段：日常觀察與設計目的反轉（Observation & Purpose Shift）',
-        html: `Airline passengers may have noticed that all plane windows have rounded edges, instead of the hard corners commonly found in our house. The round windows are indeed pleasant to the eye, but they actually were designed for reasons <span class="blank-slot" id="slot-16">16</span> aesthetics.`
+        html: `Airline passengers may have noticed that all plane windows have rounded edges, instead of the hard corners commonly found in our house. The round windows are indeed pleasant to the eye, but they actually were designed for reasons <button class="blank-slot-btn" id="slot-16" data-pid="p_cloze2" data-qnum="16">16 ✍</button> aesthetics.`
       },
       {
         num: 2,
-        role: '第二段：歷史空難事件與方形窗戶的物理缺陷（Historical Problem & Mechanism）',
-        html: `In the early days of aviation, plane windows <span class="blank-slot" id="slot-17">17</span> square in shape. Then as commercial air travel became popular in the 1950s and airplanes began flying higher and faster, three planes mysteriously broke apart in midair. The cause? Square windows. Scientists found that sharp corners are natural weak spots where stress concentrates. The problem is <span class="blank-slot" id="slot-18">18</span> when airplanes fly at higher altitudes, where the difference between the inside and outside pressure increases, causing added stress. When subjected to repeated pressurization high in the sky, the four corners on a square window may <span class="blank-slot" id="slot-19">19</span>`
+        html: `In the early days of aviation, plane windows <button class="blank-slot-btn" id="slot-17" data-pid="p_cloze2" data-qnum="17">17 ✍</button> square in shape. Then as commercial air travel became popular in the 1950s and airplanes began flying higher and faster, three planes mysteriously broke apart in midair. The cause? Square windows. Scientists found that sharp corners are natural weak spots where stress concentrates. The problem is <button class="blank-slot-btn" id="slot-18" data-pid="p_cloze2" data-qnum="18">18 ✍</button> when airplanes fly at higher altitudes, where the difference between the inside and outside pressure increases, causing added stress. When subjected to repeated pressurization high in the sky, the four corners on a square window may <button class="blank-slot-btn" id="slot-19" data-pid="p_cloze2" data-qnum="19">19 ✍</button>`
       },
       {
         num: 3,
-        role: '第三段：圓弧窗戶的力學優勢與跨領域應用（Solution & Broader Impact）',
-        html: `Curved windows, on the other hand, distribute stress around more evenly, reducing the likelihood of cracks or breaks. Circular shapes are also stronger and resist deformation, and therefore can <span class="blank-slot" id="slot-20">20</span> extreme differences in pressure inside and outside of an aircraft. Thus, round windows are a major safety innovation that keeps planes from disintegrating mid-flight. They are also used on ships and spacecraft for their greater structural integrity.`
+        html: `Curved windows, on the other hand, distribute stress around more evenly, reducing the likelihood of cracks or breaks. Circular shapes are also stronger and resist deformation, and therefore can <button class="blank-slot-btn" id="slot-20" data-pid="p_cloze2" data-qnum="20">20 ✍</button> extreme differences in pressure inside and outside of an aircraft. Thus, round windows are a major safety innovation that keeps planes from disintegrating mid-flight. They are also used on ships and spacecraft for their greater structural integrity.`
       }
     ],
     questions: [
       {
         num: 16, answer: 'D', answerText: 'other than',
+        contextSnippet: "The round windows are indeed pleasant to the eye, but they actually were designed for reasons [ 16 ] aesthetics.",
         options: [
           { key: 'A', text: 'contrary to', zh: '與…相反' },
           { key: 'B', text: 'except for', zh: '除了…之外' },
@@ -1186,6 +1332,7 @@ const PASSAGES_DATA = [
       },
       {
         num: 17, answer: 'A', answerText: 'used to be',
+        contextSnippet: "In the early days of aviation, plane windows [ 17 ] square in shape.",
         options: [
           { key: 'A', text: 'used to be', zh: '過去曾經是' },
           { key: 'B', text: 'were to be', zh: '原本將要成為' },
@@ -1196,6 +1343,7 @@ const PASSAGES_DATA = [
       },
       {
         num: 18, answer: 'D', answerText: 'intensified',
+        contextSnippet: "The problem is [ 18 ] when airplanes fly at higher altitudes, where the difference between the inside and outside pressure increases, causing added stress.",
         options: [
           { key: 'A', text: 'disguised', zh: '偽裝、掩飾' },
           { key: 'B', text: 'understood', zh: '理解' },
@@ -1206,6 +1354,7 @@ const PASSAGES_DATA = [
       },
       {
         num: 19, answer: 'C', answerText: 'spell disaster',
+        contextSnippet: "When subjected to repeated pressurization high in the sky, the four corners on a square window may [ 19 ]",
         options: [
           { key: 'A', text: 'cause conflict', zh: '引起衝突' },
           { key: 'B', text: 'rebuild strength', zh: '重建力量' },
@@ -1216,6 +1365,7 @@ const PASSAGES_DATA = [
       },
       {
         num: 20, answer: 'A', answerText: 'tolerate',
+        contextSnippet: "Circular shapes are also stronger and resist deformation, and therefore can [ 20 ] extreme differences in pressure inside and outside of an aircraft.",
         options: [
           { key: 'A', text: 'tolerate', zh: '承受、忍受' },
           { key: 'B', text: 'improve', zh: '改善' },
@@ -1229,6 +1379,7 @@ const PASSAGES_DATA = [
       {
         pNum: 1, sNum: 1,
         en: "Airline passengers may have noticed that all plane windows have rounded edges, instead of the hard corners commonly found in our house.",
+        zh: "搭機乘客或許已經注意到，所有飛機窗戶都有圓弧邊緣，而不是我們家中常見的尖硬直角。",
         chunks: [
           { text: "Airline passengers may have noticed", role: "主幹（may have + p.p. 表過去可能發生的推測）", type: "c1" },
           { text: "that all plane windows have rounded edges,", role: "that 名詞子句當 noticed 的受詞", type: "c2" },
@@ -1240,6 +1391,7 @@ const PASSAGES_DATA = [
       {
         pNum: 1, sNum: 2,
         en: "The round windows are indeed pleasant to the eye, but they actually were designed for reasons other than aesthetics.",
+        zh: "圓形窗戶確實賞心悅目，但它們實際上是出於美學以外的原因而設計的。",
         chunks: [
           { text: "The round windows are indeed pleasant to the eye,", role: "肯定外觀優點（pleasant to the eye 賞心悅目）", type: "c1" },
           { text: "but they actually were designed", role: "轉折連接詞 but + 被動動詞", type: "c2" },
@@ -1251,6 +1403,7 @@ const PASSAGES_DATA = [
       {
         pNum: 2, sNum: 1,
         en: "In the early days of aviation, plane windows used to be square in shape.",
+        zh: "在航空業發展的早期，飛機窗戶過去曾經是方形的。",
         chunks: [
           { text: "In the early days of aviation,", role: "過去時間背景片語", type: "c2" },
           { text: "plane windows used to be square in shape.", role: "過去習慣／狀態（第17題考點）", type: "c1" }
@@ -1261,6 +1414,7 @@ const PASSAGES_DATA = [
       {
         pNum: 2, sNum: 2,
         en: "Then as commercial air travel became popular in the 1950s and airplanes began flying higher and faster, three planes mysteriously broke apart in midair.",
+        zh: "後來，隨著商業航空旅行在 1950 年代變得普及、飛機開始飛得更高更快時，有三架飛機在半空中神秘地解體了。",
         chunks: [
           { text: "Then as commercial air travel became popular in the 1950s and airplanes began flying higher and faster,", role: "時間／背景副詞子句（as = 隨著）", type: "c2" },
           { text: "three planes mysteriously broke apart in midair.", role: "主要子句（意外事件發生）", type: "c1" }
@@ -1271,6 +1425,7 @@ const PASSAGES_DATA = [
       {
         pNum: 2, sNum: 3,
         en: "The cause? Square windows. Scientists found that sharp corners are natural weak spots where stress concentrates.",
+        zh: "原因為何？正是方形窗戶。科學家發現，尖銳的邊角是應力集中的天然脆弱點。",
         chunks: [
           { text: "The cause? Square windows.", role: "自問自答式短句，聚焦原因", type: "c2" },
           { text: "Scientists found that sharp corners are natural weak spots", role: "科學發現主幹（that 引導受詞子句）", type: "c1" },
@@ -1282,6 +1437,7 @@ const PASSAGES_DATA = [
       {
         pNum: 2, sNum: 4,
         en: "The problem is intensified when airplanes fly at higher altitudes, where the difference between the inside and outside pressure increases, causing added stress.",
+        zh: "當飛機飛在更高的海拔高度時，這個問題會更加惡化，因為高空機艙內外的氣壓差增大，從而產生額外的應力。",
         chunks: [
           { text: "The problem is intensified", role: "核心主幹（第18題考點）", type: "c1" },
           { text: "when airplanes fly at higher altitudes,", role: "條件／時間子句", type: "c2" },
@@ -1293,6 +1449,7 @@ const PASSAGES_DATA = [
       {
         pNum: 2, sNum: 5,
         en: "When subjected to repeated pressurization high in the sky, the four corners on a square window may spell disaster.",
+        zh: "當在高空中反覆承受增壓時，方形窗戶的四個角落就可能招致災難。",
         chunks: [
           { text: "When [they are] subjected to repeated pressurization high in the sky,", role: "省略主詞與 be 動詞的分詞子句（遭受反覆加壓）", type: "c2" },
           { text: "the four corners on a square window may spell disaster.", role: "主要子句（第19題考點）", type: "c1" }
@@ -1303,6 +1460,7 @@ const PASSAGES_DATA = [
       {
         pNum: 3, sNum: 1,
         en: "Curved windows, on the other hand, distribute stress around more evenly, reducing the likelihood of cracks or breaks.",
+        zh: "另一方面，弧形窗戶能更均勻地將應力分散到四周，從而降低產生裂縫或斷裂的可能性。",
         chunks: [
           { text: "Curved windows, on the other hand,", role: "對比主詞 + 插入語（另一方面）", type: "c2" },
           { text: "distribute stress around more evenly,", role: "核心動作（均勻分散應力）", type: "c1" },
@@ -1314,6 +1472,7 @@ const PASSAGES_DATA = [
       {
         pNum: 3, sNum: 2,
         en: "Circular shapes are also stronger and resist deformation, and therefore can tolerate extreme differences in pressure inside and outside of an aircraft.",
+        zh: "圓形結構也更堅固且能抵抗變形，因此能夠承受飛機內外的極端氣壓差。",
         chunks: [
           { text: "Circular shapes are also stronger and resist deformation,", role: "幾何形狀的結構優勢", type: "c1" },
           { text: "and therefore can tolerate extreme differences in pressure", role: "therefore 推論結果 + 動詞（第20題考點）", type: "c2" },
@@ -1325,6 +1484,7 @@ const PASSAGES_DATA = [
       {
         pNum: 3, sNum: 3,
         en: "Thus, round windows are a major safety innovation that keeps planes from disintegrating mid-flight. They are also used on ships and spacecraft for their greater structural integrity.",
+        zh: "因此，圓角窗戶是一項重大的安全創新，能防止飛機在飛行途中解體。它們也因其更佳的結構完整性而被應用於船艦與太空船上。",
         chunks: [
           { text: "Thus, round windows are a major safety innovation", role: "總結句主幹（Thus = 因此）", type: "c1" },
           { text: "that keeps planes from disintegrating mid-flight.", role: "關係子句修飾 innovation（keep... from V-ing 阻止…發生）", type: "c2" },
@@ -1363,6 +1523,9 @@ const STORE_VOCAB = 'vocab_state';
 
 let dbInstance = null;
 let vocabStateMap = {};
+
+// 記錄使用者在本次瀏覽階段中的作答狀態，切換分頁或開啟彈窗時保留作答紀錄
+let userAnswersMap = {}; // { 'q1': 'B', 'p_11': 'A' }
 
 function initFallbackMemory() {
   VOCAB_SEED.forEach(v => {
@@ -1447,6 +1610,39 @@ function updateVocabState(id, patch) {
       updateDueBadge();
       resolve();
     };
+  });
+}
+
+/* =====================================================================
+   通用彈出視窗控制 (Modal Controller)
+   ===================================================================== */
+function openModal(title, bodyHTML) {
+  const modal = document.getElementById('globalModal');
+  document.getElementById('globalModalTitle').textContent = title;
+  document.getElementById('globalModalBody').innerHTML = bodyHTML;
+  document.getElementById('globalModalBody').scrollTop = 0;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden'; // 鎖定背景捲動
+}
+
+function closeModal() {
+  const modal = document.getElementById('globalModal');
+  modal.classList.remove('open');
+  document.body.style.overflow = '';
+  window.speechSynthesis.cancel();
+  resetTtsButtons();
+}
+
+function initModalEvents() {
+  const modal = document.getElementById('globalModal');
+  document.getElementById('globalModalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) {
+      closeModal();
+    }
   });
 }
 
@@ -1596,7 +1792,7 @@ function renderSectionNav() {
     btn.addEventListener('click', () => {
       const sec = SECTIONS_META.find(s => s.id === btn.dataset.sec);
       if (!sec.ready) {
-        alert(`「${sec.title}」模組架構已預留完成！目前開放 (1) 詞彙題 與 (2) 綜合測驗一。`);
+        alert(`「${sec.title}」模組架構已預留完成！目前開放 (1) 詞彙題、(2) 綜合測驗一、(3) 綜合測驗二。`);
         return;
       }
       window.speechSynthesis.cancel();
@@ -1649,18 +1845,18 @@ function renderMainContent() {
   }
 }
 
-/* 渲染 (1) 詞彙題 */
+/* =====================================================================
+   渲染 (1) 詞彙題：
+   - 作答後在英文句子與選項之間顯示句子的中譯
+   - 逐句解說 & 篇章/語境邏輯解說皆以 Modal 彈出視窗呈現（右上角附 X 關閉）
+   ===================================================================== */
 function renderSingleQuestions() {
   const container = document.getElementById('questionsContainer');
   const qs = QUESTIONS_DATA.filter(q => q.sectionId === currentSectionId);
 
   container.innerHTML = qs.map(q => {
-    const chunksHTML = q.chunks.map(c => `
-      <span class="chunk-seg ${c.type}">
-        <span class="chunk-tag">${c.role}</span>
-        ${c.text}
-      </span>
-    `).join(' / ');
+    const answeredKey = userAnswersMap[q.id];
+    const isAnswered = Boolean(answeredKey);
 
     return `
       <article class="card" id="card-${q.id}">
@@ -1669,41 +1865,32 @@ function renderSingleQuestions() {
           <button class="tts-btn" data-speak="${escapeAttr(q.fullSentence)}">🔊 朗讀整句</button>
         </div>
 
-        <div class="q-stem" id="stem-${q.id}">${q.displayStem}</div>
+        <div class="q-stem" id="stem-${q.id}">${isAnswered ? q.fullSentence : q.displayStem}</div>
+
+        <!-- 句子中譯：作答後出現在英文句子與選項之間 -->
+        <div class="sentence-zh-box ${isAnswered ? '' : 'hidden'}" id="zh-${q.id}">
+          <strong>🇹🇼 句意：</strong>${q.zhTranslation}
+        </div>
 
         <div class="options-grid">
-          ${q.options.map(opt => `
-            <button class="opt-btn" data-qid="${q.id}" data-key="${opt.key}" data-ans="${q.answer}">
-              <span><strong>(${opt.key})</strong> ${opt.text}</span>
-              <span class="opt-zh hidden" style="font-size:0.85rem;">${opt.zh}</span>
-            </button>
-          `).join('')}
+          ${q.options.map(opt => {
+            let extraClass = '';
+            if (isAnswered) {
+              if (opt.key === q.answer) extraClass = 'correct';
+              else if (opt.key === answeredKey) extraClass = 'wrong';
+            }
+            return `
+              <button class="opt-btn ${extraClass}" data-qid="${q.id}" data-key="${opt.key}" data-ans="${q.answer}">
+                <span><strong>(${opt.key})</strong> ${opt.text}</span>
+                <span class="opt-zh ${isAnswered ? '' : 'hidden'}" style="font-size:0.85rem;">${opt.zh}</span>
+              </button>
+            `;
+          }).join('')}
         </div>
 
         <div class="analysis-toggles">
-          <button class="toggle-pill" onclick="togglePanel('sent-${q.id}', this)">🔍 逐句解說（單字＋意群句構）</button>
-          <button class="toggle-pill" onclick="togglePanel('disc-${q.id}', this)">🧭 篇章／語境邏輯解說</button>
-        </div>
-
-        <div class="analysis-panel" id="sent-${q.id}">
-          <div class="panel-section-title">
-            <span>① 意群切分 (Chunking) 與文法結構</span>
-            <button class="tts-btn" data-speak="${escapeAttr(q.fullSentence)}">🔊 慢速跟讀</button>
-          </div>
-          <div class="chunk-box">${chunksHTML}</div>
-          <div style="font-size:0.92rem; margin-bottom:1rem; line-height:1.6;">${q.grammarNote}</div>
-
-          <div class="panel-section-title">
-            <span>② 核心單字（超過 A2 等級）與搭配詞</span>
-          </div>
-          ${renderVocabCardsHTML(q.vocabIds)}
-        </div>
-
-        <div class="analysis-panel" id="disc-${q.id}">
-          <div class="panel-section-title">
-            <span>③ 句間邏輯與解題線索分析</span>
-          </div>
-          <div style="font-size:0.95rem; line-height:1.65;">${q.discourseNote}</div>
+          <button class="toggle-pill" onclick="openSingleSentModal('${q.id}')">🔍 逐句解說（單字＋意群句構）</button>
+          <button class="toggle-pill" onclick="openSingleDiscModal('${q.id}')">🧭 篇章／語境邏輯解說</button>
         </div>
       </article>
     `;
@@ -1716,19 +1903,84 @@ function renderSingleQuestions() {
       const ans = btn.dataset.ans;
       const qObj = QUESTIONS_DATA.find(item => item.id === qid);
 
+      userAnswersMap[qid] = chosen;
+
       const siblings = container.querySelectorAll(`.opt-btn[data-qid="${qid}"]`);
       siblings.forEach(s => {
+        s.classList.remove('wrong', 'correct');
         s.querySelector('.opt-zh').classList.remove('hidden');
         if (s.dataset.key === ans) s.classList.add('correct');
       });
 
       if (chosen !== ans) btn.classList.add('wrong');
+
       document.getElementById(`stem-${qid}`).textContent = qObj.fullSentence;
+      document.getElementById(`zh-${qid}`).classList.remove('hidden');
     });
   });
 }
 
-/* 渲染 (2) 綜合測驗一（整篇文章＋整篇朗讀＋逐句解說＋篇章解說＋題組作答） */
+function openSingleSentModal(qid) {
+  const q = QUESTIONS_DATA.find(item => item.id === qid);
+  if (!q) return;
+
+  const chunksHTML = q.chunks.map(c => `
+    <span class="chunk-seg ${c.type}">
+      <span class="chunk-tag">${c.role}</span>
+      ${c.text}
+    </span>
+  `).join(' / ');
+
+  const bodyHTML = `
+    <div class="sent-breakdown-card" style="margin-bottom:0.85rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.45rem;">
+        <span class="q-badge">完整原句</span>
+        <button class="tts-btn" data-speak="${escapeAttr(q.fullSentence)}">🔊 朗讀整句</button>
+      </div>
+      <div style="font-weight:700; margin-bottom:0.55rem;">${q.fullSentence}</div>
+      <div class="sentence-zh-box" style="margin-bottom:0;"><strong>🇹🇼 中譯：</strong>${q.zhTranslation}</div>
+    </div>
+
+    <div class="panel-section-title">
+      <span>① 意群切分 (Chunking) 與文法結構</span>
+    </div>
+    <div class="chunk-box">${chunksHTML}</div>
+    <div style="font-size:0.93rem; margin-bottom:1.1rem; line-height:1.65;">${q.grammarNote}</div>
+
+    <div class="panel-section-title">
+      <span>② 核心單字（超過 A2 等級）與搭配詞</span>
+    </div>
+    ${renderVocabCardsHTML(q.vocabIds)}
+  `;
+
+  openModal(`第 ${q.num} 題・逐句解說（單字＋意群句構）`, bodyHTML);
+}
+
+function openSingleDiscModal(qid) {
+  const q = QUESTIONS_DATA.find(item => item.id === qid);
+  if (!q) return;
+
+  const bodyHTML = `
+    <div class="discourse-card" style="border-left: 4px solid var(--accent-primary);">
+      <div class="discourse-role-badge">句間邏輯與解題線索</div>
+      <div style="font-size:0.96rem; line-height:1.7;">${q.discourseNote}</div>
+    </div>
+    <div class="sent-breakdown-card" style="margin-bottom:0;">
+      <div style="font-size:0.85rem; color:var(--text-muted); margin-bottom:0.3rem;">完整原句與中譯對照：</div>
+      <div style="font-weight:700; margin-bottom:0.45rem;">${q.fullSentence}</div>
+      <div class="sentence-zh-box" style="margin-bottom:0;">${q.zhTranslation}</div>
+    </div>
+  `;
+
+  openModal(`第 ${q.num} 題・篇章／語境邏輯解說`, bodyHTML);
+}
+
+/* =====================================================================
+   渲染 (2)(3) 綜合測驗：
+   - 題號右側附 ✍（例如 11 ✍），點擊直接彈出作答視窗（含選項與答題後解析）
+   - 逐句解說 & 篇章解說皆以 Modal 彈出視窗呈現（右上角附 X 關閉）
+   - 逐句解說中，每個英文句子與 Chunking 之間加入句子的中譯
+   ===================================================================== */
 function renderPassageSection() {
   const container = document.getElementById('questionsContainer');
   const passages = PASSAGES_DATA.filter(p => p.sectionId === currentSectionId);
@@ -1741,130 +1993,170 @@ function renderPassageSection() {
       </p>
     `).join('');
 
-    const sentencesBreakdownHTML = p.sentences.map(s => {
-      const chunksHTML = s.chunks.map(c => `
-        <span class="chunk-seg ${c.type}">
-          <span class="chunk-tag">${c.role}</span>
-          ${c.text}
-        </span>
-      `).join(' / ');
-
-      return `
-        <div class="sent-breakdown-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem; gap:0.5rem;">
-            <span class="q-badge">第 ${s.pNum} 段・第 ${s.sNum} 句</span>
-            <button class="tts-btn" data-speak="${escapeAttr(s.en)}">🔊 朗讀本句</button>
-          </div>
-          <div style="font-weight:700; margin-bottom:0.5rem; color:var(--text-primary);">${s.en}</div>
-          <div class="chunk-box">${chunksHTML}</div>
-          <div style="font-size:0.9rem; margin-bottom:0.75rem; line-height:1.6;"><strong>文法與句構重點：</strong>${s.grammar}</div>
-          ${s.vocabIds.length > 0 ? `<div style="font-size:0.84rem; font-weight:800; color:var(--accent-primary); margin-bottom:0.35rem;">本句超過 A2 關鍵單字：</div>${renderVocabCardsHTML(s.vocabIds)}` : ''}
-        </div>
-      `;
-    }).join('');
-
-    const discourseHTML = `
-      <div class="discourse-card" style="border-left: 4px solid var(--accent-primary);">
-        <div class="discourse-role-badge">全篇宏觀架構</div>
-        <div style="font-size:0.95rem; line-height:1.65;">${p.discourseAnalysis.overallStructure}</div>
-      </div>
-      ${p.discourseAnalysis.paragraphsBreakdown.map(pb => `
-        <div class="discourse-card">
-          <div style="font-weight:800; color:var(--accent-primary); margin-bottom:0.3rem;">${pb.paraTitle}</div>
-          <div style="font-size:0.92rem; line-height:1.65;">${pb.internalLogic}</div>
-        </div>
-      `).join('')}
-    `;
-
-    const subQuestionsHTML = p.questions.map(q => `
-      <div class="card" style="margin-bottom:0.9rem;">
-        <div class="q-header">
-          <span class="q-badge">第 ${q.num} 題</span>
-        </div>
-        <div class="options-grid">
-          ${q.options.map(opt => `
-            <button class="opt-btn" data-pnum="${q.num}" data-key="${opt.key}" data-ans="${q.answer}" data-anstext="${escapeAttr(q.answerText)}">
-              <span><strong>(${opt.key})</strong> ${opt.text}</span>
-              <span class="opt-zh hidden" style="font-size:0.85rem;">${opt.zh}</span>
-            </button>
-          `).join('')}
-        </div>
-        <div id="pexp-${q.num}" class="hidden" style="font-size:0.92rem; background:var(--bg-tertiary); padding:0.75rem; border-radius:8px; border-left:3px solid var(--success-text);">
-          <strong>✅ 解題關鍵：</strong>${q.explanation}
-        </div>
-      </div>
-    `).join('');
-
     return `
-      <!-- 文章主卡片 -->
       <article class="card">
         <div class="q-header">
           <span class="q-badge">${p.title}</span>
           <button class="tts-btn" data-speak="${escapeAttr(p.fullPassageAudio)}">🔊 朗讀整篇文章</button>
         </div>
 
-        <div style="margin-top:0.5rem;">
+        <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.75rem;">
+          💡 點擊文章中的 <strong>題號 ✍</strong> 即可直接彈出選項作答，無需上下滑動頁面。
+        </div>
+
+        <div>
           ${paragraphsHTML}
         </div>
 
-        <!-- 文章層級的 [逐句解說] 與 [篇章解說] 雙按鈕 -->
+        <!-- 文章層級的 [逐句解說] 與 [篇章解說] 彈窗按鈕 -->
         <div class="analysis-toggles">
-          <button class="toggle-pill" onclick="togglePanel('psent-${p.id}', this)">🔍 逐句解說（單字＋意群句構）</button>
-          <button class="toggle-pill" onclick="togglePanel('pdisc-${p.id}', this)">🧭 篇章解說（段落內部與全文架構）</button>
-        </div>
-
-        <div class="analysis-panel" id="psent-${p.id}">
-          <div class="panel-section-title">
-            <span>逐句拆解：意群切分 (Chunking) ＋ 文法 ＋ 超過 A2 單字</span>
-          </div>
-          ${sentencesBreakdownHTML}
-        </div>
-
-        <div class="analysis-panel" id="pdisc-${p.id}">
-          <div class="panel-section-title">
-            <span>篇章架構分析：各段落內部邏輯與全文脈絡</span>
-          </div>
-          ${discourseHTML}
+          <button class="toggle-pill" onclick="openPassageSentModal('${p.id}')">🔍 逐句解說（單字＋意群句構）</button>
+          <button class="toggle-pill" onclick="openPassageDiscModal('${p.id}')">🧭 篇章解說（段落內部與全文架構）</button>
         </div>
       </article>
-
-      <!-- 題組作答區 -->
-      ${subQuestionsHTML}
     `;
   }).join('');
 
-  // 綁定題組選項點擊（答對或點擊後自動把正確答案填入文章空格並顯示解析）
-  container.querySelectorAll('.opt-btn[data-pnum]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const pnum = btn.dataset.pnum;
-      const chosen = btn.dataset.key;
-      const ans = btn.dataset.ans;
-      const ansText = btn.dataset.anstext;
-
-      const siblings = container.querySelectorAll(`.opt-btn[data-pnum="${pnum}"]`);
-      siblings.forEach(s => {
-        s.querySelector('.opt-zh').classList.remove('hidden');
-        if (s.dataset.key === ans) s.classList.add('correct');
-      });
-
-      if (chosen !== ans) btn.classList.add('wrong');
-
-      const slot = document.getElementById(`slot-${pnum}`);
-      if (slot) {
-        slot.textContent = `${pnum}. ${ansText}`;
-        slot.classList.add('filled');
+  // 還原已作答空格的外觀
+  passages.forEach(p => {
+    p.questions.forEach(q => {
+      const savedAns = userAnswersMap[`p_${q.num}`];
+      if (savedAns) {
+        const slot = document.getElementById(`slot-${q.num}`);
+        if (slot) {
+          slot.textContent = `${q.num}. ${q.answerText} ✍`;
+          slot.classList.add('filled');
+        }
       }
+    });
+  });
 
-      const exp = document.getElementById(`pexp-${pnum}`);
-      if (exp) exp.classList.remove('hidden');
+  // 綁定點擊文章內的 [ 11 ✍ ] 彈出作答視窗
+  container.querySelectorAll('.blank-slot-btn').forEach(slotBtn => {
+    slotBtn.addEventListener('click', () => {
+      const pid = slotBtn.dataset.pid;
+      const qnum = parseInt(slotBtn.dataset.qnum, 10);
+      openPassageQuizModal(pid, qnum);
     });
   });
 }
 
-function togglePanel(panelId, btn) {
-  const panel = document.getElementById(panelId);
-  panel.classList.toggle('open');
-  btn.classList.toggle('active');
+function openPassageQuizModal(pid, qnum) {
+  const passage = PASSAGES_DATA.find(p => p.id === pid);
+  if (!passage) return;
+  const q = passage.questions.find(item => item.num === qnum);
+  if (!q) return;
+
+  const savedChosen = userAnswersMap[`p_${q.num}`];
+  const isAnswered = Boolean(savedChosen);
+
+  const renderQuizBody = (chosenKey) => {
+    const answered = Boolean(chosenKey);
+    const filledSentence = q.contextSnippet.replace(/\[\s*\d+\s*\]/, `【 ${q.answerText} 】`);
+
+    return `
+      <div class="sent-breakdown-card" style="margin-bottom:0.9rem;">
+        <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.3rem;">題目所在語境：</div>
+        <div style="font-weight:600; line-height:1.7;">${answered ? filledSentence : q.contextSnippet}</div>
+      </div>
+
+      <div class="options-grid" id="modalQuizOptions">
+        ${q.options.map(opt => {
+          let cls = '';
+          if (answered) {
+            if (opt.key === q.answer) cls = 'correct';
+            else if (opt.key === chosenKey) cls = 'wrong';
+          }
+          return `
+            <button class="opt-btn ${cls}" data-key="${opt.key}">
+              <span><strong>(${opt.key})</strong> ${opt.text}</span>
+              <span class="opt-zh ${answered ? '' : 'hidden'}" style="font-size:0.85rem;">${opt.zh}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+
+      <div id="modalQuizExp" class="${answered ? '' : 'hidden'}" style="font-size:0.94rem; background:var(--bg-tertiary); padding:0.9rem; border-radius:10px; border-left:4px solid var(--success-text); line-height:1.65;">
+        <strong>✅ 解題關鍵：</strong>${q.explanation}
+      </div>
+    `;
+  };
+
+  openModal(`第 ${q.num} 題 ✍ 作答與解析`, renderQuizBody(savedChosen));
+
+  const bindModalOptions = () => {
+    const bodyEl = document.getElementById('globalModalBody');
+    bodyEl.querySelectorAll('#modalQuizOptions .opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const chosen = btn.dataset.key;
+        userAnswersMap[`p_${q.num}`] = chosen;
+
+        // 同步更新文章中的空格按鈕文字與狀態
+        const slot = document.getElementById(`slot-${q.num}`);
+        if (slot) {
+          slot.textContent = `${q.num}. ${q.answerText} ✍`;
+          slot.classList.add('filled');
+        }
+
+        // 重新渲染彈窗內容以顯示答案、選項中譯與解析
+        bodyEl.innerHTML = renderQuizBody(chosen);
+        bindModalOptions();
+      });
+    });
+  };
+
+  bindModalOptions();
+}
+
+function openPassageSentModal(pid) {
+  const p = PASSAGES_DATA.find(item => item.id === pid);
+  if (!p) return;
+
+  const sentencesHTML = p.sentences.map(s => {
+    const chunksHTML = s.chunks.map(c => `
+      <span class="chunk-seg ${c.type}">
+        <span class="chunk-tag">${c.role}</span>
+        ${c.text}
+      </span>
+    `).join(' / ');
+
+    return `
+      <div class="sent-breakdown-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem; gap:0.5rem;">
+          <span class="q-badge">第 ${s.pNum} 段・第 ${s.sNum} 句</span>
+          <button class="tts-btn" data-speak="${escapeAttr(s.en)}">🔊 朗讀本句</button>
+        </div>
+        <div style="font-weight:700; margin-bottom:0.55rem; color:var(--text-primary);">${s.en}</div>
+        <!-- 每個句子與 chunking 之間加入句子的中譯 -->
+        <div class="sentence-zh-box"><strong>🇹🇼 中譯：</strong>${s.zh}</div>
+        <div class="chunk-box">${chunksHTML}</div>
+        <div style="font-size:0.9rem; margin-bottom:0.75rem; line-height:1.6;"><strong>文法與句構重點：</strong>${s.grammar}</div>
+        ${s.vocabIds.length > 0 ? `<div style="font-size:0.84rem; font-weight:800; color:var(--accent-primary); margin-bottom:0.35rem;">本句超過 A2 關鍵單字：</div>${renderVocabCardsHTML(s.vocabIds)}` : ''}
+      </div>
+    `;
+  }).join('');
+
+  openModal(`${p.title}・逐句解說`, sentencesHTML);
+}
+
+function openPassageDiscModal(pid) {
+  const p = PASSAGES_DATA.find(item => item.id === pid);
+  if (!p) return;
+
+  const bodyHTML = `
+    <div class="discourse-card" style="border-left: 4px solid var(--accent-primary);">
+      <div class="discourse-role-badge">全篇宏觀架構</div>
+      <div style="font-size:0.95rem; line-height:1.65;">${p.discourseAnalysis.overallStructure}</div>
+    </div>
+    ${p.discourseAnalysis.paragraphsBreakdown.map(pb => `
+      <div class="discourse-card">
+        <div style="font-weight:800; color:var(--accent-primary); margin-bottom:0.3rem;">${pb.paraTitle}</div>
+        <div style="font-size:0.92rem; line-height:1.65;">${pb.internalLogic}</div>
+      </div>
+    `).join('')}
+  `;
+
+  openModal(`${p.title}・篇章解說`, bodyHTML);
 }
 
 /* =====================================================================
@@ -2092,6 +2384,7 @@ function initModeTabs() {
 
 window.addEventListener('DOMContentLoaded', async () => {
   initSettings();
+  initModalEvents();
   await initDB();
   renderSectionNav();
   renderMainContent();
