@@ -1094,15 +1094,15 @@ const PASSAGES_DATA = [
     paragraphs: [
       {
         num: 1,
-        html: `A book town is a rural town in which second-hand and antiquarian bookshops are concentrated. The concept was <button class="blank-slot-btn" id="slot-11" data-pid="p_cloze1" data-qnum="11">11 ✍</button> by Richard Booth, who opened the first second-hand bookshop in Hay-on-Wye, UK in 1961. Following him, many local people opened their own bookshops, and the small town soon became a model of sustainable rural development and tourism. Since the 1970s, book towns like Hay-on-Wye <button class="blank-slot-btn" id="slot-12" data-pid="p_cloze1" data-qnum="12">12 ✍</button> up all over the world.`
+        text: `A book town is a rural town in which second-hand and antiquarian bookshops are concentrated. The concept was {{11}} by Richard Booth, who opened the first second-hand bookshop in Hay-on-Wye, UK in 1961. Following him, many local people opened their own bookshops, and the small town soon became a model of sustainable rural development and tourism. Since the 1970s, book towns like Hay-on-Wye {{12}} up all over the world.`
       },
       {
         num: 2,
-        html: `Although all book towns have a great number of bookshops, that's where the similarities <button class="blank-slot-btn" id="slot-13" data-pid="p_cloze1" data-qnum="13">13 ✍</button>. Each of these towns shows unique features of its own. Some have many small private shops, while others have organizations steered by volunteers. Some even run regular activities to attract visitors. For example, an annual book festival is held in Hay-on-Wye. Clunes, in Australia, holds a monthly book talk that hosts authors to discuss their latest <button class="blank-slot-btn" id="slot-14" data-pid="p_cloze1" data-qnum="14">14 ✍</button>.`
+        text: `Although all book towns have a great number of bookshops, that's where the similarities {{13}}. Each of these towns shows unique features of its own. Some have many small private shops, while others have organizations steered by volunteers. Some even run regular activities to attract visitors. For example, an annual book festival is held in Hay-on-Wye. Clunes, in Australia, holds a monthly book talk that hosts authors to discuss their latest {{14}}.`
       },
       {
         num: 3,
-        html: `As digital reading is changing our traditional way of reading, book towns like Hay-on-Wye are particularly important to <button class="blank-slot-btn" id="slot-15" data-pid="p_cloze1" data-qnum="15">15 ✍</button>. The feel of a book, the smell, the weight, and the knowledge that a particular book might be more than a hundred years old — all these highlight the importance of preserving the physical book as a complement to technology.`
+        text: `As digital reading is changing our traditional way of reading, book towns like Hay-on-Wye are particularly important to {{15}}. The feel of a book, the smell, the weight, and the knowledge that a particular book might be more than a hundred years old — all these highlight the importance of preserving the physical book as a complement to technology.`
       }
     ],
     questions: [
@@ -1307,15 +1307,15 @@ const PASSAGES_DATA = [
     paragraphs: [
       {
         num: 1,
-        html: `Airline passengers may have noticed that all plane windows have rounded edges, instead of the hard corners commonly found in our house. The round windows are indeed pleasant to the eye, but they actually were designed for reasons <button class="blank-slot-btn" id="slot-16" data-pid="p_cloze2" data-qnum="16">16 ✍</button> aesthetics.`
+        text: `Airline passengers may have noticed that all plane windows have rounded edges, instead of the hard corners commonly found in our house. The round windows are indeed pleasant to the eye, but they actually were designed for reasons {{16}} aesthetics.`
       },
       {
         num: 2,
-        html: `In the early days of aviation, plane windows <button class="blank-slot-btn" id="slot-17" data-pid="p_cloze2" data-qnum="17">17 ✍</button> square in shape. Then as commercial air travel became popular in the 1950s and airplanes began flying higher and faster, three planes mysteriously broke apart in midair. The cause? Square windows. Scientists found that sharp corners are natural weak spots where stress concentrates. The problem is <button class="blank-slot-btn" id="slot-18" data-pid="p_cloze2" data-qnum="18">18 ✍</button> when airplanes fly at higher altitudes, where the difference between the inside and outside pressure increases, causing added stress. When subjected to repeated pressurization high in the sky, the four corners on a square window may <button class="blank-slot-btn" id="slot-19" data-pid="p_cloze2" data-qnum="19">19 ✍</button>`
+        text: `In the early days of aviation, plane windows {{17}} square in shape. Then as commercial air travel became popular in the 1950s and airplanes began flying higher and faster, three planes mysteriously broke apart in midair. The cause? Square windows. Scientists found that sharp corners are natural weak spots where stress concentrates. The problem is {{18}} when airplanes fly at higher altitudes, where the difference between the inside and outside pressure increases, causing added stress. When subjected to repeated pressurization high in the sky, the four corners on a square window may {{19}}`
       },
       {
         num: 3,
-        html: `Curved windows, on the other hand, distribute stress around more evenly, reducing the likelihood of cracks or breaks. Circular shapes are also stronger and resist deformation, and therefore can <button class="blank-slot-btn" id="slot-20" data-pid="p_cloze2" data-qnum="20">20 ✍</button> extreme differences in pressure inside and outside of an aircraft. Thus, round windows are a major safety innovation that keeps planes from disintegrating mid-flight. They are also used on ships and spacecraft for their greater structural integrity.`
+        text: `Curved windows, on the other hand, distribute stress around more evenly, reducing the likelihood of cracks or breaks. Circular shapes are also stronger and resist deformation, and therefore can {{20}} extreme differences in pressure inside and outside of an aircraft. Thus, round windows are a major safety innovation that keeps planes from disintegrating mid-flight. They are also used on ships and spacecraft for their greater structural integrity.`
       }
     ],
     questions: [
@@ -1618,16 +1618,25 @@ function updateVocabState(id, patch) {
    ===================================================================== */
 function openModal(title, bodyHTML) {
   const modal = document.getElementById('globalModal');
+  const bodyEl = document.getElementById('globalModalBody');
   document.getElementById('globalModalTitle').textContent = title;
-  document.getElementById('globalModalBody').innerHTML = bodyHTML;
-  document.getElementById('globalModalBody').scrollTop = 0;
+  bodyEl.innerHTML = bodyHTML;
+  bodyEl.scrollTop = 0;
   modal.classList.add('open');
   document.body.style.overflow = 'hidden'; // 鎖定背景捲動
+  // 確保視窗在 display:flex 渲染完成後強制回到最頂端，不受前一次關閉視窗前捲動位置影響
+  bodyEl.scrollTop = 0;
+  requestAnimationFrame(() => {
+    bodyEl.scrollTop = 0;
+  });
 }
 
 function closeModal() {
   const modal = document.getElementById('globalModal');
+  const bodyEl = document.getElementById('globalModalBody');
+  bodyEl.scrollTop = 0;
   modal.classList.remove('open');
+  bodyEl.innerHTML = '';
   document.body.style.overflow = '';
   window.speechSynthesis.cancel();
   resetTtsButtons();
@@ -1985,11 +1994,18 @@ function renderPassageSection() {
   const container = document.getElementById('questionsContainer');
   const passages = PASSAGES_DATA.filter(p => p.sectionId === currentSectionId);
 
+  // 動態將純文字佔位符 {{題號}} 轉換為可點擊的 [題號 ✍] 按鈕
+  const renderPlaceholders = (passageId, rawText) => {
+    return rawText.replace(/\{\{(\d+)\}\}/g, (_, qnum) => {
+      return `<button class="blank-slot-btn" id="slot-${qnum}" data-pid="${passageId}" data-qnum="${qnum}">${qnum} ✍</button>`;
+    });
+  };
+
   container.innerHTML = passages.map(p => {
     const paragraphsHTML = p.paragraphs.map(para => `
       <p class="passage-para">
         <span class="para-label">第 ${para.num} 段</span>
-        ${para.html}
+        ${renderPlaceholders(p.id, para.text)}
       </p>
     `).join('');
 
