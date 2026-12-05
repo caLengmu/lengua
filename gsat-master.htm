@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>111學測英文全維度自學系統（詞彙題測試版）</title>
+<title>111學測英文・全維度自學系統</title>
 <style>
   /* =====================================================================
      【老師自訂區 1：字體大小與排版參數】
      手機版 (@media max-width: 768px) 已特別調大基礎字級，保護學生眼睛並提升閱讀舒適度。
-     老師可直接修改下方的 rem / px 數值來微調三種字體模式的實際大小。
+     老師可直接修改下方的 px 數值來微調三種字體模式的實際大小。
      ===================================================================== */
   :root {
     /* 電腦版字體大小 */
@@ -18,7 +18,6 @@
 
     /* 預設套用 medium */
     --font-base: var(--font-base-medium);
-    --font-scale: 1;
 
     /* 預設主題：溫潤紙張 (Paper) */
     --bg-primary: #F8F6F1;
@@ -108,11 +107,7 @@
     --shadow-md: 0 6px 18px rgba(20,40,25,0.1);
   }
 
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
   html {
     font-size: var(--font-base);
@@ -123,9 +118,7 @@
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
-  body {
-    padding-bottom: 4rem;
-  }
+  body { padding-bottom: 4rem; }
 
   /* Top Navigation Bar */
   .topbar {
@@ -141,28 +134,9 @@
     box-shadow: var(--shadow-sm);
   }
 
-  .brand {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .brand-title {
-    font-weight: 800;
-    font-size: 1.05rem;
-    color: var(--accent-primary);
-    letter-spacing: 0.02em;
-  }
-
-  .brand-sub {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-  }
-
-  .top-actions {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
-  }
+  .brand { display: flex; flex-direction: column; }
+  .brand-title { font-weight: 800; font-size: 1.05rem; color: var(--accent-primary); letter-spacing: 0.02em; }
+  .brand-sub { font-size: 0.75rem; color: var(--text-muted); }
 
   .icon-btn {
     background: var(--bg-tertiary);
@@ -185,7 +159,7 @@
     color: var(--accent-primary);
   }
 
-  /* Settings Drawer / Modal */
+  /* Settings Popover */
   .settings-popover {
     position: fixed;
     top: 3.8rem;
@@ -199,22 +173,15 @@
     z-index: 200;
     display: none;
   }
-
-  .settings-popover.open {
-    display: block;
-    animation: fadeIn 0.15s ease-out;
-  }
+  .settings-popover.open { display: block; animation: fadeIn 0.15s ease-out; }
 
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(-6px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
-  .setting-group {
-    margin-bottom: 1rem;
-  }
+  .setting-group { margin-bottom: 1rem; }
   .setting-group:last-child { margin-bottom: 0; }
-
   .setting-label {
     font-size: 0.85rem;
     font-weight: 700;
@@ -270,27 +237,13 @@
     font-weight: 700;
     cursor: pointer;
   }
-
-  .rate-btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-
-  .rate-value {
-    font-weight: 800;
-    font-size: 1rem;
-    color: var(--accent-primary);
-    font-variant-numeric: tabular-nums;
-  }
+  .rate-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .rate-value { font-weight: 800; font-size: 1rem; color: var(--accent-primary); font-variant-numeric: tabular-nums; }
 
   /* Main Container */
-  .container {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 1rem;
-  }
+  .container { max-width: 860px; margin: 0 auto; padding: 1rem; }
 
-  /* Section Selector (111學測完整架構導覽) */
+  /* Section Selector (11大題型順序導覽列) */
   .section-nav {
     display: flex;
     gap: 0.45rem;
@@ -311,16 +264,8 @@
     font-weight: 600;
     cursor: pointer;
   }
-
-  .sec-pill.active {
-    background: var(--accent-primary);
-    color: #fff;
-    border-color: var(--accent-primary);
-  }
-
-  .sec-pill.locked {
-    opacity: 0.6;
-  }
+  .sec-pill.active { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
+  .sec-pill.locked { opacity: 0.6; }
 
   /* Mode Tabs */
   .mode-tabs {
@@ -342,12 +287,7 @@
     text-align: center;
     transition: all 0.15s;
   }
-
-  .mode-tab.active {
-    border-color: var(--accent-primary);
-    background: var(--accent-soft);
-    color: var(--accent-primary);
-  }
+  .mode-tab.active { border-color: var(--accent-primary); background: var(--accent-soft); color: var(--accent-primary); }
 
   /* Cards */
   .card {
@@ -365,14 +305,15 @@
     align-items: center;
     margin-bottom: 0.75rem;
     gap: 0.5rem;
+    flex-wrap: wrap;
   }
 
   .q-badge {
     background: var(--accent-soft);
     color: var(--accent-primary);
     font-weight: 800;
-    font-size: 0.8rem;
-    padding: 0.2rem 0.65rem;
+    font-size: 0.82rem;
+    padding: 0.25rem 0.7rem;
     border-radius: 6px;
   }
 
@@ -382,7 +323,7 @@
     border: 1px solid var(--border-color);
     color: var(--text-primary);
     border-radius: 8px;
-    padding: 0.3rem 0.65rem;
+    padding: 0.32rem 0.65rem;
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
@@ -390,18 +331,43 @@
     align-items: center;
     gap: 0.3rem;
   }
+  .tts-btn.playing { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
 
-  .tts-btn.playing {
-    background: var(--accent-primary);
-    color: #fff;
-    border-color: var(--accent-primary);
-  }
+  .q-stem { font-size: 1.06rem; font-weight: 500; margin-bottom: 1rem; line-height: 1.75; }
 
-  .q-stem {
-    font-size: 1.08rem;
-    font-weight: 500;
+  /* Passage Specific Styling */
+  .passage-para {
     margin-bottom: 1rem;
-    line-height: 1.7;
+    line-height: 1.8;
+    font-size: 1.05rem;
+    text-align: justify;
+  }
+  .para-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--accent-primary);
+    background: var(--accent-soft);
+    padding: 0.05rem 0.45rem;
+    border-radius: 4px;
+    margin-right: 0.35rem;
+    vertical-align: middle;
+  }
+  .blank-slot {
+    display: inline-block;
+    min-width: 4.5rem;
+    padding: 0 0.4rem;
+    border-bottom: 2px solid var(--accent-primary);
+    color: var(--accent-primary);
+    font-weight: 800;
+    text-align: center;
+    background: var(--accent-soft);
+    border-radius: 4px 4px 0 0;
+  }
+  .blank-slot.filled {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border-bottom-color: var(--success-text);
   }
 
   /* Options Grid */
@@ -411,12 +377,7 @@
     gap: 0.6rem;
     margin-bottom: 1rem;
   }
-
-  @media (max-width: 600px) {
-    .options-grid {
-      grid-template-columns: 1fr;
-    }
-  }
+  @media (max-width: 600px) { .options-grid { grid-template-columns: 1fr; } }
 
   .opt-btn {
     text-align: left;
@@ -433,23 +394,9 @@
     align-items: center;
     transition: all 0.15s;
   }
-
-  .opt-btn:hover {
-    border-color: var(--accent-primary);
-  }
-
-  .opt-btn.correct {
-    background: var(--success-bg);
-    border-color: var(--success-text);
-    color: var(--success-text);
-    font-weight: 700;
-  }
-
-  .opt-btn.wrong {
-    background: var(--danger-bg);
-    border-color: var(--danger-text);
-    color: var(--danger-text);
-  }
+  .opt-btn:hover { border-color: var(--accent-primary); }
+  .opt-btn.correct { background: var(--success-bg); border-color: var(--success-text); color: var(--success-text); font-weight: 700; }
+  .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger-text); color: var(--danger-text); }
 
   /* Action Bar for Sentence & Discourse Breakdown */
   .analysis-toggles {
@@ -461,62 +408,65 @@
   }
 
   .toggle-pill {
-    padding: 0.45rem 0.85rem;
+    padding: 0.48rem 0.88rem;
     border-radius: 8px;
     border: 1px solid var(--border-color);
     background: var(--bg-tertiary);
     color: var(--text-primary);
-    font-size: 0.85rem;
+    font-size: 0.86rem;
     font-weight: 700;
     cursor: pointer;
   }
-
-  .toggle-pill.active {
-    background: var(--accent-primary);
-    color: #fff;
-    border-color: var(--accent-primary);
-  }
+  .toggle-pill.active { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
 
   .analysis-panel {
-    margin-top: 0.9rem;
+    margin-top: 0.95rem;
     padding: 1rem;
     background: var(--bg-tertiary);
     border-radius: 12px;
     border-left: 4px solid var(--accent-primary);
     display: none;
   }
-
-  .analysis-panel.open {
-    display: block;
-  }
+  .analysis-panel.open { display: block; }
 
   .panel-section-title {
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     font-weight: 800;
     color: var(--accent-primary);
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.55rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  /* Sentence-by-sentence Card inside Passage Breakdown */
+  .sent-breakdown-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.9rem;
+    margin-bottom: 0.9rem;
   }
 
   /* Chunking Visual */
   .chunk-box {
-    background: var(--bg-secondary);
+    background: var(--bg-primary);
     padding: 0.75rem;
     border-radius: 8px;
-    margin-bottom: 0.75rem;
+    margin: 0.5rem 0 0.75rem;
     line-height: 1.85;
-    font-size: 1rem;
+    font-size: 0.98rem;
   }
 
   .chunk-seg {
     display: inline-block;
-    padding: 0.1rem 0.35rem;
-    margin: 0.1rem 0.15rem;
+    padding: 0.12rem 0.38rem;
+    margin: 0.12rem 0.15rem;
     border-radius: 6px;
-    background: var(--bg-tertiary);
-    border-bottom: 2px solid var(--chunk-1);
+    background: var(--bg-secondary);
+    border-bottom: 2.5px solid var(--chunk-1);
   }
   .chunk-seg.c2 { border-bottom-color: var(--chunk-2); }
   .chunk-seg.c3 { border-bottom-color: var(--chunk-3); }
@@ -526,21 +476,35 @@
     font-weight: 700;
     color: var(--text-muted);
     display: block;
-    line-height: 1.1;
+    line-height: 1.15;
+  }
+
+  /* Discourse Architecture Box */
+  .discourse-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.85rem;
+    margin-bottom: 0.7rem;
+  }
+  .discourse-role-badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 800;
+    background: var(--accent-primary);
+    color: #fff;
+    padding: 0.12rem 0.55rem;
+    border-radius: 999px;
+    margin-bottom: 0.35rem;
   }
 
   /* Vocab Chips in Sentence Analysis */
   .vocab-item-card {
-    background: var(--bg-secondary);
+    background: var(--bg-primary);
     border: 1px solid var(--border-color);
     border-radius: 10px;
     padding: 0.75rem;
-    margin-bottom: 0.6rem;
-  }
-
-  .vocab-item-card.unchecked-vocab {
-    opacity: 0.55;
-    border-style: dashed;
+    margin-bottom: 0.55rem;
   }
 
   .vocab-top {
@@ -552,122 +516,27 @@
     margin-bottom: 0.35rem;
   }
 
-  .word-title {
-    font-weight: 800;
-    font-size: 1.05rem;
-    color: var(--accent-primary);
-  }
-
-  .syllables {
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    font-family: monospace;
-    background: var(--bg-tertiary);
-    padding: 0.1rem 0.4rem;
-    border-radius: 4px;
-  }
-
-  .cefr-tag {
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 0.1rem 0.4rem;
-    border-radius: 4px;
-    background: var(--warning-bg);
-    color: var(--warning-text);
-  }
-
-  .collocation-box {
-    font-size: 0.88rem;
-    color: var(--text-secondary);
-    margin-top: 0.3rem;
-    padding-left: 0.5rem;
-    border-left: 2px solid var(--accent-primary);
-  }
+  .word-title { font-weight: 800; font-size: 1.05rem; color: var(--accent-primary); }
+  .syllables { font-size: 0.82rem; color: var(--text-muted); font-family: monospace; background: var(--bg-tertiary); padding: 0.1rem 0.4rem; border-radius: 4px; }
+  .cefr-tag { font-size: 0.72rem; font-weight: 700; padding: 0.1rem 0.4rem; border-radius: 4px; background: var(--warning-bg); color: var(--warning-text); }
+  .collocation-box { font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.3rem; padding-left: 0.5rem; border-left: 2px solid var(--accent-primary); }
 
   /* SRS Flashcard Mode */
-  .srs-card {
-    text-align: center;
-    padding: 1.75rem 1.25rem;
-  }
-
-  .srs-word {
-    font-size: 1.9rem;
-    font-weight: 800;
-    color: var(--accent-primary);
-    margin-bottom: 0.25rem;
-  }
-
-  .srs-syllable {
-    font-size: 0.95rem;
-    color: var(--text-muted);
-    margin-bottom: 1rem;
-  }
-
-  .srs-context {
-    font-size: 1.05rem;
-    background: var(--bg-tertiary);
-    padding: 1rem;
-    border-radius: 12px;
-    margin: 1rem 0;
-    text-align: left;
-  }
-
-  .srs-ratings {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.6rem;
-    margin-top: 1.25rem;
-  }
-
-  .srs-rate-btn {
-    padding: 0.75rem 0.5rem;
-    border-radius: 10px;
-    border: none;
-    font-weight: 700;
-    font-size: 0.88rem;
-    cursor: pointer;
-  }
-
+  .srs-card { text-align: center; padding: 1.75rem 1.25rem; }
+  .srs-word { font-size: 1.9rem; font-weight: 800; color: var(--accent-primary); margin-bottom: 0.25rem; }
+  .srs-syllable { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1rem; }
+  .srs-context { font-size: 1.05rem; background: var(--bg-tertiary); padding: 1rem; border-radius: 12px; margin: 1rem 0; text-align: left; }
+  .srs-ratings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 1.25rem; }
+  .srs-rate-btn { padding: 0.75rem 0.5rem; border-radius: 10px; border: none; font-weight: 700; font-size: 0.88rem; cursor: pointer; }
   .rate-hard { background: var(--danger-bg); color: var(--danger-text); }
   .rate-good { background: var(--warning-bg); color: var(--warning-text); }
   .rate-easy { background: var(--success-bg); color: var(--success-text); }
 
   /* Vocab Bank Table / List */
-  .bank-controls {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .bank-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    padding: 0.85rem;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    margin-bottom: 0.6rem;
-  }
-
-  .bank-checkbox {
-    width: 1.25rem;
-    height: 1.25rem;
-    margin-top: 0.25rem;
-    accent-color: var(--accent-primary);
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
-  .srs-status-pill {
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 0.15rem 0.5rem;
-    border-radius: 999px;
-  }
+  .bank-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+  .bank-row { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.85rem; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; margin-bottom: 0.6rem; }
+  .bank-checkbox { width: 1.25rem; height: 1.25rem; margin-top: 0.25rem; accent-color: var(--accent-primary); cursor: pointer; flex-shrink: 0; }
+  .srs-status-pill { font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 999px; }
   .status-new { background: var(--bg-tertiary); color: var(--text-secondary); }
   .status-learning { background: var(--warning-bg); color: var(--warning-text); }
   .status-mastered { background: var(--success-bg); color: var(--success-text); }
@@ -722,7 +591,7 @@
   </div>
 
   <main class="container">
-    <!-- 11大題型順序導覽列（預留完整架構擴充） -->
+    <!-- 11大題型順序導覽列 -->
     <nav class="section-nav" id="sectionNav" aria-label="111學測題型導覽"></nav>
 
     <!-- 三大核心學習模式切換 -->
@@ -765,90 +634,113 @@
 <script>
 /**
  * =====================================================================
- * 【架構設計說明（方便老師未來擴充）】
- * 1. SECTIONS_META: 定義 11 大題型的順序與 ID，目前啟用 (1) 詞彙題，其餘 10 項已預留接口。
- * 2. EXAM_DATA: 結構化題庫資料。未來新增綜合測驗、閱讀測驗時，只需在對應 sectionId 加入資料即可。
- * 3. VOCAB_DB_SEED: 單字庫種子資料（預設收錄超過 CEFR A2 等級之關鍵詞彙，老師可自由增刪）。
- * 4. IndexedDB (DB_NAME = 'GSAT111_English_DB'): 持久化儲存「單字勾選狀態 (checked)」與「SRS 記憶參數」。
+ * 【架構總覽（方便未來擴充與抽離資料檔）】
+ * 1. SECTIONS_META : 定義 11 大題型順序與類型 ('single_q' 單題 | 'passage_q' 題組文章)
+ * 2. VOCAB_SEED    : 依 11 大題順序排列的單字庫（預設收錄超過 CEFR A2 等級關鍵字）
+ * 3. QUESTIONS_DATA: 單句題型資料（目前為 (1) 詞彙題 1~10 題）
+ * 4. PASSAGES_DATA : 題組文章資料（目前已啟用 (2) 綜合測驗一 11~15 題，包含整篇朗讀、逐句解說、篇章解說）
  * =====================================================================
  */
 
 const SECTIONS_META = [
-  { id: 'sec01_vocab',     order: 1,  title: '(1) 詞彙題',     ready: true },
-  { id: 'sec02_cloze1',    order: 2,  title: '(2) 綜合測驗一', ready: false },
-  { id: 'sec03_cloze2',    order: 3,  title: '(3) 綜合測驗二', ready: false },
-  { id: 'sec04_banked',    order: 4,  title: '(4) 文意選填',   ready: false },
-  { id: 'sec05_discourse', order: 5,  title: '(5) 篇章結構',   ready: false },
-  { id: 'sec06_reading1',  order: 6,  title: '(6) 閱讀測驗一', ready: false },
-  { id: 'sec07_reading2',  order: 7,  title: '(7) 閱讀測驗二', ready: false },
-  { id: 'sec08_reading3',  order: 8,  title: '(8) 閱讀測驗三', ready: false },
-  { id: 'sec09_hybrid',    order: 9,  title: '(9) 混合題',     ready: false },
-  { id: 'sec10_trans',     order: 10, title: '(10) 中譯英',    ready: false },
-  { id: 'sec11_essay',     order: 11, title: '(11) 英文作文',  ready: false }
+  { id: 'sec01_vocab',     order: 1,  title: '(1) 詞彙題',     type: 'single_q',  ready: true },
+  { id: 'sec02_cloze1',    order: 2,  title: '(2) 綜合測驗一', type: 'passage_q', ready: true },
+  { id: 'sec03_cloze2',    order: 3,  title: '(3) 綜合測驗二', type: 'passage_q', ready: true },
+  { id: 'sec04_banked',    order: 4,  title: '(4) 文意選填',   type: 'passage_q', ready: false },
+  { id: 'sec05_discourse', order: 5,  title: '(5) 篇章結構',   type: 'passage_q', ready: false },
+  { id: 'sec06_reading1',  order: 6,  title: '(6) 閱讀測驗一', type: 'passage_q', ready: false },
+  { id: 'sec07_reading2',  order: 7,  title: '(7) 閱讀測驗二', type: 'passage_q', ready: false },
+  { id: 'sec08_reading3',  order: 8,  title: '(8) 閱讀測驗三', type: 'passage_q', ready: false },
+  { id: 'sec09_hybrid',    order: 9,  title: '(9) 混合題',     type: 'passage_q', ready: false },
+  { id: 'sec10_trans',     order: 10, title: '(10) 中譯英',    type: 'writing_q', ready: false },
+  { id: 'sec11_essay',     order: 11, title: '(11) 英文作文',  type: 'writing_q', ready: false }
 ];
 
 /* =====================================================================
-   【老師自訂區 2：單字庫與超過 A2 等級關鍵詞彙】
-   老師可依照相同格式自由新增單字，或調整 cefr 標記。
+   【老師自訂區 2：單字庫（依 11 大題順序排列，預設收錄超過 A2 等級單字）】
    ===================================================================== */
 const VOCAB_SEED = [
-  // 第1題相關
-  { id: 'v01_1', sectionId: 'sec01_vocab', qNum: 1, word: 'deliver', syllables: 'de-liv-er', pos: 'v.', cefr: 'B1', zh: '遞送、運送；發表（演說）', collocations: ['have sth delivered to + 地點 (請人把某物送到…)', 'deliver a speech (發表演說)'], context: "He often orders pizza online and has it delivered to his house.", contextBlank: "He often orders pizza online and has it _______ to his house." },
-  { id: 'v01_2', sectionId: 'sec01_vocab', qNum: 1, word: 'advance', syllables: 'ad-vance', pos: 'v./n.', cefr: 'B1', zh: '前進、推進；預付', collocations: ['in advance (事先、提前)', 'technological advances (科技進步)'], context: "We booked the train tickets two weeks in advance.", contextBlank: "We booked the train tickets two weeks in _______." },
-  { id: 'v01_3', sectionId: 'sec01_vocab', qNum: 1, word: 'stretch', syllables: 'stretch', pos: 'v./n.', cefr: 'B1', zh: '伸展、拉長；延伸', collocations: ['stretch out (伸展肢體)', 'stretch one’s budget (精打細算)'], context: "You should stretch your muscles before going for a run.", contextBlank: "You should _______ your muscles before going for a run." },
+  // -------------------- (1) 詞彙題 (第 1~10 題) --------------------
+  { id: 'v01_1', sectionId: 'sec01_vocab', qNum: 1, word: 'deliver', syllables: 'de-liv-er', pos: 'v.', cefr: 'B1', zh: '遞送、運送；發表（演說）', collocations: ['have sth delivered to + 地點 (請人把某物送到…)', 'deliver a speech (發表演說)'], context: "He often orders pizza online and has it delivered to his house." },
+  { id: 'v01_2', sectionId: 'sec01_vocab', qNum: 1, word: 'advance', syllables: 'ad-vance', pos: 'v./n.', cefr: 'B1', zh: '前進、推進；預付', collocations: ['in advance (事先、提前)', 'technological advances (科技進步)'], context: "We booked the train tickets two weeks in advance." },
+  { id: 'v01_3', sectionId: 'sec01_vocab', qNum: 1, word: 'stretch', syllables: 'stretch', pos: 'v./n.', cefr: 'B1', zh: '伸展、拉長；延伸', collocations: ['stretch out (伸展肢體)', 'stretch one’s budget (精打細算)'], context: "You should stretch your muscles before going for a run." },
 
-  // 第2題相關
-  { id: 'v02_1', sectionId: 'sec01_vocab', qNum: 2, word: 'assistant', syllables: 'as-sis-tant', pos: 'n.', cefr: 'B1', zh: '助理、助手', collocations: ['personal assistant (私人助理)', 'shop assistant (店員)'], context: "Jane is the best assistant I have ever had in my office.", contextBlank: "Jane is the best _______ I have ever had in my office." },
-  { id: 'v02_2', sectionId: 'sec01_vocab', qNum: 2, word: 'influence', syllables: 'in-flu-ence', pos: 'n./v.', cefr: 'B1', zh: '影響（力）', collocations: ['have a positive influence on (對…有正面影響)', 'under the influence of (受…影響)'], context: "Parents have a strong influence on their children's reading habits.", contextBlank: "Parents have a strong _______ on their children's reading habits." },
-  { id: 'v02_3', sectionId: 'sec01_vocab', qNum: 2, word: 'contribution', syllables: 'con-tri-bu-tion', pos: 'n.', cefr: 'B2', zh: '貢獻；捐獻', collocations: ['make a contribution to + N/V-ing (對…做出貢獻)'], context: "She made a significant contribution to medical research.", contextBlank: "She made a significant _______ to medical research." },
-  { id: 'v02_4', sectionId: 'sec01_vocab', qNum: 2, word: 'politician', syllables: 'pol-i-ti-cian', pos: 'n.', cefr: 'B1', zh: '政治人物、政客', collocations: ['local politician (地方政要)'], context: "The politician promised to improve public transportation.", contextBlank: "The _______ promised to improve public transportation." },
+  { id: 'v02_1', sectionId: 'sec01_vocab', qNum: 2, word: 'assistant', syllables: 'as-sis-tant', pos: 'n.', cefr: 'B1', zh: '助理、助手', collocations: ['personal assistant (私人助理)', 'shop assistant (店員)'], context: "Jane is the best assistant I have ever had in my office." },
+  { id: 'v02_2', sectionId: 'sec01_vocab', qNum: 2, word: 'influence', syllables: 'in-flu-ence', pos: 'n./v.', cefr: 'B1', zh: '影響（力）', collocations: ['have a positive influence on (對…有正面影響)', 'under the influence of (受…影響)'], context: "Parents have a strong influence on their children's reading habits." },
+  { id: 'v02_3', sectionId: 'sec01_vocab', qNum: 2, word: 'contribution', syllables: 'con-tri-bu-tion', pos: 'n.', cefr: 'B2', zh: '貢獻；捐獻', collocations: ['make a contribution to + N/V-ing (對…做出貢獻)'], context: "She made a significant contribution to medical research." },
+  { id: 'v02_4', sectionId: 'sec01_vocab', qNum: 2, word: 'politician', syllables: 'pol-i-ti-cian', pos: 'n.', cefr: 'B1', zh: '政治人物、政客', collocations: ['local politician (地方政要)'], context: "The politician promised to improve public transportation." },
 
-  // 第3題相關
-  { id: 'v03_1', sectionId: 'sec01_vocab', qNum: 3, word: 'puppet', syllables: 'pup-pet', pos: 'n.', cefr: 'B1', zh: '木偶、布袋戲偶', collocations: ['hand puppet show (布袋戲)', 'puppet theater (木偶劇團)'], context: "The temple hosted traditional Taiwanese operas and hand puppet shows.", contextBlank: "The temple hosted traditional Taiwanese operas and hand _______ shows." },
-  { id: 'v03_2', sectionId: 'sec01_vocab', qNum: 3, word: 'celebrate', syllables: 'cel-e-brate', pos: 'v.', cefr: 'B1', zh: '慶祝、頌揚', collocations: ['celebrate the festival by + V-ing (藉由…慶祝節日)'], context: "The temple celebrated the Mazu Festival by hosting ten days of shows.", contextBlank: "The temple _______ the Mazu Festival by hosting ten days of shows." },
+  { id: 'v03_1', sectionId: 'sec01_vocab', qNum: 3, word: 'puppet', syllables: 'pup-pet', pos: 'n.', cefr: 'B1', zh: '木偶、布袋戲偶', collocations: ['hand puppet show (布袋戲)', 'puppet theater (木偶劇團)'], context: "The temple hosted traditional Taiwanese operas and hand puppet shows." },
+  { id: 'v03_2', sectionId: 'sec01_vocab', qNum: 3, word: 'celebrate', syllables: 'cel-e-brate', pos: 'v.', cefr: 'B1', zh: '慶祝、頌揚', collocations: ['celebrate the festival by + V-ing (藉由…慶祝節日)'], context: "The temple celebrated the Mazu Festival by hosting ten days of shows." },
 
-  // 第4題相關
-  { id: 'v04_1', sectionId: 'sec01_vocab', qNum: 4, word: 'potentially', syllables: 'po-ten-tial-ly', pos: 'adv.', cefr: 'B2', zh: '潛在地、可能地', collocations: ['potentially fatal / dangerous (可能致命的／危險的)'], context: "The new vaccine was banned due to its potentially fatal side effects.", contextBlank: "The new vaccine was banned due to its _______ fatal side effects." },
-  { id: 'v04_2', sectionId: 'sec01_vocab', qNum: 4, word: 'fatal', syllables: 'fa-tal', pos: 'adj.', cefr: 'B2', zh: '致命的、毀滅性的', collocations: ['fatal side effects (致命副作用)', 'a fatal mistake (致命錯誤)'], context: "Ignoring safety rules on a construction site can be fatal.", contextBlank: "Ignoring safety rules on a construction site can be _______." },
-  { id: 'v04_3', sectionId: 'sec01_vocab', qNum: 4, word: 'delicately', syllables: 'del-i-cate-ly', pos: 'adv.', cefr: 'B2', zh: '精緻地、微妙謹慎地', collocations: ['handle the issue delicately (謹慎處理問題)'], context: "The glass ornament was delicately carved by hand.", contextBlank: "The glass ornament was _______ carved by hand." },
-  { id: 'v04_4', sectionId: 'sec01_vocab', qNum: 4, word: 'ambiguously', syllables: 'am-big-u-ous-ly', pos: 'adv.', cefr: 'C1', zh: '模稜兩可地、含糊不清地', collocations: ['worded ambiguously (措辭含糊)'], context: "The contract was written so ambiguously that nobody understood it.", contextBlank: "The contract was written so _______ that nobody understood it." },
-  { id: 'v04_5', sectionId: 'sec01_vocab', qNum: 4, word: 'optionally', syllables: 'op-tion-al-ly', pos: 'adv.', cefr: 'B2', zh: '可自由選擇地、非強制地', collocations: ['available optionally (可選配的)'], context: "Students may optionally submit an extra report for bonus points.", contextBlank: "Students may _______ submit an extra report for bonus points." },
+  { id: 'v04_1', sectionId: 'sec01_vocab', qNum: 4, word: 'potentially', syllables: 'po-ten-tial-ly', pos: 'adv.', cefr: 'B2', zh: '潛在地、可能地', collocations: ['potentially fatal / dangerous (可能致命的／危險的)'], context: "The new vaccine was banned due to its potentially fatal side effects." },
+  { id: 'v04_2', sectionId: 'sec01_vocab', qNum: 4, word: 'fatal', syllables: 'fa-tal', pos: 'adj.', cefr: 'B2', zh: '致命的、毀滅性的', collocations: ['fatal side effects (致命副作用)', 'a fatal mistake (致命錯誤)'], context: "Ignoring safety rules on a construction site can be fatal." },
+  { id: 'v04_3', sectionId: 'sec01_vocab', qNum: 4, word: 'delicately', syllables: 'del-i-cate-ly', pos: 'adv.', cefr: 'B2', zh: '精緻地、微妙謹慎地', collocations: ['handle the issue delicately (謹慎處理問題)'], context: "The glass ornament was delicately carved by hand." },
+  { id: 'v04_4', sectionId: 'sec01_vocab', qNum: 4, word: 'ambiguously', syllables: 'am-big-u-ous-ly', pos: 'adv.', cefr: 'C1', zh: '模稜兩可地、含糊不清地', collocations: ['worded ambiguously (措辭含糊)'], context: "The contract was written so ambiguously that nobody understood it." },
+  { id: 'v04_5', sectionId: 'sec01_vocab', qNum: 4, word: 'optionally', syllables: 'op-tion-al-ly', pos: 'adv.', cefr: 'B2', zh: '可自由選擇地、非強制地', collocations: ['available optionally (可選配的)'], context: "Students may optionally submit an extra report for bonus points." },
 
-  // 第5題相關
-  { id: 'v05_1', sectionId: 'sec01_vocab', qNum: 5, word: 'tag', syllables: 'tag', pos: 'v./n.', cefr: 'B1', zh: '加標籤於、標記', collocations: ['tag photos with dates (為照片標註日期)', 'price tag (價格標籤)'], context: "Tagging the photos with dates and keywords helps you sort them easily.", contextBlank: "_______ the photos with dates and keywords helps you sort them easily." },
-  { id: 'v05_2', sectionId: 'sec01_vocab', qNum: 5, word: 'flock', syllables: 'flock', pos: 'v./n.', cefr: 'B2', zh: '群集、蜂擁而至；一群（鳥／羊）', collocations: ['flock to + 地點 (蜂擁前往…)', 'a flock of birds (一群鳥)'], context: "Tourists flock to the valley every spring to see cherry blossoms.", contextBlank: "Tourists _______ to the valley every spring to see cherry blossoms." },
-  { id: 'v05_3', sectionId: 'sec01_vocab', qNum: 5, word: 'snap', syllables: 'snap', pos: 'v.', cefr: 'B2', zh: '快速拍攝；啪地折斷', collocations: ['snap a photo (快拍一張照)', 'snap at sb (對某人厲聲說話)'], context: "She took out her phone and snapped a quick photo of the sunset.", contextBlank: "She took out her phone and _______ a quick photo of the sunset." },
+  { id: 'v05_1', sectionId: 'sec01_vocab', qNum: 5, word: 'tag', syllables: 'tag', pos: 'v./n.', cefr: 'B1', zh: '加標籤於、標記', collocations: ['tag photos with dates (為照片標註日期)', 'price tag (價格標籤)'], context: "Tagging the photos with dates and keywords helps you sort them easily." },
+  { id: 'v05_2', sectionId: 'sec01_vocab', qNum: 5, word: 'flock', syllables: 'flock', pos: 'v./n.', cefr: 'B2', zh: '群集、蜂擁而至；一群（鳥／羊）', collocations: ['flock to + 地點 (蜂擁前往…)', 'a flock of birds (一群鳥)'], context: "Tourists flock to the valley every spring to see cherry blossoms." },
+  { id: 'v05_3', sectionId: 'sec01_vocab', qNum: 5, word: 'snap', syllables: 'snap', pos: 'v.', cefr: 'B2', zh: '快速拍攝；啪地折斷', collocations: ['snap a photo (快拍一張照)', 'snap at sb (對某人厲聲說話)'], context: "She took out her phone and snapped a quick photo of the sunset." },
 
-  // 第6題相關
-  { id: 'v06_1', sectionId: 'sec01_vocab', qNum: 6, word: 'agreeable', syllables: 'a-gree-a-ble', pos: 'adj.', cefr: 'B2', zh: '隨和的、令人愉快的；同意的', collocations: ['an agreeable person (隨和好相處的人)', 'be agreeable to a plan (同意某計畫)'], context: "An agreeable person is usually pleasant and easy to get along with.", contextBlank: "An _______ person is usually pleasant and easy to get along with." },
-  { id: 'v06_2', sectionId: 'sec01_vocab', qNum: 6, word: 'enormous', syllables: 'e-nor-mous', pos: 'adj.', cefr: 'B1', zh: '巨大的、龐大的', collocations: ['enormous amount of time (大量的時間)'], context: "The project required an enormous amount of effort and patience.", contextBlank: "The project required an _______ amount of effort and patience." },
-  { id: 'v06_3', sectionId: 'sec01_vocab', qNum: 6, word: 'intimate', syllables: 'in-ti-mate', pos: 'adj.', cefr: 'B2', zh: '親密的、私人的；詳盡的', collocations: ['intimate friends (摯友)', 'intimate atmosphere (溫馨私密的氛圍)'], context: "They shared an intimate dinner with just a few close friends.", contextBlank: "They shared an _______ dinner with just a few close friends." },
-  { id: 'v06_4', sectionId: 'sec01_vocab', qNum: 6, word: 'ultimate', syllables: 'ul-ti-mate', pos: 'adj.', cefr: 'B2', zh: '最終的、極致的', collocations: ['ultimate goal (最終目標)'], context: "Our ultimate goal is to help students become independent learners.", contextBlank: "Our _______ goal is to help students become independent learners." },
+  { id: 'v06_1', sectionId: 'sec01_vocab', qNum: 6, word: 'agreeable', syllables: 'a-gree-a-ble', pos: 'adj.', cefr: 'B2', zh: '隨和的、令人愉快的；同意的', collocations: ['an agreeable person (隨和好相處的人)', 'be agreeable to a plan (同意某計畫)'], context: "An agreeable person is usually pleasant and easy to get along with." },
+  { id: 'v06_2', sectionId: 'sec01_vocab', qNum: 6, word: 'enormous', syllables: 'e-nor-mous', pos: 'adj.', cefr: 'B1', zh: '巨大的、龐大的', collocations: ['enormous amount of time (大量的時間)'], context: "The project required an enormous amount of effort and patience." },
+  { id: 'v06_3', sectionId: 'sec01_vocab', qNum: 6, word: 'intimate', syllables: 'in-ti-mate', pos: 'adj.', cefr: 'B2', zh: '親密的、私人的；詳盡的', collocations: ['intimate friends (摯友)', 'intimate atmosphere (溫馨私密的氛圍)'], context: "They shared an intimate dinner with just a few close friends." },
+  { id: 'v06_4', sectionId: 'sec01_vocab', qNum: 6, word: 'ultimate', syllables: 'ul-ti-mate', pos: 'adj.', cefr: 'B2', zh: '最終的、極致的', collocations: ['ultimate goal (最終目標)'], context: "Our ultimate goal is to help students become independent learners." },
 
-  // 第7題相關
-  { id: 'v07_1', sectionId: 'sec01_vocab', qNum: 7, word: 'visible', syllables: 'vis-i-ble', pos: 'adj.', cefr: 'B1', zh: '看得見的、明顯的', collocations: ['barely visible to + 對象 (對…而言幾乎看不見)', 'visible to the naked eye (肉眼可見)'], context: "The entrance of the restaurant is barely visible to passersby.", contextBlank: "The entrance of the restaurant is barely _______ to passersby." },
-  { id: 'v07_2', sectionId: 'sec01_vocab', qNum: 7, word: 'identical', syllables: 'i-den-ti-cal', pos: 'adj.', cefr: 'B2', zh: '完全相同的、一模一樣的', collocations: ['be identical to + N (與…完全相同)', 'identical twins (同卵雙胞胎)'], context: "The two dresses look almost identical in color and style.", contextBlank: "The two dresses look almost _______ in color and style." },
-  { id: 'v07_3', sectionId: 'sec01_vocab', qNum: 7, word: 'remarkable', syllables: 're-mark-a-ble', pos: 'adj.', cefr: 'B2', zh: '非凡的、引人注目的', collocations: ['a remarkable achievement (非凡的成就)'], context: "She has made remarkable progress in English over the past month.", contextBlank: "She has made _______ progress in English over the past month." },
+  { id: 'v07_1', sectionId: 'sec01_vocab', qNum: 7, word: 'visible', syllables: 'vis-i-ble', pos: 'adj.', cefr: 'B1', zh: '看得見的、明顯的', collocations: ['barely visible to + 對象 (對…而言幾乎看不見)', 'visible to the naked eye (肉眼可見)'], context: "The entrance of the restaurant is barely visible to passersby." },
+  { id: 'v07_2', sectionId: 'sec01_vocab', qNum: 7, word: 'identical', syllables: 'i-den-ti-cal', pos: 'adj.', cefr: 'B2', zh: '完全相同的、一模一樣的', collocations: ['be identical to + N (與…完全相同)', 'identical twins (同卵雙胞胎)'], context: "The two dresses look almost identical in color and style." },
+  { id: 'v07_3', sectionId: 'sec01_vocab', qNum: 7, word: 'remarkable', syllables: 're-mark-a-ble', pos: 'adj.', cefr: 'B2', zh: '非凡的、引人注目的', collocations: ['a remarkable achievement (非凡的成就)'], context: "She has made remarkable progress in English over the past month." },
 
-  // 第8題相關
-  { id: 'v08_1', sectionId: 'sec01_vocab', qNum: 8, word: 'eventual', syllables: 'e-ven-tu-al', pos: 'adj.', cefr: 'B2', zh: '最終的、結果的', collocations: ['the eventual cost / outcome (最終花費／結果)'], context: "The original budget was NT$5,000, but the eventual cost was higher.", contextBlank: "The original budget was NT$5,000, but the _______ cost was higher." },
-  { id: 'v08_2', sectionId: 'sec01_vocab', qNum: 8, word: 'moderate', syllables: 'mod-er-ate', pos: 'adj.', cefr: 'B2', zh: '適度的、溫和的、中等的', collocations: ['moderate exercise (適度運動)', 'at a moderate price (以公道的價格)'], context: "Doctors recommend thirty minutes of moderate exercise every day.", contextBlank: "Doctors recommend thirty minutes of _______ exercise every day." },
-  { id: 'v08_3', sectionId: 'sec01_vocab', qNum: 8, word: 'absolute', syllables: 'ab-so-lute', pos: 'adj.', cefr: 'B2', zh: '絕對的、完全的', collocations: ['absolute silence (鴉雀無聲)', 'have absolute confidence in (對…有絕對信心)'], context: "The teacher demanded absolute silence during the mock exam.", contextBlank: "The teacher demanded _______ silence during the mock exam." },
-  { id: 'v08_4', sectionId: 'sec01_vocab', qNum: 8, word: 'promising', syllables: 'prom-is-ing', pos: 'adj.', cefr: 'B2', zh: '有希望的、有前途的', collocations: ['a promising young scientist (前途看好的年輕科學家)'], context: "The initial results of the medical trial look very promising.", contextBlank: "The initial results of the medical trial look very _______." },
+  { id: 'v08_1', sectionId: 'sec01_vocab', qNum: 8, word: 'eventual', syllables: 'e-ven-tu-al', pos: 'adj.', cefr: 'B2', zh: '最終的、結果的', collocations: ['the eventual cost / outcome (最終花費／結果)'], context: "The original budget was NT$5,000, but the eventual cost was higher." },
+  { id: 'v08_2', sectionId: 'sec01_vocab', qNum: 8, word: 'moderate', syllables: 'mod-er-ate', pos: 'adj.', cefr: 'B2', zh: '適度的、溫和的、中等的', collocations: ['moderate exercise (適度運動)', 'at a moderate price (以公道的價格)'], context: "Doctors recommend thirty minutes of moderate exercise every day." },
+  { id: 'v08_3', sectionId: 'sec01_vocab', qNum: 8, word: 'absolute', syllables: 'ab-so-lute', pos: 'adj.', cefr: 'B2', zh: '絕對的、完全的', collocations: ['absolute silence (鴉雀無聲)', 'have absolute confidence in (對…有絕對信心)'], context: "The teacher demanded absolute silence during the mock exam." },
+  { id: 'v08_4', sectionId: 'sec01_vocab', qNum: 8, word: 'promising', syllables: 'prom-is-ing', pos: 'adj.', cefr: 'B2', zh: '有希望的、有前途的', collocations: ['a promising young scientist (前途看好的年輕科學家)'], context: "The initial results of the medical trial look very promising." },
 
-  // 第9題相關
-  { id: 'v09_1', sectionId: 'sec01_vocab', qNum: 9, word: 'quest', syllables: 'quest', pos: 'n.', cefr: 'B2', zh: '探索、追求、尋覓', collocations: ['go on a quest for + N (踏上尋找…的旅程)', 'in quest of (尋求…)'], context: "Adam decided to go on a quest for dinosaur fossils in South Dakota.", contextBlank: "Adam decided to go on a _______ for dinosaur fossils in South Dakota." },
-  { id: 'v09_2', sectionId: 'sec01_vocab', qNum: 9, word: 'fossil', syllables: 'fos-sil', pos: 'n.', cefr: 'B2', zh: '化石', collocations: ['dinosaur fossils (恐龍化石)', 'fossil fuels (化石燃料)'], context: "Scientists discovered well-preserved dinosaur fossils in the desert.", contextBlank: "Scientists discovered well-preserved dinosaur _______ in the desert." },
-  { id: 'v09_3', sectionId: 'sec01_vocab', qNum: 9, word: 'trial', syllables: 'tri-al', pos: 'n.', cefr: 'B2', zh: '試驗、試用；審判', collocations: ['trial and error (反覆試驗)', 'clinical trial (臨床試驗)'], context: "We learned how to solve the problem through trial and error.", contextBlank: "We learned how to solve the problem through _______ and error." },
+  { id: 'v09_1', sectionId: 'sec01_vocab', qNum: 9, word: 'quest', syllables: 'quest', pos: 'n.', cefr: 'B2', zh: '探索、追求、尋覓', collocations: ['go on a quest for + N (踏上尋找…的旅程)', 'in quest of (尋求…)'], context: "Adam decided to go on a quest for dinosaur fossils in South Dakota." },
+  { id: 'v09_2', sectionId: 'sec01_vocab', qNum: 9, word: 'fossil', syllables: 'fos-sil', pos: 'n.', cefr: 'B2', zh: '化石', collocations: ['dinosaur fossils (恐龍化石)', 'fossil fuels (化石燃料)'], context: "Scientists discovered well-preserved dinosaur fossils in the desert." },
+  { id: 'v09_3', sectionId: 'sec01_vocab', qNum: 9, word: 'trial', syllables: 'tri-al', pos: 'n.', cefr: 'B2', zh: '試驗、試用；審判', collocations: ['trial and error (反覆試驗)', 'clinical trial (臨床試驗)'], context: "We learned how to solve the problem through trial and error." },
 
-  // 第10題相關
-  { id: 'v10_1', sectionId: 'sec01_vocab', qNum: 10, word: 'blush', syllables: 'blush', pos: 'v./n.', cefr: 'B2', zh: '臉紅、泛紅', collocations: ['blush with embarrassment (羞紅了臉)', 'blush like a young bride (像年輕新娘般泛紅)'], context: "With pink cherry blossoms blooming, the valley blushes like a young bride.", contextBlank: "With pink cherry blossoms blooming, the valley _______ like a young bride." },
-  { id: 'v10_2', sectionId: 'sec01_vocab', qNum: 10, word: 'bounce', syllables: 'bounce', pos: 'v.', cefr: 'B1', zh: '彈跳、反彈', collocations: ['bounce back (迅速恢復、反彈)'], context: "The rubber ball bounced off the wall and rolled under the desk.", contextBlank: "The rubber ball _______ off the wall and rolled under the desk." },
-  { id: 'v10_3', sectionId: 'sec01_vocab', qNum: 10, word: 'polish', syllables: 'pol-ish', pos: 'v./n.', cefr: 'B2', zh: '擦亮、潤飾（文章）', collocations: ['polish one’s writing skills (潤飾寫作技巧)'], context: "Make sure to polish your English essay before handing it in.", contextBlank: "Make sure to _______ your English essay before handing it in." },
-  { id: 'v10_4', sectionId: 'sec01_vocab', qNum: 10, word: 'transfer', syllables: 'trans-fer', pos: 'v./n.', cefr: 'B2', zh: '轉移、轉學、轉乘', collocations: ['transfer data from A to B (將資料從A傳輸到B)'], context: "You can transfer the photos from your camera to your laptop.", contextBlank: "You can _______ the photos from your camera to your laptop." }
+  { id: 'v10_1', sectionId: 'sec01_vocab', qNum: 10, word: 'blush', syllables: 'blush', pos: 'v./n.', cefr: 'B2', zh: '臉紅、泛紅', collocations: ['blush with embarrassment (羞紅了臉)', 'blush like a young bride (像年輕新娘般泛紅)'], context: "With pink cherry blossoms blooming, the valley blushes like a young bride." },
+  { id: 'v10_2', sectionId: 'sec01_vocab', qNum: 10, word: 'bounce', syllables: 'bounce', pos: 'v.', cefr: 'B1', zh: '彈跳、反彈', collocations: ['bounce back (迅速恢復、反彈)'], context: "The rubber ball bounced off the wall and rolled under the desk." },
+  { id: 'v10_3', sectionId: 'sec01_vocab', qNum: 10, word: 'polish', syllables: 'pol-ish', pos: 'v./n.', cefr: 'B2', zh: '擦亮、潤飾（文章）', collocations: ['polish one’s writing skills (潤飾寫作技巧)'], context: "Make sure to polish your English essay before handing it in." },
+  { id: 'v10_4', sectionId: 'sec01_vocab', qNum: 10, word: 'transfer', syllables: 'trans-fer', pos: 'v./n.', cefr: 'B2', zh: '轉移、轉學、轉乘', collocations: ['transfer data from A to B (將資料從A傳輸到B)'], context: "You can transfer the photos from your camera to your laptop." },
+
+  // -------------------- (2) 綜合測驗一：Hay-on-Wye 書鎮 (第 11~15 題) --------------------
+  { id: 'vc1_01', sectionId: 'sec02_cloze1', qNum: 11, word: 'antiquarian', syllables: 'an-ti-quar-i-an', pos: 'adj./n.', cefr: 'C1', zh: '古書的、古董的；古書商', collocations: ['antiquarian bookshops (古董二手書店)'], context: "A book town is a rural town in which second-hand and antiquarian bookshops are concentrated." },
+  { id: 'vc1_02', sectionId: 'sec02_cloze1', qNum: 11, word: 'concentrate', syllables: 'con-cen-trate', pos: 'v.', cefr: 'B1', zh: '集中、聚集；專注於', collocations: ['be concentrated in + 地點 (集中在某地)', 'concentrate on + N/V-ing (專心於…)'], context: "Most of the city's tech companies are concentrated in this science park." },
+  { id: 'vc1_03', sectionId: 'sec02_cloze1', qNum: 11, word: 'initiate', syllables: 'i-ni-ti-ate', pos: 'v.', cefr: 'B2', zh: '發起、創始、啟動', collocations: ['initiate a concept / project (發起一個概念／計畫)'], context: "The concept of book towns was initiated by Richard Booth in 1961." },
+  { id: 'vc1_04', sectionId: 'sec02_cloze1', qNum: 11, word: 'acknowledge', syllables: 'ac-knowl-edge', pos: 'v.', cefr: 'B2', zh: '承認、認可；致謝', collocations: ['acknowledge the importance of (認可…的重要性)'], context: "The author acknowledged the support of her family in the preface." },
+  { id: 'vc1_05', sectionId: 'sec02_cloze1', qNum: 11, word: 'manipulate', syllables: 'ma-nip-u-late', pos: 'v.', cefr: 'C1', zh: '操縱、控制；熟練操作', collocations: ['manipulate public opinion (操縱輿論)'], context: "The media should report facts fairly rather than manipulate readers." },
+  { id: 'vc1_06', sectionId: 'sec02_cloze1', qNum: 11, word: 'sustainable', syllables: 'sus-tain-a-ble', pos: 'adj.', cefr: 'B2', zh: '永續的、可持續發展的', collocations: ['sustainable rural development (永續鄉村發展)', 'sustainable energy (永續能源)'], context: "The small town soon became a model of sustainable rural development." },
+  { id: 'vc1_07', sectionId: 'sec02_cloze1', qNum: 12, word: 'spring up', syllables: 'spring up', pos: 'phr. v.', cefr: 'B2', zh: '突然出現、如雨後春筍般湧現', collocations: ['spring up all over the world (在世界各地湧現)'], context: "Since the 1970s, book towns like Hay-on-Wye have been springing up all over the world." },
+  { id: 'vc1_08', sectionId: 'sec02_cloze1', qNum: 13, word: 'steer', syllables: 'steer', pos: 'v.', cefr: 'B2', zh: '引導、掌舵、管理', collocations: ['organizations steered by volunteers (由志工帶領營運的組織)'], context: "Others have non-profit organizations steered by dedicated local volunteers." },
+  { id: 'vc1_09', sectionId: 'sec02_cloze1', qNum: 14, word: 'release', syllables: 're-lease', pos: 'n./v.', cefr: 'B2', zh: '新發行作品（新書／專輯）；釋放', collocations: ['discuss their latest releases (討論他們最新出版的作品)', 'press release (新聞稿)'], context: "Clunes holds a monthly book talk that hosts authors to discuss their latest releases." },
+  { id: 'vc1_10', sectionId: 'sec02_cloze1', qNum: 14, word: 'agenda', syllables: 'a-gen-da', pos: 'n.', cefr: 'B2', zh: '議程、待辦事項', collocations: ['on the agenda (在議程上、計畫中)'], context: "Environmental protection is high on the government's agenda this year." },
+  { id: 'vc1_11', sectionId: 'sec02_cloze1', qNum: 15, word: 'conform', syllables: 'con-form', pos: 'v.', cefr: 'C1', zh: '遵從、順應、符合', collocations: ['conform to rules / standards (遵守規範／符合標準)'], context: "All buildings in the historic district must conform to strict design rules." },
+  { id: 'vc1_12', sectionId: 'sec02_cloze1', qNum: 15, word: 'preserve', syllables: 'pre-serve', pos: 'v.', cefr: 'B2', zh: '保存、保護、維護', collocations: ['preserve the physical book (保存實體書)', 'preserve cultural heritage (保存文化遺產)'], context: "These towns highlight the importance of preserving the physical book." },
+  { id: 'vc1_13', sectionId: 'sec02_cloze1', qNum: 15, word: 'complement', syllables: 'com-ple-ment', pos: 'n./v.', cefr: 'C1', zh: '補充物、相輔相成之物（注意勿與 compliment 讚美混淆）', collocations: ['as a complement to + N (作為…的互補／補充)'], context: "Physical books serve as a wonderful complement to digital technology." },
+
+  // -------------------- (3) 綜合測驗二：飛機圓角窗戶 (第 16~20 題) --------------------
+  { id: 'vc2_01', sectionId: 'sec03_cloze2', qNum: 16, word: 'aesthetics', syllables: 'aes-thet-ics', pos: 'n.', cefr: 'C1', zh: '美學、審美觀', collocations: ['for reasons other than aesthetics (出於美學以外的原因)', 'modern aesthetics (現代美學)'], context: "Round windows are pleasant to the eye, but they were designed for reasons other than aesthetics." },
+  { id: 'vc2_02', sectionId: 'sec03_cloze2', qNum: 16, word: 'contrary to', syllables: 'con-trar-y to', pos: 'phr.', cefr: 'B2', zh: '與…相反、違反', collocations: ['contrary to popular belief (與大眾看法相反)'], context: "Contrary to what many people think, plane windows are round for safety reasons." },
+  { id: 'vc2_03', sectionId: 'sec03_cloze2', qNum: 17, word: 'aviation', syllables: 'a-vi-a-tion', pos: 'n.', cefr: 'C1', zh: '航空、飛行', collocations: ['commercial aviation (民航／商業航空)', 'aviation safety (飛航安全)'], context: "In the early days of aviation, plane windows used to be square in shape." },
+  { id: 'vc2_04', sectionId: 'sec03_cloze2', qNum: 17, word: 'midair', syllables: 'mid-air', pos: 'n./adv.', cefr: 'B2', zh: '半空中', collocations: ['break apart in midair (在半空中解體)', 'collide in midair (在空中相撞)'], context: "Three planes mysteriously broke apart in midair due to structural stress." },
+  { id: 'vc2_05', sectionId: 'sec03_cloze2', qNum: 18, word: 'concentrate', syllables: 'con-cen-trate', pos: 'v.', cefr: 'B1', zh: '集中、聚集', collocations: ['where stress concentrates (應力集中的地方)'], context: "Scientists found that sharp corners are weak spots where stress concentrates." },
+  { id: 'vc2_06', sectionId: 'sec03_cloze2', qNum: 18, word: 'altitude', syllables: 'al-ti-tude', pos: 'n.', cefr: 'B2', zh: '高度、海拔', collocations: ['at high altitudes (在高海拔／高空處)', 'fly at higher altitudes (飛得更高)'], context: "The problem intensifies when airplanes fly at higher altitudes." },
+  { id: 'vc2_07', sectionId: 'sec03_cloze2', qNum: 18, word: 'intensify', syllables: 'in-ten-si-fy', pos: 'v.', cefr: 'C1', zh: '加劇、增強、強化', collocations: ['intensify the problem / pressure (加劇問題／壓力)'], context: "When the storm hit, the wind and rain quickly intensified." },
+  { id: 'vc2_08', sectionId: 'sec03_cloze2', qNum: 19, word: 'pressurization', syllables: 'pres-sur-i-za-tion', pos: 'n.', cefr: 'C1', zh: '加壓、增壓', collocations: ['repeated pressurization (反覆增壓)', 'cabin pressurization (機艙加壓)'], context: "When subjected to repeated pressurization, square corners may crack." },
+  { id: 'vc2_09', sectionId: 'sec03_cloze2', qNum: 19, word: 'spell disaster', syllables: 'spell dis-as-ter', pos: 'phr.', cefr: 'B2', zh: '招致災難、預示禍端', collocations: ['spell disaster for + 對象 (對…而言意味著災難)'], context: "Ignoring safety warnings can spell disaster for the entire team." },
+  { id: 'vc2_10', sectionId: 'sec03_cloze2', qNum: 20, word: 'distribute', syllables: 'dis-trib-ute', pos: 'v.', cefr: 'B2', zh: '分配、分佈', collocations: ['distribute stress evenly (均勻分散應力)', 'distribute resources (分配資源)'], context: "Curved windows distribute stress around more evenly than sharp corners." },
+  { id: 'vc2_11', sectionId: 'sec03_cloze2', qNum: 20, word: 'deformation', syllables: 'de-for-ma-tion', pos: 'n.', cefr: 'C1', zh: '變形、扭曲', collocations: ['resist deformation (抗變形／不易變形)'], context: "Circular shapes are stronger and can resist deformation under pressure." },
+  { id: 'vc2_12', sectionId: 'sec03_cloze2', qNum: 20, word: 'tolerate', syllables: 'tol-er-ate', pos: 'v.', cefr: 'B2', zh: '承受、忍受、容忍', collocations: ['tolerate extreme pressure / differences (承受極端壓力／差異)'], context: "Materials used in aircraft must tolerate extreme pressure changes." },
+  { id: 'vc2_13', sectionId: 'sec03_cloze2', qNum: 20, word: 'disintegrate', syllables: 'dis-in-te-grate', pos: 'v.', cefr: 'C1', zh: '解體、碎裂、瓦解', collocations: ['disintegrate mid-flight (在飛行途中解體)'], context: "Round windows help keep planes from disintegrating mid-flight." },
+  { id: 'vc2_14', sectionId: 'sec03_cloze2', qNum: 20, word: 'integrity', syllables: 'in-teg-ri-ty', pos: 'n.', cefr: 'C1', zh: '完整性、健全性；正直', collocations: ['structural integrity (結構完整性)'] , context: "Round designs are also used on spacecraft for their greater structural integrity." }
 ];
 
-/* 111學測詞彙題完整題目與多維度解說資料 */
+/* =====================================================================
+   【資料區 3：單題型題庫 ((1) 詞彙題 1~10 題)】
+   ===================================================================== */
 const QUESTIONS_DATA = [
   {
     id: 'q1', sectionId: 'sec01_vocab', num: 1,
@@ -1054,6 +946,415 @@ const QUESTIONS_DATA = [
 ];
 
 /* =====================================================================
+   【資料區 4：題組文章庫 ((2) 綜合測驗一：Hay-on-Wye 書鎮)】
+   包含：整篇朗讀文本、挖空段落、子題選項、逐句精析(單字+意群文法)、篇章架構解說
+   ===================================================================== */
+const PASSAGES_DATA = [
+  {
+    id: 'p_cloze1',
+    sectionId: 'sec02_cloze1',
+    title: '二、綜合測驗（第 11 至 15 題）：英國書鎮 Hay-on-Wye 與實體書的價值',
+    fullPassageAudio: "A book town is a rural town in which second-hand and antiquarian bookshops are concentrated. The concept was initiated by Richard Booth, who opened the first second-hand bookshop in Hay-on-Wye, UK in 1961. Following him, many local people opened their own bookshops, and the small town soon became a model of sustainable rural development and tourism. Since the 1970s, book towns like Hay-on-Wye have been springing up all over the world. Although all book towns have a great number of bookshops, that's where the similarities end. Each of these towns shows unique features of its own. Some have many small private shops, while others have organizations steered by volunteers. Some even run regular activities to attract visitors. For example, an annual book festival is held in Hay-on-Wye. Clunes, in Australia, holds a monthly book talk that hosts authors to discuss their latest releases. As digital reading is changing our traditional way of reading, book towns like Hay-on-Wye are particularly important to keep the printed word alive. The feel of a book, the smell, the weight, and the knowledge that a particular book might be more than a hundred years old — all these highlight the importance of preserving the physical book as a complement to technology.",
+    paragraphs: [
+      {
+        num: 1,
+        role: '第一段：下定義與起源背景（Definition & Origin）',
+        html: `A book town is a rural town in which second-hand and antiquarian bookshops are concentrated. The concept was <span class="blank-slot" id="slot-11">11</span> by Richard Booth, who opened the first second-hand bookshop in Hay-on-Wye, UK in 1961. Following him, many local people opened their own bookshops, and the small town soon became a model of sustainable rural development and tourism. Since the 1970s, book towns like Hay-on-Wye <span class="blank-slot" id="slot-12">12</span> up all over the world.`
+      },
+      {
+        num: 2,
+        role: '第二段：同中求異與各國特色舉例（Contrast & Examples）',
+        html: `Although all book towns have a great number of bookshops, that's where the similarities <span class="blank-slot" id="slot-13">13</span>. Each of these towns shows unique features of its own. Some have many small private shops, while others have organizations steered by volunteers. Some even run regular activities to attract visitors. For example, an annual book festival is held in Hay-on-Wye. Clunes, in Australia, holds a monthly book talk that hosts authors to discuss their latest <span class="blank-slot" id="slot-14">14</span>.`
+      },
+      {
+        num: 3,
+        role: '第三段：數位時代下的核心價值總結（Significance & Conclusion）',
+        html: `As digital reading is changing our traditional way of reading, book towns like Hay-on-Wye are particularly important to <span class="blank-slot" id="slot-15">15</span>. The feel of a book, the smell, the weight, and the knowledge that a particular book might be more than a hundred years old — all these highlight the importance of preserving the physical book as a complement to technology.`
+      }
+    ],
+    questions: [
+      {
+        num: 11, answer: 'A', answerText: 'initiated',
+        options: [
+          { key: 'A', text: 'initiated', zh: '發起、創始' },
+          { key: 'B', text: 'represented', zh: '代表' },
+          { key: 'C', text: 'acknowledged', zh: '承認、認可' },
+          { key: 'D', text: 'manipulated', zh: '操縱' }
+        ],
+        explanation: "後文提到 Richard Booth 在 1961 年開了「第一家（the first）」二手書店，接著當地人紛紛跟進，可見書鎮這個概念是由他所「創始／發起（initiated）」的。"
+      },
+      {
+        num: 12, answer: 'D', answerText: 'have been springing',
+        options: [
+          { key: 'A', text: 'spring', zh: '現在簡單式' },
+          { key: 'B', text: 'sprang', zh: '過去簡單式' },
+          { key: 'C', text: 'had sprung', zh: '過去完成式' },
+          { key: 'D', text: 'have been springing', zh: '現在完成進行式' }
+        ],
+        explanation: "句首時間副詞 <strong>Since the 1970s</strong>（自 1970 年代以來至今）必須搭配「現在完成式」或「現在完成進行式」，強調書鎮自過去開始一直持續在世界各地湧現。"
+      },
+      {
+        num: 13, answer: 'C', answerText: 'end',
+        options: [
+          { key: 'A', text: 'form', zh: '形成' },
+          { key: 'B', text: 'count', zh: '重要、計算' },
+          { key: 'C', text: 'end', zh: '結束、到此為止' },
+          { key: 'D', text: 'matter', zh: '有關係、重要' }
+        ],
+        explanation: "慣用語 <strong>that's where the similarities end</strong> 意為「相似之處就到此為止」，配合前文 Although（雖然都有很多書店）與後文 unique features（各有獨特面貌），形成精準轉折。"
+      },
+      {
+        num: 14, answer: 'B', answerText: 'releases',
+        options: [
+          { key: 'A', text: 'trends', zh: '趨勢' },
+          { key: 'B', text: 'releases', zh: '新發行作品（新書）' },
+          { key: 'C', text: 'agendas', zh: '議程' },
+          { key: 'D', text: 'announcements', zh: '公告' }
+        ],
+        explanation: "前文為 monthly book talk that hosts authors（邀請作家的每月讀書座談會），作家與讀者討論的對象自然是他們最新的「新出版書籍／作品（latest releases）」。"
+      },
+      {
+        num: 15, answer: 'D', answerText: 'keep the printed word alive',
+        options: [
+          { key: 'A', text: 'get their worldwide fame', zh: '獲得世界名聲' },
+          { key: 'B', text: 'conform to the new mode', zh: '順應新模式' },
+          { key: 'C', text: 'make their visitors satisfied', zh: '讓訪客滿意' },
+          { key: 'D', text: 'keep the printed word alive', zh: '讓紙本文字延續生命力' }
+        ],
+        explanation: "前半句點出「數位閱讀正在改變傳統閱讀方式」，緊接著下句列舉實體書的觸感、書香與重量，並總結「保存實體書（preserving the physical book）的重要性」，故選 (D) 讓紙本文字保持生命力。"
+      }
+    ],
+    sentences: [
+      {
+        pNum: 1, sNum: 1,
+        en: "A book town is a rural town in which second-hand and antiquarian bookshops are concentrated.",
+        chunks: [
+          { text: "A book town is a rural town", role: "主幹定義句 (S + be + SC)", type: "c1" },
+          { text: "in which second-hand and antiquarian bookshops are concentrated.", role: "介系詞＋關代子句 (= where)，修飾 rural town", type: "c2" }
+        ],
+        grammar: "<strong>in which + 完整子句</strong>（= where）：修飾先行詞 a rural town；<strong>be concentrated in...</strong> 表示「集中在某處」。",
+        vocabIds: ['vc1_01', 'vc1_02']
+      },
+      {
+        pNum: 1, sNum: 2,
+        en: "The concept was initiated by Richard Booth, who opened the first second-hand bookshop in Hay-on-Wye, UK in 1961.",
+        chunks: [
+          { text: "The concept was initiated by Richard Booth,", role: "被動主幹（第11題考點）", type: "c1" },
+          { text: "who opened the first second-hand bookshop", role: "非限定關係子句（補充說明人名）", type: "c2" },
+          { text: "in Hay-on-Wye, UK in 1961.", role: "地點與時間副詞片語", type: "c3" }
+        ],
+        grammar: "專有名詞 <strong>Richard Booth</strong> 後方加逗點接 <strong>who</strong>，為非限定用法，用來補充說明該人物的事蹟。",
+        vocabIds: ['vc1_03']
+      },
+      {
+        pNum: 1, sNum: 3,
+        en: "Following him, many local people opened their own bookshops, and the small town soon became a model of sustainable rural development and tourism.",
+        chunks: [
+          { text: "Following him,", role: "分詞片語（跟隨他的腳步）", type: "c2" },
+          { text: "many local people opened their own bookshops,", role: "對等子句 1", type: "c1" },
+          { text: "and the small town soon became a model of sustainable rural development and tourism.", role: "對等子句 2（成果與定位）", type: "c3" }
+        ],
+        grammar: "<strong>Following him</strong> 為現在分詞片語放句首，邏輯主詞即為後方主句的 many local people。",
+        vocabIds: ['vc1_06']
+      },
+      {
+        pNum: 1, sNum: 4,
+        en: "Since the 1970s, book towns like Hay-on-Wye have been springing up all over the world.",
+        chunks: [
+          { text: "Since the 1970s,", role: "完成式時間標記", type: "c2" },
+          { text: "book towns like Hay-on-Wye", role: "主詞（like 為介系詞「像」）", type: "c1" },
+          { text: "have been springing up all over the world.", role: "現在完成進行式動詞（第12題考點）", type: "c3" }
+        ],
+        grammar: "<strong>Since + 過去時間點</strong> 與<strong>現在完成進行式 (have been + V-ing)</strong> 連用，強調動作從過去持續至今且仍在進行。",
+        vocabIds: ['vc1_07']
+      },
+      {
+        pNum: 2, sNum: 5,
+        en: "Although all book towns have a great number of bookshops, that's where the similarities end.",
+        chunks: [
+          { text: "Although all book towns have a great number of bookshops,", role: "讓步副詞子句（承認共同點）", type: "c2" },
+          { text: "that's where the similarities end.", role: "主要子句（轉折核心，第13題考點）", type: "c1" }
+        ],
+        grammar: "<strong>a great number of + 可數複數名詞</strong>（大量的…）；<strong>where</strong> 引導名詞子句當主詞補語。",
+        vocabIds: []
+      },
+      {
+        pNum: 2, sNum: 6,
+        en: "Each of these towns shows unique features of its own.",
+        chunks: [
+          { text: "Each of these towns", role: "單數主詞（Each of + 複數名詞）", type: "c1" },
+          { text: "shows unique features of its own.", role: "單數動詞 + 受詞（第二段主題句）", type: "c3" }
+        ],
+        grammar: "<strong>Each of + 複數名詞</strong> 當主詞時，動詞必須用<strong>單數 (shows)</strong>；<strong>of one's own</strong> 意為「屬於自己的」。",
+        vocabIds: []
+      },
+      {
+        pNum: 2, sNum: 7,
+        en: "Some have many small private shops, while others have organizations steered by volunteers.",
+        chunks: [
+          { text: "Some have many small private shops,", role: "分項例證 A", type: "c1" },
+          { text: "while others have organizations", role: "對比連接詞 while + 分項例證 B", type: "c2" },
+          { text: "steered by volunteers.", role: "過去分詞片語後位修飾 organizations", type: "c3" }
+        ],
+        grammar: "1. <strong>Some..., while others...</strong>：有些…，而另一些…（表對比）。<br>2. <strong>steered by volunteers</strong>（= which are steered by volunteers）：被志工帶領營運的組織。",
+        vocabIds: ['vc1_08']
+      },
+      {
+        pNum: 2, sNum: 8,
+        en: "Some even run regular activities to attract visitors. For example, an annual book festival is held in Hay-on-Wye. Clunes, in Australia, holds a monthly book talk that hosts authors to discuss their latest releases.",
+        chunks: [
+          { text: "Some even run regular activities to attract visitors.", role: "總說（定期舉辦活動）", type: "c1" },
+          { text: "For example, an annual book festival is held in Hay-on-Wye.", role: "具體實例 1（英國海伊鎮年度書展）", type: "c2" },
+          { text: "Clunes, in Australia, holds a monthly book talk that hosts authors to discuss their latest releases.", role: "具體實例 2（澳洲克倫斯每月作家座談，第14題）", type: "c3" }
+        ],
+        grammar: "<strong>that hosts authors...</strong> 為關係子句修飾單數先行詞 a monthly book talk，故動詞 hosts 加 -s。",
+        vocabIds: ['vc1_09', 'vc1_10']
+      },
+      {
+        pNum: 3, sNum: 9,
+        en: "As digital reading is changing our traditional way of reading, book towns like Hay-on-Wye are particularly important to keep the printed word alive.",
+        chunks: [
+          { text: "As digital reading is changing our traditional way of reading,", role: "時代背景子句 (As = 隨著／因為)", type: "c2" },
+          { text: "book towns like Hay-on-Wye are particularly important", role: "核心論點 (S + be + adj.)", type: "c1" },
+          { text: "to keep the printed word alive.", role: "目的不定詞片語（第15題考點）", type: "c3" }
+        ],
+        grammar: "<strong>keep + 受詞 (the printed word) + 形容詞補語 (alive)</strong>：使紙本文字保持活力／延續生命。",
+        vocabIds: ['vc1_11']
+      },
+      {
+        pNum: 3, sNum: 10,
+        en: "The feel of a book, the smell, the weight, and the knowledge that a particular book might be more than a hundred years old — all these highlight the importance of preserving the physical book as a complement to technology.",
+        chunks: [
+          { text: "The feel of a book, the smell, the weight, and the knowledge [that a particular book might be more than a hundred years old]", role: "四項並列具象感官與歷史感（含 that 同位語子句）", type: "c2" },
+          { text: "— all these highlight the importance", role: "總括代名詞 all these + 核心動詞", type: "c1" },
+          { text: "of preserving the physical book as a complement to technology.", role: "全篇主旨結語（實體書與科技互補）", type: "c3" }
+        ],
+        grammar: "1. <strong>the knowledge that + 完整子句</strong>：that 引導同位語子句，說明 knowledge 的具體內容。<br>2. 破折號後方用 <strong>all these</strong> 統整前面四個長主詞，讓句子結構清晰有力。",
+        vocabIds: ['vc1_12', 'vc1_13']
+      }
+    ],
+    discourseAnalysis: {
+      overallStructure: "<strong>「現象定義與起源（第一段） → 各地特色比較（第二段） → 時代意義昇華（第三段）」</strong>的經典三段式說明文架構。由具體的歷史個案（1961年英國小鎮）出發，橫向展開全球多樣性，最後拉高到「數位時代如何保存實體閱讀文化」的宏觀價值。",
+      paragraphsBreakdown: [
+        {
+          paraTitle: "第一段：下定義 ＋ 歷史源流（What & How it started）",
+          internalLogic: "<strong>【定義句】</strong>第1句先用 <code>A book town is...</code> 精準定義何謂書鎮 → <strong>【時間軸推演】</strong>第2至4句依時間順序推進：<code>in 1961</code>（創始人開店）→ <code>soon</code>（當地人跟進成為永續旅遊典範）→ <code>Since the 1970s</code>（擴散至全世界）。"
+        },
+        {
+          paraTitle: "第二段：轉折承接 ＋ 分類舉例（Contrast & Exemplification）",
+          internalLogic: "<strong>【轉折橋樑句】</strong>第1句用 <code>Although..., that's where the similarities end.</code> 巧妙從第一段的「共同起源」切換到第二段的「各自特色」→ <strong>【主題句】</strong>第2句點出 <code>unique features</code> → <strong>【並列展開】</strong>用 <code>Some..., while others...</code> 比較經營模式，再用 <code>Some even... For example,...</code> 舉英國與澳洲兩個實例佐證。"
+        },
+        {
+          paraTitle: "第三段：對比時代趨勢 ＋ 感官細節收尾（Significance & Conclusion）",
+          internalLogic: "<strong>【對比張力】</strong>第1句用 <code>digital reading</code>（數位閱讀）對比 <code>the printed word</code>（紙本文字），點出書鎮存在的必要性 → <strong>【具象列舉＋總結】</strong>最後一句先羅列實體書的四種無可取代體驗（觸感、氣味、重量、百年歷史感），再用破折號與 <code>all these highlight...</code> 強而有力地收束全文主旨。"
+        }
+      ]
+    }
+  },
+  {
+    id: 'p_cloze2',
+    sectionId: 'sec03_cloze2',
+    title: '二、綜合測驗（第 16 至 20 題）：飛機窗戶為何採用圓角設計？',
+    fullPassageAudio: "Airline passengers may have noticed that all plane windows have rounded edges, instead of the hard corners commonly found in our house. The round windows are indeed pleasant to the eye, but they actually were designed for reasons other than aesthetics. In the early days of aviation, plane windows used to be square in shape. Then as commercial air travel became popular in the 1950s and airplanes began flying higher and faster, three planes mysteriously broke apart in midair. The cause? Square windows. Scientists found that sharp corners are natural weak spots where stress concentrates. The problem is intensified when airplanes fly at higher altitudes, where the difference between the inside and outside pressure increases, causing added stress. When subjected to repeated pressurization high in the sky, the four corners on a square window may spell disaster. Curved windows, on the other hand, distribute stress around more evenly, reducing the likelihood of cracks or breaks. Circular shapes are also stronger and resist deformation, and therefore can tolerate extreme differences in pressure inside and outside of an aircraft. Thus, round windows are a major safety innovation that keeps planes from disintegrating mid-flight. They are also used on ships and spacecraft for their greater structural integrity.",
+    paragraphs: [
+      {
+        num: 1,
+        role: '第一段：日常觀察與設計目的反轉（Observation & Purpose Shift）',
+        html: `Airline passengers may have noticed that all plane windows have rounded edges, instead of the hard corners commonly found in our house. The round windows are indeed pleasant to the eye, but they actually were designed for reasons <span class="blank-slot" id="slot-16">16</span> aesthetics.`
+      },
+      {
+        num: 2,
+        role: '第二段：歷史空難事件與方形窗戶的物理缺陷（Historical Problem & Mechanism）',
+        html: `In the early days of aviation, plane windows <span class="blank-slot" id="slot-17">17</span> square in shape. Then as commercial air travel became popular in the 1950s and airplanes began flying higher and faster, three planes mysteriously broke apart in midair. The cause? Square windows. Scientists found that sharp corners are natural weak spots where stress concentrates. The problem is <span class="blank-slot" id="slot-18">18</span> when airplanes fly at higher altitudes, where the difference between the inside and outside pressure increases, causing added stress. When subjected to repeated pressurization high in the sky, the four corners on a square window may <span class="blank-slot" id="slot-19">19</span>`
+      },
+      {
+        num: 3,
+        role: '第三段：圓弧窗戶的力學優勢與跨領域應用（Solution & Broader Impact）',
+        html: `Curved windows, on the other hand, distribute stress around more evenly, reducing the likelihood of cracks or breaks. Circular shapes are also stronger and resist deformation, and therefore can <span class="blank-slot" id="slot-20">20</span> extreme differences in pressure inside and outside of an aircraft. Thus, round windows are a major safety innovation that keeps planes from disintegrating mid-flight. They are also used on ships and spacecraft for their greater structural integrity.`
+      }
+    ],
+    questions: [
+      {
+        num: 16, answer: 'D', answerText: 'other than',
+        options: [
+          { key: 'A', text: 'contrary to', zh: '與…相反' },
+          { key: 'B', text: 'except for', zh: '除了…之外' },
+          { key: 'C', text: 'more of', zh: '更多的' },
+          { key: 'D', text: 'other than', zh: '除了…之外（非僅出於…）' }
+        ],
+        explanation: "前句說圓窗「賞心悅目（pleasant to the eye）」，接著用 <strong>but</strong> 轉折並否定單純為了美觀，<strong>reasons other than aesthetics</strong> 意為「美學以外的原因」。"
+      },
+      {
+        num: 17, answer: 'A', answerText: 'used to be',
+        options: [
+          { key: 'A', text: 'used to be', zh: '過去曾經是' },
+          { key: 'B', text: 'were to be', zh: '原本將要成為' },
+          { key: 'C', text: 'would have been', zh: '過去本會是（與事實相反）' },
+          { key: 'D', text: 'must have been', zh: '過去必定是（推測）' }
+        ],
+        explanation: "句首 <strong>In the early days of aviation</strong>（在航空早期）描述過去的事實狀態，搭配 <strong>used to be</strong>（「過去曾經是方形」）最自然精準。"
+      },
+      {
+        num: 18, answer: 'D', answerText: 'intensified',
+        options: [
+          { key: 'A', text: 'disguised', zh: '偽裝、掩飾' },
+          { key: 'B', text: 'understood', zh: '理解' },
+          { key: 'C', text: 'confronted', zh: '面對' },
+          { key: 'D', text: 'intensified', zh: '加劇、增強' }
+        ],
+        explanation: "當飛機飛得更高、內外氣壓差變大、造成額外應力時，這個問題會變得更嚴重，故用被動語態 <strong>is intensified</strong>（被加劇）。"
+      },
+      {
+        num: 19, answer: 'C', answerText: 'spell disaster',
+        options: [
+          { key: 'A', text: 'cause conflict', zh: '引起衝突' },
+          { key: 'B', text: 'rebuild strength', zh: '重建力量' },
+          { key: 'C', text: 'spell disaster', zh: '招致災難' },
+          { key: 'D', text: 'endure shock', zh: '承受衝擊' }
+        ],
+        explanation: "前文剛提到有三架飛機在空中解體，窗角反覆承受高空增壓會導致破裂，進而引發飛安危機，<strong>spell disaster</strong>（「招致災難」）最符合語境。"
+      },
+      {
+        num: 20, answer: 'A', answerText: 'tolerate',
+        options: [
+          { key: 'A', text: 'tolerate', zh: '承受、忍受' },
+          { key: 'B', text: 'improve', zh: '改善' },
+          { key: 'C', text: 'justify', zh: '證明…正當' },
+          { key: 'D', text: 'obtain', zh: '獲得' }
+        ],
+        explanation: "圓形結構較強韌且抗變形，因此能「承受（tolerate）」機艙內外的極端氣壓差，呼應前句的 <strong>resist deformation</strong>。"
+      }
+    ],
+    sentences: [
+      {
+        pNum: 1, sNum: 1,
+        en: "Airline passengers may have noticed that all plane windows have rounded edges, instead of the hard corners commonly found in our house.",
+        chunks: [
+          { text: "Airline passengers may have noticed", role: "主幹（may have + p.p. 表過去可能發生的推測）", type: "c1" },
+          { text: "that all plane windows have rounded edges,", role: "that 名詞子句當 noticed 的受詞", type: "c2" },
+          { text: "instead of the hard corners commonly found in our house.", role: "對比片語（過去分詞片語修飾 corners）", type: "c3" }
+        ],
+        grammar: "1. <strong>may have + p.p.</strong>：表示對過去事實的推測（乘客或許已經注意到）。<br>2. <strong>commonly found in our house</strong>（= which are commonly found...）：過去分詞片語後位修飾 hard corners。",
+        vocabIds: []
+      },
+      {
+        pNum: 1, sNum: 2,
+        en: "The round windows are indeed pleasant to the eye, but they actually were designed for reasons other than aesthetics.",
+        chunks: [
+          { text: "The round windows are indeed pleasant to the eye,", role: "肯定外觀優點（pleasant to the eye 賞心悅目）", type: "c1" },
+          { text: "but they actually were designed", role: "轉折連接詞 but + 被動動詞", type: "c2" },
+          { text: "for reasons other than aesthetics.", role: "目的片語（第16題考點）", type: "c3" }
+        ],
+        grammar: "<strong>pleasant to the eye</strong> 為形容詞片語，表示「看起來悅目的／賞心悅目的」。",
+        vocabIds: ['vc2_01', 'vc2_02']
+      },
+      {
+        pNum: 2, sNum: 1,
+        en: "In the early days of aviation, plane windows used to be square in shape.",
+        chunks: [
+          { text: "In the early days of aviation,", role: "過去時間背景片語", type: "c2" },
+          { text: "plane windows used to be square in shape.", role: "過去習慣／狀態（第17題考點）", type: "c1" }
+        ],
+        grammar: "<strong>used to + 原形動詞</strong>：表示「過去曾經…（但現在已非如此）」，與後方 1950 年代後的演變形成對比。",
+        vocabIds: ['vc2_03']
+      },
+      {
+        pNum: 2, sNum: 2,
+        en: "Then as commercial air travel became popular in the 1950s and airplanes began flying higher and faster, three planes mysteriously broke apart in midair.",
+        chunks: [
+          { text: "Then as commercial air travel became popular in the 1950s and airplanes began flying higher and faster,", role: "時間／背景副詞子句（as = 隨著）", type: "c2" },
+          { text: "three planes mysteriously broke apart in midair.", role: "主要子句（意外事件發生）", type: "c1" }
+        ],
+        grammar: "1. <strong>begin + V-ing</strong>（亦可用 to V），比較級連用 <strong>higher and faster</strong> 表示「越來越高、越來越快」。<br>2. <strong>break apart</strong>：分裂、解體。",
+        vocabIds: ['vc2_04']
+      },
+      {
+        pNum: 2, sNum: 3,
+        en: "The cause? Square windows. Scientists found that sharp corners are natural weak spots where stress concentrates.",
+        chunks: [
+          { text: "The cause? Square windows.", role: "自問自答式短句，聚焦原因", type: "c2" },
+          { text: "Scientists found that sharp corners are natural weak spots", role: "科學發現主幹（that 引導受詞子句）", type: "c1" },
+          { text: "where stress concentrates.", role: "關係副詞子句修飾 weak spots", type: "c3" }
+        ],
+        grammar: "<strong>where</strong> 引導關係副詞子句修飾先行詞 weak spots（在這些脆弱點上，應力會集中）。",
+        vocabIds: ['vc2_05']
+      },
+      {
+        pNum: 2, sNum: 4,
+        en: "The problem is intensified when airplanes fly at higher altitudes, where the difference between the inside and outside pressure increases, causing added stress.",
+        chunks: [
+          { text: "The problem is intensified", role: "核心主幹（第18題考點）", type: "c1" },
+          { text: "when airplanes fly at higher altitudes,", role: "條件／時間子句", type: "c2" },
+          { text: "where the difference between the inside and outside pressure increases, causing added stress.", role: "非限定 where 子句 + 分詞片語表結果", type: "c3" }
+        ],
+        grammar: "逗號後的 <strong>causing added stress</strong> 為現在分詞片語，表示前述氣壓差升高所帶來的附帶結果。",
+        vocabIds: ['vc2_06', 'vc2_07']
+      },
+      {
+        pNum: 2, sNum: 5,
+        en: "When subjected to repeated pressurization high in the sky, the four corners on a square window may spell disaster.",
+        chunks: [
+          { text: "When [they are] subjected to repeated pressurization high in the sky,", role: "省略主詞與 be 動詞的分詞子句（遭受反覆加壓）", type: "c2" },
+          { text: "the four corners on a square window may spell disaster.", role: "主要子句（第19題考點）", type: "c1" }
+        ],
+        grammar: "<strong>be subjected to + N</strong>：遭受、承受（某種外力或處境）；此處省略了 <code>the four corners are</code>。",
+        vocabIds: ['vc2_08', 'vc2_09']
+      },
+      {
+        pNum: 3, sNum: 1,
+        en: "Curved windows, on the other hand, distribute stress around more evenly, reducing the likelihood of cracks or breaks.",
+        chunks: [
+          { text: "Curved windows, on the other hand,", role: "對比主詞 + 插入語（另一方面）", type: "c2" },
+          { text: "distribute stress around more evenly,", role: "核心動作（均勻分散應力）", type: "c1" },
+          { text: "reducing the likelihood of cracks or breaks.", role: "分詞片語表正面結果（降低裂縫或斷裂機率）", type: "c3" }
+        ],
+        grammar: "<strong>on the other hand</strong> 引出與前段方形窗戶的強烈對比；<strong>reducing...</strong> 為分詞構句表結果。",
+        vocabIds: ['vc2_10']
+      },
+      {
+        pNum: 3, sNum: 2,
+        en: "Circular shapes are also stronger and resist deformation, and therefore can tolerate extreme differences in pressure inside and outside of an aircraft.",
+        chunks: [
+          { text: "Circular shapes are also stronger and resist deformation,", role: "幾何形狀的結構優勢", type: "c1" },
+          { text: "and therefore can tolerate extreme differences in pressure", role: "therefore 推論結果 + 動詞（第20題考點）", type: "c2" },
+          { text: "inside and outside of an aircraft.", role: "機身內外空間範圍", type: "c3" }
+        ],
+        grammar: "<strong>resist + N/V-ing</strong>：抵抗、抗拒（此處 resist deformation 指抗變形）。",
+        vocabIds: ['vc2_11', 'vc2_12']
+      },
+      {
+        pNum: 3, sNum: 3,
+        en: "Thus, round windows are a major safety innovation that keeps planes from disintegrating mid-flight. They are also used on ships and spacecraft for their greater structural integrity.",
+        chunks: [
+          { text: "Thus, round windows are a major safety innovation", role: "總結句主幹（Thus = 因此）", type: "c1" },
+          { text: "that keeps planes from disintegrating mid-flight.", role: "關係子句修飾 innovation（keep... from V-ing 阻止…發生）", type: "c2" },
+          { text: "They are also used on ships and spacecraft for their greater structural integrity.", role: "延伸應用句（船艦與太空船亦採用）", type: "c3" }
+        ],
+        grammar: "<strong>keep + 受詞 + from + V-ing</strong>：阻止某物發生某事（此處指防止飛機在飛行途中解體）。",
+        vocabIds: ['vc2_13', 'vc2_14']
+      }
+    ],
+    discourseAnalysis: {
+      overallStructure: "<strong>「日常現象與設計目的反轉（第一段） → 歷史空難與力學缺陷剖析（第二段） → 圓弧設計優勢與跨領域延伸（第三段）」</strong>的典型科普說明文脈絡。從生活觀察切入，用歷史事件與物理機制解釋「為什麼過去會出事」，最後用圓弧窗戶的力學特性收束並推廣至其他載具。",
+      paragraphsBreakdown: [
+        {
+          paraTitle: "第一段：生活觀察 → 目的反轉（Why it matters）",
+          internalLogic: "<strong>【觀察起手】</strong>先點出乘客常見的機窗圓角特徵 → <strong>【but 轉折定調】</strong>指出設計目的不只是美觀（<code>other than aesthetics</code>），為後文的安全與力學解釋鋪路。"
+        },
+        {
+          paraTitle: "第二段：歷史事件 → 物理原因與惡化機制（Cause & Escalation）",
+          internalLogic: "<strong>【時序推進】</strong>從早期方形窗戶（<code>used to be</code>）到 1950 年代高空飛行普及後發生解體意外 → <strong>【歸因與加劇】</strong>點出尖角是應力集中弱點，且高空壓差會讓問題惡化（<code>is intensified</code>、<code>spell disaster</code>）。"
+        },
+        {
+          paraTitle: "第三段：對比解法 → 結構優勢與跨界應用（Solution & Extension）",
+          internalLogic: "<strong>【on the other hand 對比】</strong>以圓弧窗戶對照方形窗戶的缺陷，說明分散應力並降低破裂風險 → <strong>【Thus 總結與延伸】</strong>定調為重大安全創新（<code>keeps planes from disintegrating</code>），並延伸至船舶與太空船的結構完整性。"
+        }
+      ]
+    }
+  }
+];
+
+/* =====================================================================
    IndexedDB 儲存引擎 (儲存單字勾選狀態 + SRS 複習排程)
    ===================================================================== */
 const DB_NAME = 'GSAT111_English_DB';
@@ -1061,7 +1362,7 @@ const DB_VERSION = 1;
 const STORE_VOCAB = 'vocab_state';
 
 let dbInstance = null;
-let vocabStateMap = {}; // { vocabId: { id, checked, srsLevel, nextReview, intervalDays } }
+let vocabStateMap = {};
 
 function initFallbackMemory() {
   VOCAB_SEED.forEach(v => {
@@ -1115,10 +1416,10 @@ function syncSeedWithDB() {
         if (!existing[v.id]) {
           const initRecord = {
             id: v.id,
-            checked: true,     // 預設勾選（需要學習）
-            srsLevel: 0,       // 0: 新單字, 1+: 複習階段
+            checked: true,
+            srsLevel: 0,
             intervalDays: 0,
-            nextReview: 0      // timestamp (0 代表立即到期可複習)
+            nextReview: 0
           };
           store.put(initRecord);
           vocabStateMap[v.id] = initRecord;
@@ -1155,7 +1456,6 @@ function updateVocabState(id, patch) {
 let ttsRate = parseFloat(localStorage.getItem('gsat_tts_rate')) || 0.8;
 let currentSpeakingBtn = null;
 
-// 安全綁定所有帶有 data-speak 屬性的語音按鈕，徹底避免單引號/雙引號跳脫錯誤
 document.addEventListener('click', (e) => {
   const ttsBtn = e.target.closest('[data-speak]');
   if (ttsBtn) {
@@ -1173,7 +1473,6 @@ function speakText(text, btnElement = null) {
     return;
   }
 
-  // 若點擊同一個正在播放的按鈕 -> 停止播放 (Toggle Mute)
   if (window.speechSynthesis.speaking && currentSpeakingBtn === btnElement) {
     window.speechSynthesis.cancel();
     resetTtsButtons();
@@ -1187,7 +1486,6 @@ function speakText(text, btnElement = null) {
   utterance.lang = 'en-US';
   utterance.rate = ttsRate;
 
-  // 優先挑選美式英語聲音
   const voices = window.speechSynthesis.getVoices();
   const enVoice = voices.find(v => v.lang === 'en-US' && v.name.includes('Google')) ||
                   voices.find(v => v.lang === 'en-US');
@@ -1228,7 +1526,6 @@ function initSettings() {
   updateSegActive('themeSelector', savedTheme);
   updateRateUI();
 
-  // 開關設定選單
   const popover = document.getElementById('settingsPopover');
   document.getElementById('btnSettings').addEventListener('click', (e) => {
     e.stopPropagation();
@@ -1240,7 +1537,6 @@ function initSettings() {
     }
   });
 
-  // 字體切換
   document.getElementById('fontSelector').addEventListener('click', (e) => {
     if (!e.target.dataset.val) return;
     const val = e.target.dataset.val;
@@ -1249,7 +1545,6 @@ function initSettings() {
     updateSegActive('fontSelector', val);
   });
 
-  // 主題切換
   document.getElementById('themeSelector').addEventListener('click', (e) => {
     if (!e.target.dataset.val) return;
     const val = e.target.dataset.val;
@@ -1258,7 +1553,6 @@ function initSettings() {
     updateSegActive('themeSelector', val);
   });
 
-  // 語速加減 (0.5x - 1.2x, 步進 0.1)
   document.getElementById('rateDec').addEventListener('click', () => {
     ttsRate = Math.max(0.5, Math.round((ttsRate - 0.1) * 10) / 10);
     localStorage.setItem('gsat_tts_rate', ttsRate);
@@ -1285,7 +1579,7 @@ function updateRateUI() {
 }
 
 /* =====================================================================
-   畫面渲染：11大題導覽、題目解說、SRS 閃卡、單字庫
+   畫面渲染：11大題導覽、單題渲染、題組文章渲染
    ===================================================================== */
 let currentSectionId = 'sec01_vocab';
 
@@ -1302,50 +1596,65 @@ function renderSectionNav() {
     btn.addEventListener('click', () => {
       const sec = SECTIONS_META.find(s => s.id === btn.dataset.sec);
       if (!sec.ready) {
-        alert(`「${sec.title}」模組架構已預留完成！目前為第 (1) 大題詞彙題測試版，確認操作體驗後即可依序擴充。`);
+        alert(`「${sec.title}」模組架構已預留完成！目前開放 (1) 詞彙題 與 (2) 綜合測驗一。`);
         return;
       }
+      window.speechSynthesis.cancel();
+      resetTtsButtons();
       currentSectionId = sec.id;
       renderSectionNav();
-      renderQuestions();
+      renderMainContent();
     });
   });
 }
 
-function renderQuestions() {
+function renderVocabCardsHTML(vocabIds) {
+  const activeVocabs = vocabIds
+    .map(vid => VOCAB_SEED.find(v => v.id === vid))
+    .filter(v => v && vocabStateMap[v.id]?.checked);
+
+  if (activeVocabs.length === 0) {
+    return `<div style="font-size:0.86rem; color:var(--text-muted); padding:0.35rem 0;">（本句超過 A2 等級單字皆已於「單字庫」中取消勾選標記為已學會）</div>`;
+  }
+
+  return activeVocabs.map(v => `
+    <div class="vocab-item-card">
+      <div class="vocab-top">
+        <div>
+          <span class="word-title">${v.word}</span>
+          <span class="syllables">${v.syllables}</span>
+          <span style="font-size:0.85rem; color:var(--text-secondary);">(${v.pos})</span>
+          <span class="cefr-tag">${v.cefr}</span>
+        </div>
+        <button class="tts-btn" data-speak="${escapeAttr(v.word)}">🔊 單字</button>
+      </div>
+      <div style="font-weight:600;">${v.zh}</div>
+      <div class="collocation-box">
+        <strong>高頻搭配與語塊：</strong>${v.collocations.join(' ／ ')}
+      </div>
+      <div style="margin-top:0.45rem; font-size:0.9rem; display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+        <span><em>Ex:</em> ${v.context}</span>
+        <button class="tts-btn" data-speak="${escapeAttr(v.context)}">🔊 例句</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderMainContent() {
+  const sec = SECTIONS_META.find(s => s.id === currentSectionId);
+  if (sec.type === 'single_q') {
+    renderSingleQuestions();
+  } else if (sec.type === 'passage_q') {
+    renderPassageSection();
+  }
+}
+
+/* 渲染 (1) 詞彙題 */
+function renderSingleQuestions() {
   const container = document.getElementById('questionsContainer');
   const qs = QUESTIONS_DATA.filter(q => q.sectionId === currentSectionId);
 
   container.innerHTML = qs.map(q => {
-    // 篩選出使用者仍有勾選的單字（若全部取消勾選，仍可在單字庫找回）
-    const activeVocabs = q.vocabIds
-      .map(vid => VOCAB_SEED.find(v => v.id === vid))
-      .filter(v => v && vocabStateMap[v.id]?.checked);
-
-    const vocabHTML = activeVocabs.length > 0
-      ? activeVocabs.map(v => `
-          <div class="vocab-item-card">
-            <div class="vocab-top">
-              <div>
-                <span class="word-title">${v.word}</span>
-                <span class="syllables">${v.syllables}</span>
-                <span style="font-size:0.85rem; color:var(--text-secondary);">(${v.pos})</span>
-                <span class="cefr-tag">${v.cefr}</span>
-              </div>
-              <button class="tts-btn" data-speak="${escapeAttr(v.word)}">🔊 單字</button>
-            </div>
-            <div style="font-weight:600;">${v.zh}</div>
-            <div class="collocation-box">
-              <strong>高頻搭配與語塊：</strong>${v.collocations.join(' ／ ')}
-            </div>
-            <div style="margin-top:0.45rem; font-size:0.9rem; display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-              <span><em>Ex:</em> ${v.context}</span>
-              <button class="tts-btn" data-speak="${escapeAttr(v.context)}">🔊 例句</button>
-            </div>
-          </div>
-        `).join('')
-      : `<div style="font-size:0.88rem; color:var(--text-muted); padding:0.5rem 0;">（本題關鍵單字皆已於「單字庫」中取消勾選標記為已學會）</div>`;
-
     const chunksHTML = q.chunks.map(c => `
       <span class="chunk-seg ${c.type}">
         <span class="chunk-tag">${c.role}</span>
@@ -1376,7 +1685,6 @@ function renderQuestions() {
           <button class="toggle-pill" onclick="togglePanel('disc-${q.id}', this)">🧭 篇章／語境邏輯解說</button>
         </div>
 
-        <!-- 逐句解說面板：Vocab + Chunking/Grammar -->
         <div class="analysis-panel" id="sent-${q.id}">
           <div class="panel-section-title">
             <span>① 意群切分 (Chunking) 與文法結構</span>
@@ -1388,10 +1696,9 @@ function renderQuestions() {
           <div class="panel-section-title">
             <span>② 核心單字（超過 A2 等級）與搭配詞</span>
           </div>
-          ${vocabHTML}
+          ${renderVocabCardsHTML(q.vocabIds)}
         </div>
 
-        <!-- 篇章／語境邏輯解說面板 -->
         <div class="analysis-panel" id="disc-${q.id}">
           <div class="panel-section-title">
             <span>③ 句間邏輯與解題線索分析</span>
@@ -1402,7 +1709,6 @@ function renderQuestions() {
     `;
   }).join('');
 
-  // 綁定選項點擊互動
   container.querySelectorAll('.opt-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const qid = btn.dataset.qid;
@@ -1416,13 +1722,141 @@ function renderQuestions() {
         if (s.dataset.key === ans) s.classList.add('correct');
       });
 
-      if (chosen !== ans) {
-        btn.classList.add('wrong');
+      if (chosen !== ans) btn.classList.add('wrong');
+      document.getElementById(`stem-${qid}`).textContent = qObj.fullSentence;
+    });
+  });
+}
+
+/* 渲染 (2) 綜合測驗一（整篇文章＋整篇朗讀＋逐句解說＋篇章解說＋題組作答） */
+function renderPassageSection() {
+  const container = document.getElementById('questionsContainer');
+  const passages = PASSAGES_DATA.filter(p => p.sectionId === currentSectionId);
+
+  container.innerHTML = passages.map(p => {
+    const paragraphsHTML = p.paragraphs.map(para => `
+      <p class="passage-para">
+        <span class="para-label">第 ${para.num} 段</span>
+        ${para.html}
+      </p>
+    `).join('');
+
+    const sentencesBreakdownHTML = p.sentences.map(s => {
+      const chunksHTML = s.chunks.map(c => `
+        <span class="chunk-seg ${c.type}">
+          <span class="chunk-tag">${c.role}</span>
+          ${c.text}
+        </span>
+      `).join(' / ');
+
+      return `
+        <div class="sent-breakdown-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem; gap:0.5rem;">
+            <span class="q-badge">第 ${s.pNum} 段・第 ${s.sNum} 句</span>
+            <button class="tts-btn" data-speak="${escapeAttr(s.en)}">🔊 朗讀本句</button>
+          </div>
+          <div style="font-weight:700; margin-bottom:0.5rem; color:var(--text-primary);">${s.en}</div>
+          <div class="chunk-box">${chunksHTML}</div>
+          <div style="font-size:0.9rem; margin-bottom:0.75rem; line-height:1.6;"><strong>文法與句構重點：</strong>${s.grammar}</div>
+          ${s.vocabIds.length > 0 ? `<div style="font-size:0.84rem; font-weight:800; color:var(--accent-primary); margin-bottom:0.35rem;">本句超過 A2 關鍵單字：</div>${renderVocabCardsHTML(s.vocabIds)}` : ''}
+        </div>
+      `;
+    }).join('');
+
+    const discourseHTML = `
+      <div class="discourse-card" style="border-left: 4px solid var(--accent-primary);">
+        <div class="discourse-role-badge">全篇宏觀架構</div>
+        <div style="font-size:0.95rem; line-height:1.65;">${p.discourseAnalysis.overallStructure}</div>
+      </div>
+      ${p.discourseAnalysis.paragraphsBreakdown.map(pb => `
+        <div class="discourse-card">
+          <div style="font-weight:800; color:var(--accent-primary); margin-bottom:0.3rem;">${pb.paraTitle}</div>
+          <div style="font-size:0.92rem; line-height:1.65;">${pb.internalLogic}</div>
+        </div>
+      `).join('')}
+    `;
+
+    const subQuestionsHTML = p.questions.map(q => `
+      <div class="card" style="margin-bottom:0.9rem;">
+        <div class="q-header">
+          <span class="q-badge">第 ${q.num} 題</span>
+        </div>
+        <div class="options-grid">
+          ${q.options.map(opt => `
+            <button class="opt-btn" data-pnum="${q.num}" data-key="${opt.key}" data-ans="${q.answer}" data-anstext="${escapeAttr(q.answerText)}">
+              <span><strong>(${opt.key})</strong> ${opt.text}</span>
+              <span class="opt-zh hidden" style="font-size:0.85rem;">${opt.zh}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div id="pexp-${q.num}" class="hidden" style="font-size:0.92rem; background:var(--bg-tertiary); padding:0.75rem; border-radius:8px; border-left:3px solid var(--success-text);">
+          <strong>✅ 解題關鍵：</strong>${q.explanation}
+        </div>
+      </div>
+    `).join('');
+
+    return `
+      <!-- 文章主卡片 -->
+      <article class="card">
+        <div class="q-header">
+          <span class="q-badge">${p.title}</span>
+          <button class="tts-btn" data-speak="${escapeAttr(p.fullPassageAudio)}">🔊 朗讀整篇文章</button>
+        </div>
+
+        <div style="margin-top:0.5rem;">
+          ${paragraphsHTML}
+        </div>
+
+        <!-- 文章層級的 [逐句解說] 與 [篇章解說] 雙按鈕 -->
+        <div class="analysis-toggles">
+          <button class="toggle-pill" onclick="togglePanel('psent-${p.id}', this)">🔍 逐句解說（單字＋意群句構）</button>
+          <button class="toggle-pill" onclick="togglePanel('pdisc-${p.id}', this)">🧭 篇章解說（段落內部與全文架構）</button>
+        </div>
+
+        <div class="analysis-panel" id="psent-${p.id}">
+          <div class="panel-section-title">
+            <span>逐句拆解：意群切分 (Chunking) ＋ 文法 ＋ 超過 A2 單字</span>
+          </div>
+          ${sentencesBreakdownHTML}
+        </div>
+
+        <div class="analysis-panel" id="pdisc-${p.id}">
+          <div class="panel-section-title">
+            <span>篇章架構分析：各段落內部邏輯與全文脈絡</span>
+          </div>
+          ${discourseHTML}
+        </div>
+      </article>
+
+      <!-- 題組作答區 -->
+      ${subQuestionsHTML}
+    `;
+  }).join('');
+
+  // 綁定題組選項點擊（答對或點擊後自動把正確答案填入文章空格並顯示解析）
+  container.querySelectorAll('.opt-btn[data-pnum]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pnum = btn.dataset.pnum;
+      const chosen = btn.dataset.key;
+      const ans = btn.dataset.ans;
+      const ansText = btn.dataset.anstext;
+
+      const siblings = container.querySelectorAll(`.opt-btn[data-pnum="${pnum}"]`);
+      siblings.forEach(s => {
+        s.querySelector('.opt-zh').classList.remove('hidden');
+        if (s.dataset.key === ans) s.classList.add('correct');
+      });
+
+      if (chosen !== ans) btn.classList.add('wrong');
+
+      const slot = document.getElementById(`slot-${pnum}`);
+      if (slot) {
+        slot.textContent = `${pnum}. ${ansText}`;
+        slot.classList.add('filled');
       }
 
-      // 填入完整句子並自動朗讀一次，強化正確語感
-      const stemEl = document.getElementById(`stem-${qid}`);
-      stemEl.textContent = qObj.fullSentence;
+      const exp = document.getElementById(`pexp-${pnum}`);
+      if (exp) exp.classList.remove('hidden');
     });
   });
 }
@@ -1437,7 +1871,6 @@ function togglePanel(panelId, btn) {
    SRS 間隔重複閃卡模式 (只抽取「已勾選」且「已到期」的單字)
    ===================================================================== */
 let srsQueue = [];
-let srsRevealed = false;
 
 function getDueVocabs() {
   const now = Date.now();
@@ -1453,7 +1886,6 @@ function updateDueBadge() {
 
 function renderSrsView() {
   srsQueue = getDueVocabs();
-  srsRevealed = false;
   const container = document.getElementById('srsContainer');
 
   if (srsQueue.length === 0) {
@@ -1462,7 +1894,7 @@ function renderSrsView() {
         <div style="font-size:2.5rem; margin-bottom:0.5rem;">🎉</div>
         <h3>太棒了！目前勾選的待複習單字已全部完成</h3>
         <p style="color:var(--text-secondary); margin:0.75rem 0 1.25rem;">
-          系統已根據你的記憶曲線排好下次複習時間。你也可以到「單字庫」勾選更多單字來挑戰！
+          系統已根據你的記憶曲線排好下次複習時間。你也可以到「11大題單字庫」勾選更多單字來挑戰！
         </p>
         <button class="icon-btn" onclick="forceReviewAllChecked()">立即再複習一輪已勾選單字</button>
       </div>
@@ -1471,10 +1903,13 @@ function renderSrsView() {
   }
 
   const current = srsQueue[0];
+  const secObj = SECTIONS_META.find(s => s.id === current.sectionId);
+
   container.innerHTML = `
     <div class="card srs-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.4rem;">
         <span class="q-badge">剩餘待複習：${srsQueue.length} 字</span>
+        <span style="font-size:0.78rem; color:var(--text-muted);">${secObj ? secObj.title : ''}</span>
         <span class="cefr-tag">${current.cefr}</span>
       </div>
 
@@ -1482,8 +1917,8 @@ function renderSrsView() {
       <div class="srs-syllable">${current.syllables} &nbsp;•&nbsp; ${current.pos}</div>
 
       <div style="display:flex; justify-content:center; gap:0.5rem; margin-bottom:0.75rem;">
-        <button class="tts-btn" id="srsSpeakWord">🔊 聽單字發音</button>
-        <button class="tts-btn" id="srsSpeakCtx">🔊 聽語境例句</button>
+        <button class="tts-btn" data-speak="${escapeAttr(current.word)}">🔊 聽單字發音</button>
+        <button class="tts-btn" data-speak="${escapeAttr(current.context)}">🔊 聽語境例句</button>
       </div>
 
       <div class="srs-context">
@@ -1516,13 +1951,6 @@ function renderSrsView() {
     </div>
   `;
 
-  // 自動播放一次單字聲音，建立「音→形→義」連結
-  const wordBtn = document.getElementById('srsSpeakWord');
-  wordBtn.addEventListener('click', () => speakText(current.word, wordBtn));
-  document.getElementById('srsSpeakCtx').addEventListener('click', function() {
-    speakText(current.context, this);
-  });
-
   document.getElementById('btnRevealSrs').addEventListener('click', () => {
     document.getElementById('srsAnswerBox').classList.remove('hidden');
     document.getElementById('srsRevealWrap').classList.add('hidden');
@@ -1541,15 +1969,15 @@ async function handleSrsRate(vocabId, rating) {
   if (rating === 'hard') {
     newLevel = 1;
     intervalDays = 0;
-    nextReview = now + 10 * 60 * 1000; // 10分鐘後
+    nextReview = now + 10 * 60 * 1000;
   } else if (rating === 'good') {
     newLevel = Math.max(2, st.srsLevel + 1);
     intervalDays = 1;
-    nextReview = now + 24 * 60 * 60 * 1000; // 1天後
+    nextReview = now + 24 * 60 * 60 * 1000;
   } else if (rating === 'easy') {
     newLevel = Math.max(3, st.srsLevel + 2);
     intervalDays = Math.max(3, (st.intervalDays || 1) * 2);
-    nextReview = now + intervalDays * 24 * 60 * 60 * 1000; // 3天以上
+    nextReview = now + intervalDays * 24 * 60 * 60 * 1000;
   }
 
   await updateVocabState(vocabId, { srsLevel: newLevel, intervalDays, nextReview });
@@ -1577,7 +2005,7 @@ function renderVocabBank() {
     const wordsInSec = VOCAB_SEED.filter(v => v.sectionId === sec.id);
     if (wordsInSec.length === 0) return;
 
-    html += `<h4 style="margin: 1rem 0 0.6rem; color:var(--accent-primary);">${sec.title}（共 ${wordsInSec.length} 字）</h4>`;
+    html += `<h4 style="margin: 1.2rem 0 0.6rem; color:var(--accent-primary);">${sec.title}（共 ${wordsInSec.length} 字）</h4>`;
     html += wordsInSec.map(v => {
       const st = vocabStateMap[v.id];
       let statusLabel = '尚未複習';
@@ -1616,7 +2044,7 @@ function renderVocabBank() {
     cb.addEventListener('change', async () => {
       await updateVocabState(cb.dataset.vid, { checked: cb.checked });
       renderVocabBank();
-      renderQuestions();
+      renderMainContent();
     });
   });
 }
@@ -1641,7 +2069,7 @@ function initModeTabs() {
 
       if (mode === 'srs') renderSrsView();
       if (mode === 'bank') renderVocabBank();
-      if (mode === 'practice') renderQuestions();
+      if (mode === 'practice') renderMainContent();
     });
   });
 
@@ -1650,7 +2078,7 @@ function initModeTabs() {
       await updateVocabState(v.id, { checked: true });
     }
     renderVocabBank();
-    renderQuestions();
+    renderMainContent();
   });
 
   document.getElementById('btnResetSRS').addEventListener('click', async () => {
@@ -1662,12 +2090,11 @@ function initModeTabs() {
   });
 }
 
-// 啟動系統
 window.addEventListener('DOMContentLoaded', async () => {
   initSettings();
   await initDB();
   renderSectionNav();
-  renderQuestions();
+  renderMainContent();
   updateDueBadge();
   initModeTabs();
 });
