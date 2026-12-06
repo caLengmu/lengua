@@ -573,6 +573,79 @@
     font-weight: 700;
   }
 
+  /* 中譯英／英文作文作答區樣式 */
+  .writing-textarea {
+    width: 100%;
+    min-height: 92px;
+    padding: 0.75rem 0.9rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-color);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.65;
+    resize: vertical;
+    margin-bottom: 0.85rem;
+  }
+  .writing-textarea:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+  }
+  .sample-ans-card {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--success-text);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  /* 英文作文專屬排版樣式 */
+  .essay-prompt-box {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.95rem 1.05rem;
+    margin-bottom: 0.9rem;
+    line-height: 1.75;
+  }
+  .essay-textarea {
+    width: 100%;
+    min-height: 220px;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-color);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.75;
+    resize: vertical;
+    margin-bottom: 0.45rem;
+  }
+  .essay-textarea:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+  }
+  .essay-meta-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 0.9rem;
+  }
+  .essay-para-card {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.95rem 1rem;
+    margin-bottom: 0.85rem;
+  }
+
   /* Options Grid */
   .options-grid {
     display: grid;
@@ -1137,8 +1210,8 @@ const SECTIONS_META = [
   { id: 'sec07_reading2',  order: 7,  title: '(7) 閱讀測驗二', type: 'passage_q', ready: true },
   { id: 'sec08_reading3',  order: 8,  title: '(8) 閱讀測驗三', type: 'passage_q', ready: true },
   { id: 'sec09_hybrid',    order: 9,  title: '(9) 混合題',     type: 'passage_q', ready: true },
-  { id: 'sec10_trans',     order: 10, title: '(10) 中譯英',    type: 'writing_q', ready: false },
-  { id: 'sec11_essay',     order: 11, title: '(11) 英文作文',  type: 'writing_q', ready: false }
+  { id: 'sec10_trans',     order: 10, title: '(10) 中譯英',    type: 'writing_q', ready: true },
+  { id: 'sec11_essay',     order: 11, title: '(11) 英文作文',  type: 'writing_q', ready: true }
 ];
 
 /* =====================================================================
@@ -1329,7 +1402,26 @@ const VOCAB_SEED = [
   { id: 'vh1_09', sectionId: 'sec09_hybrid', qNum: 47, word: 'commitment', syllables: 'com-mit-ment', pos: 'n.', cefr: 'B2', zh: '投入、奉獻、承諾', collocations: ['commitment to training (對訓練的投入與承諾)'], context: "He gained strength, serenity, discipline, and commitment through judo." },
   { id: 'vh1_10', sectionId: 'sec09_hybrid', qNum: 47, word: 'cruelly', syllables: 'cru-el-ly', pos: 'adv.', cefr: 'B2', zh: '殘酷地、殘忍地', collocations: ['be cruelly abused (遭到殘酷虐待)'], context: "He was cruelly abused for not winning medals at the 2013 World Championships." },
   { id: 'vh1_11', sectionId: 'sec09_hybrid', qNum: 48, word: 'asylum', syllables: 'a-sy-lum', pos: 'n.', cefr: 'C1', zh: '政治庇護、庇護', collocations: ['be granted asylum by + 國家/政府 (獲得…給予的庇護)'], context: "Popole was granted asylum in 2014 by the Brazilian government." },
-  { id: 'vh1_12', sectionId: 'sec09_hybrid', qNum: 49, word: 'debut', syllables: 'de-but', pos: 'n.', cefr: 'B2', zh: '初次登場、首秀', collocations: ['make one’s Olympic debut (完成奧運首秀／初次登上奧運)'], context: "He made his Olympic debut at Rio 2016." }
+  { id: 'vh1_12', sectionId: 'sec09_hybrid', qNum: 49, word: 'debut', syllables: 'de-but', pos: 'n.', cefr: 'B2', zh: '初次登場、首秀', collocations: ['make one’s Olympic debut (完成奧運首秀／初次登上奧運)'], context: "He made his Olympic debut at Rio 2016." },
+
+  // -------------------- (10) 中譯英：飼養寵物的終生承諾與責任 (第 1~2 題) --------------------
+  { id: 'vt1_01', sectionId: 'sec10_trans', qNum: 1, word: 'temporary', syllables: 'tem-po-rar-y', pos: 'adj.', cefr: 'B1', zh: '短暫的、暫時的、臨時的', collocations: ['a temporary life experience (短暫的人生體驗)', 'temporary shelter (臨時庇護所)'], context: "Keeping a pet is not a temporary life experience, but a lifelong commitment to the animal." },
+  { id: 'vt1_02', sectionId: 'sec10_trans', qNum: 1, word: 'lifelong', syllables: 'life-long', pos: 'adj.', cefr: 'B2', zh: '終生的、畢生的', collocations: ['a lifelong commitment to + N (對…的終生承諾)', 'lifelong learning (終身學習)'], context: "Adopting a dog is a lifelong commitment that requires patience and love." },
+  { id: 'vt1_03', sectionId: 'sec10_trans', qNum: 1, word: 'commitment', syllables: 'com-mit-ment', pos: 'n.', cefr: 'B2', zh: '承諾、奉獻、責任', collocations: ['a lifelong commitment to + N/V-ing (對…的終生承諾)'], context: "Keeping a pet is a lifelong commitment to the animal." },
+  { id: 'vt1_04', sectionId: 'sec10_trans', qNum: 2, word: 'neglect', syllables: 'ne-glect', pos: 'v./n.', cefr: 'B2', zh: '忽略、疏忽、疏於照顧', collocations: ['neglect the responsibility to + V (忽略…的責任)', 'neglect one’s duties (玩忽職守)'], context: "While enjoying the joy that pets bring us, we should not neglect the responsibility to take good care of them." },
+  { id: 'vt1_05', sectionId: 'sec10_trans', qNum: 2, word: 'overlook', syllables: 'o-ver-look', pos: 'v.', cefr: 'B2', zh: '忽略、漏看；俯瞰', collocations: ['overlook our responsibility (忽略我們的責任)'], context: "We should never overlook our responsibility to care for our pets properly." },
+  { id: 'vt1_06', sectionId: 'sec10_trans', qNum: 2, word: 'fulfill', syllables: 'ful-fill', pos: 'v.', cefr: 'B2', zh: '履行、善盡、實現', collocations: ['fulfill the responsibility of + V-ing / to + V (善盡…的責任)', 'fulfill one’s dream (實現夢想)'], context: "We must fulfill our responsibility to take good care of our pets." },
+  { id: 'vt1_07', sectionId: 'sec10_trans', qNum: 2, word: 'responsibility', syllables: 're-spon-si-bil-i-ty', pos: 'n.', cefr: 'B1', zh: '責任、職責', collocations: ['take / fulfill the responsibility of + V-ing (負起／善盡…的責任)'], context: "Pet owners have the responsibility to provide food, shelter, and medical care." },
+
+  // -------------------- (11) 英文作文：理想公園與戶外空間的規劃與期待 --------------------
+  { id: 've1_01', sectionId: 'sec11_essay', qNum: 1, word: 'recreational', syllables: 'rec-re-a-tion-al', pos: 'adj.', cefr: 'B2', zh: '消遣的、娛樂的、休閒的', collocations: ['recreational facilities / space (休閒設施／休閒空間)'], context: "Modern parks should offer diverse recreational facilities for people of all ages." },
+  { id: 've1_02', sectionId: 'sec11_essay', qNum: 1, word: 'accessible', syllables: 'ac-ces-si-ble', pos: 'adj.', cefr: 'B2', zh: '可到達的、易接近的、無障礙的', collocations: ['easily accessible to + 對象 (對…而言易於前往／無障礙)', 'wheelchair-accessible (輪椅可通行的)'], context: "An ideal park should be easily accessible to the elderly, children, and wheelchair users." },
+  { id: 've1_03', sectionId: 'sec11_essay', qNum: 1, word: 'biodiversity', syllables: 'bi-o-di-ver-si-ty', pos: 'n.', cefr: 'C1', zh: '生物多樣性', collocations: ['preserve local biodiversity (維護當地生物多樣性)'], context: "Native trees and wetlands help preserve local biodiversity in urban parks." },
+  { id: 've1_04', sectionId: 'sec11_essay', qNum: 1, word: 'shade', syllables: 'shade', pos: 'n./v.', cefr: 'B1', zh: '樹蔭、陰涼處；遮蔭', collocations: ['under the shade of trees (在樹蔭下)', 'provide shade from the sun (提供遮陽樹蔭)'], context: "Wide-crowned trees provide essential shade during hot summer afternoons." },
+  { id: 've1_05', sectionId: 'sec11_essay', qNum: 1, word: 'designated', syllables: 'des-ig-nat-ed', pos: 'adj.', cefr: 'B2', zh: '指定的、專用的', collocations: ['designated jogging / biking lanes (專用慢跑道／自行車道)', 'a designated area (指定區域)'], context: "Separating pedestrians from cyclists with designated lanes prevents accidents." },
+  { id: 've1_06', sectionId: 'sec11_essay', qNum: 1, word: 'coexist', syllables: 'co-ex-ist', pos: 'v.', cefr: 'C1', zh: '共存、共處', collocations: ['coexist harmoniously with + N (與…和諧共存)'], context: "Thoughtful design allows humans and wildlife to coexist peacefully." },
+  { id: 've1_07', sectionId: 'sec11_essay', qNum: 1, word: 'well-being', syllables: 'well-be-ing', pos: 'n.', cefr: 'B2', zh: '身心健康、福祉', collocations: ['physical and mental well-being (身心健康)', 'promote community well-being (促進社區福祉)'], context: "Green spaces play a vital role in enhancing our physical and mental well-being." },
+  { id: 've1_08', sectionId: 'sec11_essay', qNum: 1, word: 'sustainable', syllables: 'sus-tain-a-ble', pos: 'adj.', cefr: 'B2', zh: '永續的、環保可持續的', collocations: ['eco-friendly and sustainable design (環保且永續的設計)'], context: "Permeable pavements and rainwater harvesting support sustainable park management." }
 ];
 
 /* =====================================================================
@@ -3498,6 +3590,111 @@ const PASSAGES_DATA = [
   }
 ];
 
+
+/* =====================================================================
+   【資料區 5：非選擇題庫 ((10) 中譯英)】
+   ===================================================================== */
+const TRANSLATION_DATA = [
+  {
+    id: 'tr1',
+    sectionId: 'sec10_trans',
+    num: 1,
+    points: 4,
+    zhPrompt: "1. 飼養寵物並非一項短暫的人生體驗，而是一個對動物的終生承諾。",
+    sampleAnswers: [
+      {
+        label: "參考譯文 A（標準高分版）",
+        en: "Keeping a pet is not a temporary life experience, but a lifelong commitment to the animal."
+      },
+      {
+        label: "參考譯文 B（動名詞片語／複數名詞替換版）",
+        en: "Raising pets is not a brief experience in life, but rather a lifelong promise to animals."
+      }
+    ],
+    vocabIds: ['vt1_01', 'vt1_02', 'vt1_03'],
+    chunks: [
+      { text: "Keeping a pet (Raising pets)", role: "動名詞片語當單數主詞（飼養寵物）", type: "c1" },
+      { text: "is not a temporary life experience,", role: "對等連接詞架構 1 (not A：並非短暫的人生體驗)", type: "c2" },
+      { text: "but a lifelong commitment to the animal.", role: "對等連接詞架構 2 (but B：而是對動物的終生承諾)", type: "c3" }
+    ],
+    grammarNote: "1. <strong>動名詞片語當主詞</strong>：中文「飼養寵物」作主詞時，英文須將動詞轉為動名詞 <strong>Keeping a pet / Raising pets</strong>，且視為<strong>單數</strong>，後接單數動詞 <strong>is</strong>。<br>2. <strong>not A, but B</strong>（不是 A，而是 B）：A 與 B 詞性結構須對稱（皆為「冠詞 + 形容詞 + 名詞片語」：<code>a temporary life experience</code> 對稱 <code>a lifelong commitment...</code>）。<br>3. <strong>commitment to + N</strong>：「對…的承諾」，介系詞必須用 <strong>to</strong>。",
+    discourseNote: "<strong>【中翻英斷句與對應策略】</strong><br>① <strong>抓主詞</strong>：「飼養寵物」→ 動作轉名詞概念，用 <code>Keeping / Raising + a pet / pets</code>。<br>② <strong>抓句型骨架</strong>：「並非…，而是…」→ 直接套用對等連接詞 <code>not ..., but ...</code>。<br>③ <strong>避免中式英文地雷</strong>：「飼養」動物常用 <code>keep</code> 或 <code>raise</code>（勿用 <code>feed</code>，feed 僅指「餵食」）；「人生體驗」可用 <code>life experience</code> 或 <code>experience in life</code>。"
+  },
+  {
+    id: 'tr2',
+    sectionId: 'sec10_trans',
+    num: 2,
+    points: 4,
+    zhPrompt: "2. 在享受寵物所帶來的歡樂時，我們不該忽略要善盡照顧他們的責任。",
+    sampleAnswers: [
+      {
+        label: "參考譯文 A（分詞構句精簡版）",
+        en: "While enjoying the joy that pets bring us, we should not neglect our responsibility to take good care of them."
+      },
+      {
+        label: "參考譯文 B（完整副詞子句＋fulfill 版）",
+        en: "When we enjoy the happiness brought by pets, we should not overlook the responsibility of fulfilling our duty to care for them."
+      }
+    ],
+    vocabIds: ['vt1_04', 'vt1_05', 'vt1_06', 'vt1_07'],
+    chunks: [
+      { text: "While [we are] enjoying the joy [that] pets bring us,", role: "時間副詞子句／分詞構句（含關係子句修飾 joy）", type: "c2" },
+      { text: "we should not neglect (overlook)", role: "主要子句主詞與否定助動詞（我們不該忽略）", type: "c1" },
+      { text: "our responsibility to take good care of them.", role: "受詞與不定詞片語（善盡照顧他們的責任）", type: "c3" }
+    ],
+    grammarNote: "1. <strong>While + V-ing</strong>（分詞構句）：當前後子句主詞皆為 <code>we</code> 時，<code>While we enjoy...</code> 可精簡為 <code>While enjoying...</code>。<br>2. <strong>the joy (that) pets bring us</strong>：關係子句後位修飾「歡樂」，中文「…的＋名詞」超過兩個字時，英文通常放名詞後方修飾。<br>3. <strong>responsibility + to V / of V-ing</strong>：「做…的責任」；「善盡照顧」可用 <code>take good care of</code> 或 <code>fulfill the responsibility to care for</code>。",
+    discourseNote: "<strong>【中翻英斷句與對應策略】</strong><br>① <strong>處理時間背景子句</strong>：「在享受…時」→ 用 <code>While / When</code> 引導，並注意「寵物所帶來的歡樂」是「名詞＋形容詞子句」結構（<code>the joy that pets bring us</code> 或過去分詞 <code>the joy brought by pets</code>）。<br>② <strong>精準選詞</strong>：「忽略」選用 <code>neglect</code> 或 <code>overlook</code>（較 <code>ignore</code> 更貼近「疏於盡責」的語意）；「善盡照顧」務必加上程度副詞 <code>good / well / properly</code>（<code>take good care of them</code> 或 <code>care for them well</code>），才不會漏譯「善盡」二字。"
+  }
+];
+
+
+/* =====================================================================
+   【資料區 6：非選擇題庫 ((11) 英文作文)】
+   ===================================================================== */
+const ESSAY_DATA = {
+  id: 'essay111',
+  sectionId: 'sec11_essay',
+  title: '二、英文作文（占 20 分）：不同的公園樣貌與特色',
+  prompt: `<strong>說明：</strong>依提示寫一篇英文作文，文長至少 120 個單詞（words）。<br>
+<strong>提示：</strong>不同的公園，可能樣貌不同，特色也不同。請以此為主題，並依據下列兩張圖片的內容（圖A：鋪設地墊的兒童遊樂設施與溜滑梯；圖B：綠意盎然、林木成蔭與步道環繞的自然公園），寫一篇英文作文，文分兩段。<strong>第一段描述圖A和圖B中的公園各有何特色</strong>，<strong>第二段則說明你心目中理想公園的樣貌與特色，並解釋你的理由</strong>。`,
+  expressionsGuide: `<strong>公園常用表達方式（Common Expressions）：</strong><br>
+• 活動類：<code>walk the dog</code>（遛狗）、<code>fly a kite</code>（放風箏）、<code>play frisbee</code>（玩飛盤）、<code>play on the slide / swing / seesaw</code>（玩溜滑梯／盪鞦韆／翹翹板）、<code>have fun on the playground</code>（在遊樂場玩得開心）、<code>take a walk along the path</code>（沿著步道散步）、<code>relax in the shade</code>（在樹蔭下放鬆）<br>
+• 環境與設施類：<code>colorful playground equipment</code>（色彩豐富的遊樂器材）、<code>safety mats / rubber tiles</code>（安全地墊）、<code>tall shady trees</code>（高大遮蔭的樹木）、<code>fresh air and greenery</code>（新鮮空氣與綠意）`,
+  patternsGuide: `<strong>公園主題萬用句型（Universal Patterns）：</strong><br>
+• 描述位置：<code>... is located somewhere</code>（…位於某處，如 <code>Park A is located in a sunny open area.</code>）<br>
+• 介紹特色：<code>Park A features...</code>（公園 A 以…為特色／具備…）<br>
+• 進階特色句型：<code>Park A is characterized by...</code>（公園 A 的特色在於…，如 <code>Park B is characterized by tall trees and peaceful paths.</code>）<br>
+• 亮點誇飾：<code>(Place) boasts...</code>（某地擁有…令人自豪的景觀／設施）<br>
+• 功能定位：<code>... is a great / perfect / ideal place for someone to do something</code>（對某人而言，…是做某事的絕佳／理想場所）`,
+  models: [
+    {
+      levelTag: '範文一（A1–A2 基礎級｜每段約 85–95 字）',
+      structureNote: '<strong>第一段結構（Background + Topic Sentence + Supporting Details + Conclusion）：</strong>先點出公園多樣性背景與主題句 → 分述 Park A（遊樂設施、溜滑梯、地墊）與 Park B（大樹、綠草、散步） → 總結兩者各有樂趣。<br><strong>第二段結構（OREO：Opinion 立場 → Reason 理由 → Example/Explanation 舉例說明 → Opinion 總結）：</strong>提出理想公園結合「遊樂區＋大樹草地」→ 解釋理由（大人小孩都能玩、兼顧運動與休息）→ 總結理想公園帶來的快樂。',
+      para1En: "Parks are important places in our daily lives, and different parks have different styles. Park A is located in a sunny open space. It features fun playground equipment, slides, and soft ground mats. Children can have fun on the playground and play on the slide safely. On the other hand, Park B is characterized by many tall trees and green plants. People can take a walk, fly a kite, or walk the dog there in fresh air. Both parks are great places to visit.",
+      para1Zh: "公園在我們的日常生活中是重要的地方，而不同的公園有不同的樣貌。公園 A 位於陽光充足的開闊空間，它的特色是有好玩的遊樂器材、溜滑梯與柔軟地墊。孩子們可以在遊樂場開心玩耍，也能安全地玩溜滑梯。另一方面，公園 B 的特色是擁有許多高大的樹木與綠色植物。人們可以在那裡呼吸新鮮空氣、散步、放風箏或遛狗。兩座公園都是很棒的去處。",
+      para2En: "In my opinion, an ideal park should have both a playground and many big trees. My main reason is that people of different ages need different activities. For example, kids can play frisbee or play on the slide, while parents and older people can rest under the trees and enjoy the cool air. A park with both fun games and green nature is truly the best place for families to spend time together.",
+      para2Zh: "依我之見，一座理想的公園應該同時擁有遊樂場與許多大樹。我的主要原因是不同年齡層的人需要不同的活動。舉例來說，小孩可以玩飛盤或玩溜滑梯，而父母與長輩可以在樹下休息並享受涼爽的空氣。一座同時兼具好玩遊戲與綠色自然的公園，真的是家人一起共度時光最好的地方。"
+    },
+    {
+      levelTag: '範文二（A2–B1 進階級｜每段約 115–135 字）',
+      structureNote: '<strong>第一段結構（Hook + Topic Sentence + Supporting Details + Conclusion）：</strong>以「走進不同公園就像體驗不同風景」作 Hook → 點出 Park A 與 Park B 特色各異 → 善用 <code>features</code>、<code>is characterized by</code>、<code>boasts</code> 描繪兩者差異 → 收束於各自滿足不同需求。<br><strong>第二段結構（OREO 完整論證）：</strong>明確表達理想公園需兼具「活潑遊樂設施、大片綠蔭與友善步道」→ 說明理由（兼顧身心健康與社交互動）→ 具體描述理想情境 → 總結呼應主題。',
+      para1En: "Stepping into different parks is like entering different worlds with unique charms. Park A is located in a bright, wide area and features colorful playground structures, slides, and climbing frames over safety mats. It is a great place for children to have fun on the playground and build physical skills. In contrast, Park B is characterized by lush trees, leafy bushes, and winding paths. The park boasts rich greenery and fresh air, making it ideal for residents to walk the dog, fly a kite, or play frisbee peacefully. Clearly, Park A and Park B offer very different experiences.",
+      para1Zh: "走進不同的公園，就像進入擁有獨特魅力的不同世界。公園 A 位於明亮寬廣的區域，特色是擁有色彩繽紛的遊樂設施、溜滑梯與攀爬架，下方鋪設安全地墊。對孩子們來說，這是個能在遊樂場盡情玩樂並鍛鍊體能的好地方。相對地，公園 B 的特色是茂密的樹木、枝葉繁盛的灌木與蜿蜒的步道。這座公園擁有豐富的綠意與新鮮空氣，非常適合居民平靜地遛狗、放風箏或玩飛盤。顯然，公園 A 與公園 B 帶來截然不同的體驗。",
+      para2En: "I believe an ideal park should combine lively play areas with spacious, shaded green space. The reason is that a well-balanced park supports both physical health and emotional well-being for the whole community. When families visit together, children can play on the slide or play frisbee in an active zone, while others relax on benches in the cool shade of tall trees. Moreover, wide, safe paths allow people to walk the dog or chat with neighbors comfortably. Such a thoughtful park would become a favorite gathering spot where everyone feels welcome and refreshed.",
+      para2Zh: "我相信一座理想的公園應該將充滿活力的遊樂區與寬敞遮蔭的綠地結合在一起。原因在於，規劃均衡的公園能同時促進整個社區的身體健康與心理福祉。當全家人一起造訪時，孩子們可以在活潑的區域玩溜滑梯或玩飛盤，其他人則能在高大樹木的涼爽樹蔭下長椅休息。此外，寬敞安全的步道讓人們能自在地遛狗或與鄰居聊天。這樣用心規劃的公園，將成為每個人都感到受歡迎且神清氣爽的最愛聚會場所。"
+    }
+  ],
+  vocabIds: ['ve1_01', 've1_02', 've1_03', 've1_04', 've1_05', 've1_06', 've1_07', 've1_08'],
+  chunks: [
+    { text: "Stepping into different parks is like entering different worlds with unique charms.", role: "Hook 開頭句（動名詞片語作主詞 + 明喻修辭）", type: "c1" },
+    { text: "Park A is located in a bright, wide area and features colorful playground structures...", role: "場景定位＋特色句型（be located in + features）", type: "c2" },
+    { text: "Park B is characterized by lush trees, leafy bushes, and winding paths.", role: "進階特色句型（be characterized by + 平行名詞列舉）", type: "c3" },
+    { text: "...is a great / ideal place for [someone] to [do something].", role: "功能定位萬用句型（適用場域＋對象＋活動）", type: "c1" }
+  ],
+  grammarNote: "1. <strong>be located in / features / is characterized by / boasts</strong>：描述公園樣貌與特色的核心句型，依程度可從 <code>is located in</code>、<code>features</code> 升級到 <code>is characterized by</code> 與 <code>boasts</code>。<br>2. <strong>...is a great / ideal place for + 受詞 + to V</strong>：清楚寫出「誰（for sb）」在這裡「做什麼（to V）」，非常適合說明公園用途與理由。<br>3. <strong>平行結構（Parallelism）</strong>：列舉遊樂設施（<code>slides, and climbing frames</code>）或活動（<code>walk the dog, fly a kite, or play frisbee</code>）時保持詞性一致。",
+  discourseNote: "<strong>【說明文＋OREO 論說結構實戰指南】</strong><br>• <strong>第一段（說明文：Hook/Background → Topic Sentence → Supporting Details → Conclusion）</strong>：先用一句 Hook 或背景句帶出公園的多樣性，接著分別描繪圖 A（遊樂器材、溜滑梯、安全地墊）與圖 B（高大樹木、綠意、步道），最後用一句總結句收尾。<br>• <strong>第二段（OREO：Opinion → Reason → Example/Explanation → Opinion）</strong>：先亮出你對「理想公園」的核心主張（Opinion），接著用 <code>The reason is that...</code> 交代理由（Reason），並舉具體活動或情境說明（Example/Explanation），最後再呼應理想公園的價值（Opinion）。"
+};
+
 /* =====================================================================
    IndexedDB 儲存引擎 (儲存單字勾選狀態 + SRS 複習排程)
    ===================================================================== */
@@ -3790,7 +3987,7 @@ function renderSectionNav() {
     btn.addEventListener('click', () => {
       const sec = SECTIONS_META.find(s => s.id === btn.dataset.sec);
       if (!sec.ready) {
-        alert(`「${sec.title}」模組架構已預留完成！目前開放 (1) 詞彙題、(2) 綜合測驗一、(3) 綜合測驗二、(4) 文意選填、(5) 篇章結構、(6) 閱讀測驗一、(7) 閱讀測驗二、(8) 閱讀測驗三、(9) 混合題。`);
+        alert(`「${sec.title}」模組架構已預留完成！11 大題型目前已全數開放。`);
         return;
       }
       window.speechSynthesis.cancel();
@@ -3840,7 +4037,321 @@ function renderMainContent() {
     renderSingleQuestions();
   } else if (sec.type === 'passage_q') {
     renderPassageSection();
+  } else if (sec.type === 'writing_q') {
+    if (currentSectionId === 'sec11_essay') renderEssaySection();
+    else renderTranslationSection();
   }
+}
+
+
+/* =====================================================================
+   渲染 (10) 中譯英：
+   - 提供練習輸入框，按下 [📢 公布參考答案] 後顯示多組高分參考譯文（附美式發音）
+   - [🔍 逐句解說] 與 [🧭 篇章／寫作邏輯解說] 皆開啟全螢幕視窗
+   ===================================================================== */
+function renderTranslationSection() {
+  const container = document.getElementById('questionsContainer');
+  const items = TRANSLATION_DATA.filter(t => t.sectionId === currentSectionId);
+
+  const toolbarHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; flex-wrap:wrap; gap:0.5rem;">
+      <span style="font-size:0.85rem; color:var(--text-secondary); font-weight:600;">第貳部分、混合題與非選擇題｜一、中譯英（占 8 分）</span>
+      <button class="reset-section-btn" onclick="resetCurrentSectionAnswers()">🔄 重新作答</button>
+    </div>
+  `;
+
+  container.innerHTML = toolbarHTML + items.map(t => {
+    const savedText = userAnswersMap[t.id] || '';
+    const isRevealed = Boolean(revealedMap[t.id]);
+
+    const samplesHTML = t.sampleAnswers.map(sa => `
+      <div class="sample-ans-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.3rem;">
+          <span style="font-size:0.8rem; font-weight:800; color:var(--success-text);">${sa.label}</span>
+          <button class="tts-btn" data-speak="${escapeAttr(sa.en)}">🔊 朗讀譯文</button>
+        </div>
+        <div style="font-weight:700; font-size:1.02rem; line-height:1.65;">${sa.en}</div>
+      </div>
+    `).join('');
+
+    return `
+      <article class="card" id="card-${t.id}">
+        <div class="q-header">
+          <span class="q-badge">中譯英 第 ${t.num} 題（${t.points}分）</span>
+        </div>
+
+        <div class="q-stem" style="font-weight:700; font-size:1.08rem;">${t.zhPrompt}</div>
+
+        <textarea class="writing-textarea" data-tid="${t.id}" placeholder="請在此輸入你的英文翻譯練習（完成後點擊下方「公布參考答案」核對）...">${escapeAttr(savedText)}</textarea>
+
+        <div id="trans-samples-${t.id}" class="${isRevealed ? '' : 'hidden'}" style="margin-bottom:0.85rem;">
+          ${samplesHTML}
+        </div>
+
+        <div class="analysis-toggles">
+          <button class="reveal-btn ${isRevealed ? 'revealed' : ''}" id="btnReveal-${t.id}" onclick="revealTranslationAnswer('${t.id}')">
+            ${isRevealed ? '✅ 已公布參考答案' : '📢 公布參考答案'}
+          </button>
+          <button class="toggle-pill" onclick="openTransSentModal('${t.id}')">🔍 逐句解說（單字＋意群句構）</button>
+          <button class="toggle-pill" onclick="openTransDiscModal('${t.id}')">🧭 中翻英斷句與避錯解析</button>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  container.querySelectorAll('.writing-textarea').forEach(ta => {
+    ta.addEventListener('input', () => {
+      userAnswersMap[ta.dataset.tid] = ta.value;
+    });
+  });
+}
+
+function revealTranslationAnswer(tid) {
+  revealedMap[tid] = true;
+  const box = document.getElementById(`trans-samples-${tid}`);
+  if (box) box.classList.remove('hidden');
+  const btn = document.getElementById(`btnReveal-${tid}`);
+  if (btn) {
+    btn.classList.add('revealed');
+    btn.textContent = '✅ 已公布參考答案';
+  }
+}
+
+function openTransSentModal(tid) {
+  const t = TRANSLATION_DATA.find(item => item.id === tid);
+  if (!t) return;
+
+  const chunksHTML = t.chunks.map(c => `
+    <span class="chunk-seg ${c.type}">
+      <span class="chunk-tag">${c.role}</span>
+      ${c.text}
+    </span>
+  `).join(' / ');
+
+  const samplesSummaryHTML = t.sampleAnswers.map(sa => `
+    <div style="margin-bottom:0.5rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+        <span style="font-size:0.78rem; font-weight:800; color:var(--accent-primary);">${sa.label}</span>
+        <button class="tts-btn" data-speak="${escapeAttr(sa.en)}">🔊 朗讀</button>
+      </div>
+      <div style="font-weight:700;">${sa.en}</div>
+    </div>
+  `).join('');
+
+  const bodyHTML = `
+    <div class="sent-breakdown-card" style="margin-bottom:0.85rem;">
+      <div class="sentence-zh-box" style="margin-bottom:0.65rem;"><strong>🇹🇼 原題：</strong>${t.zhPrompt}</div>
+      ${samplesSummaryHTML}
+    </div>
+
+    <div class="panel-section-title">
+      <span>① 意群切分 (Chunking) 與核心句型</span>
+    </div>
+    <div class="chunk-box">${chunksHTML}</div>
+    <div style="font-size:0.93rem; margin-bottom:1.1rem; line-height:1.65;">${t.grammarNote}</div>
+
+    <div class="panel-section-title">
+      <span>② 核心單字（超過 A2 等級）與搭配詞</span>
+    </div>
+    ${renderVocabCardsHTML(t.vocabIds)}
+  `;
+
+  openModal(`中譯英 第 ${t.num} 題・逐句解說（單字＋意群句構）`, bodyHTML);
+}
+
+function openTransDiscModal(tid) {
+  const t = TRANSLATION_DATA.find(item => item.id === tid);
+  if (!t) return;
+
+  const bodyHTML = `
+    <div class="discourse-card" style="border-left: 4px solid var(--accent-primary);">
+      <div class="discourse-role-badge">中翻英拆解步驟與常見扣分地雷</div>
+      <div style="font-size:0.96rem; line-height:1.7;">${t.discourseNote}</div>
+    </div>
+    <div class="sent-breakdown-card" style="margin-bottom:0;">
+      <div class="sentence-zh-box" style="margin-bottom:0.55rem;"><strong>🇹🇼 中文題目：</strong>${t.zhPrompt}</div>
+      <div style="font-weight:700; color:var(--success-text);">✅ 標準譯文：${t.sampleAnswers[0].en}</div>
+    </div>
+  `;
+
+  openModal(`中譯英 第 ${t.num} 題・斷句與避錯解析`, bodyHTML);
+}
+
+
+/* =====================================================================
+   渲染 (11) 英文作文：
+   - 提供寫作輸入區與即時英文單字計數
+   - 按下 [📢 公布範文] 後顯示兩段式高分範文、中譯與全文朗讀
+   - [🔍 逐句解說] 與 [🧭 篇章／寫作邏輯解說] 皆開啟全螢幕視窗
+   ===================================================================== */
+function countEnglishWords(text) {
+  const matches = String(text || '').trim().match(/[A-Za-z]+(?:'[A-Za-z]+)*/g);
+  return matches ? matches.length : 0;
+}
+
+function renderEssaySection() {
+  const container = document.getElementById('questionsContainer');
+  const e = ESSAY_DATA;
+  const savedText = userAnswersMap[e.id] || '';
+  const isRevealed = Boolean(revealedMap[e.id]);
+  const wordCount = countEnglishWords(savedText);
+
+  const modelsHTML = e.models.map((m, idx) => {
+    const p1Words = countEnglishWords(m.para1En);
+    const p2Words = countEnglishWords(m.para2En);
+    const fullText = `${m.para1En} ${m.para2En}`;
+    return `
+      <div class="essay-para-card" style="border-left: 4px solid var(--success-text); margin-bottom:${idx === e.models.length - 1 ? '0' : '1rem'};">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.55rem;">
+          <span style="font-weight:800; font-size:1rem; color:var(--success-text);">🌟 ${m.levelTag}</span>
+          <button class="tts-btn" data-speak="${escapeAttr(fullText)}">🔊 朗讀整篇範文</button>
+        </div>
+
+        <div style="font-size:0.86rem; background:var(--bg-tertiary); padding:0.65rem 0.8rem; border-radius:8px; margin-bottom:0.75rem; line-height:1.6;">
+          ${m.structureNote}
+        </div>
+
+        <div style="margin-bottom:0.85rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.3rem;">
+            <span class="q-badge">第一段：圖A與圖B特色（${p1Words} words）</span>
+            <button class="tts-btn" data-speak="${escapeAttr(m.para1En)}">🔊 朗讀第一段</button>
+          </div>
+          <div style="font-weight:600; margin-bottom:0.45rem; line-height:1.75;">${m.para1En}</div>
+          <div class="sentence-zh-box" style="margin-bottom:0;"><strong>🇹🇼 中譯：</strong>${m.para1Zh}</div>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.3rem;">
+            <span class="q-badge">第二段：理想公園與理由（${p2Words} words）</span>
+            <button class="tts-btn" data-speak="${escapeAttr(m.para2En)}">🔊 朗讀第二段</button>
+          </div>
+          <div style="font-weight:600; margin-bottom:0.45rem; line-height:1.75;">${m.para2En}</div>
+          <div class="sentence-zh-box" style="margin-bottom:0;"><strong>🇹🇼 中譯：</strong>${m.para2Zh}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  container.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; flex-wrap:wrap; gap:0.5rem;">
+      <span style="font-size:0.85rem; color:var(--text-secondary); font-weight:600;">第參部分、非選擇題｜二、英文作文（占 20 分）</span>
+      <button class="reset-section-btn" onclick="resetCurrentSectionAnswers()">🔄 重新作答</button>
+    </div>
+
+    <article class="card">
+      <div class="q-header">
+        <span class="q-badge">${e.title}</span>
+      </div>
+
+      <div class="essay-prompt-box">${e.prompt}</div>
+
+      <div class="essay-para-card" style="margin-bottom:0.75rem; font-size:0.9rem;">
+        ${e.expressionsGuide}
+      </div>
+
+      <div class="essay-para-card" style="margin-bottom:0.9rem; font-size:0.9rem;">
+        ${e.patternsGuide}
+      </div>
+
+      <textarea class="essay-textarea" id="essayTextarea" placeholder="請在此撰寫你的英文作文草稿（至少 120 字，分兩段作答：第一段寫圖A與圖B特色，第二段寫理想公園與理由）...">${escapeAttr(savedText)}</textarea>
+
+      <div class="essay-meta-bar">
+        <span id="essayWordCount">目前英文單字數：<strong>${wordCount}</strong> words（學測規定：至少 120 words）</span>
+        <span>💡 切換分頁或開啟解說視窗時，草稿會自動保留</span>
+      </div>
+
+      <div id="essay-model-box" class="${isRevealed ? '' : 'hidden'}" style="margin-bottom:0.9rem;">
+        ${modelsHTML}
+      </div>
+
+      <div class="analysis-toggles">
+        <button class="reveal-btn ${isRevealed ? 'revealed' : ''}" id="btnRevealEssay" onclick="revealEssayModel()">
+          ${isRevealed ? '✅ 已公布雙程度範文' : '📢 公布雙程度範文'}
+        </button>
+        <button class="toggle-pill" onclick="openEssaySentModal()">🔍 逐句解說（單字＋意群句構）</button>
+        <button class="toggle-pill" onclick="openEssayDiscModal()">🧭 篇章與寫作架構解說</button>
+      </div>
+    </article>
+  `;
+
+  const ta = document.getElementById('essayTextarea');
+  const wcEl = document.getElementById('essayWordCount');
+  ta.addEventListener('input', () => {
+    userAnswersMap[e.id] = ta.value;
+    const cnt = countEnglishWords(ta.value);
+    wcEl.innerHTML = `目前英文單字數：<strong>${cnt}</strong> words（學測規定：至少 120 words）`;
+  });
+}
+
+function revealEssayModel() {
+  revealedMap[ESSAY_DATA.id] = true;
+  const box = document.getElementById('essay-model-box');
+  if (box) box.classList.remove('hidden');
+  const btn = document.getElementById('btnRevealEssay');
+  if (btn) {
+    btn.classList.add('revealed');
+    btn.textContent = '✅ 已公布高分範文';
+  }
+}
+
+function openEssaySentModal() {
+  const e = ESSAY_DATA;
+  const chunksHTML = e.chunks.map(c => `
+    <span class="chunk-seg ${c.type}">
+      <span class="chunk-tag">${c.role}</span>
+      ${c.text}
+    </span>
+  `).join(' / ');
+
+  const m1 = e.models[0];
+  const m2 = e.models[1];
+
+  const bodyHTML = `
+    <div class="sent-breakdown-card" style="margin-bottom:0.85rem;">
+      <div style="font-weight:800; color:var(--accent-primary); margin-bottom:0.4rem;">${m1.levelTag}</div>
+      <div style="font-weight:700; margin-bottom:0.3rem;">${m1.para1En}</div>
+      <div class="sentence-zh-box" style="margin-bottom:0.55rem;">${m1.para1Zh}</div>
+      <div style="font-weight:700; margin-bottom:0.3rem;">${m1.para2En}</div>
+      <div class="sentence-zh-box" style="margin-bottom:0.85rem;">${m1.para2Zh}</div>
+
+      <div style="font-weight:800; color:var(--accent-primary); margin-bottom:0.4rem;">${m2.levelTag}</div>
+      <div style="font-weight:700; margin-bottom:0.3rem;">${m2.para1En}</div>
+      <div class="sentence-zh-box" style="margin-bottom:0.55rem;">${m2.para1Zh}</div>
+      <div style="font-weight:700; margin-bottom:0.3rem;">${m2.para2En}</div>
+      <div class="sentence-zh-box" style="margin-bottom:0;">${m2.para2Zh}</div>
+    </div>
+
+    <div class="panel-section-title">
+      <span>① 意群切分 (Chunking) 與萬用句型</span>
+    </div>
+    <div class="chunk-box">${chunksHTML}</div>
+    <div style="font-size:0.93rem; margin-bottom:1.1rem; line-height:1.65;">${e.grammarNote}</div>
+
+    <div class="panel-section-title">
+      <span>② 寫作加分單字（超過 A2 等級）與搭配詞</span>
+    </div>
+    ${renderVocabCardsHTML(e.vocabIds)}
+  `;
+
+  openModal('英文作文・逐句解說（單字＋意群句構）', bodyHTML);
+}
+
+function openEssayDiscModal() {
+  const e = ESSAY_DATA;
+  const bodyHTML = `
+    <div class="discourse-card" style="border-left: 4px solid var(--accent-primary);">
+      <div class="discourse-role-badge">兩段式鋪陳策略與高分要訣</div>
+      <div style="font-size:0.96rem; line-height:1.7;">${e.discourseNote}</div>
+    </div>
+    ${e.models.map(m => `
+      <div class="essay-para-card">
+        <div style="font-weight:800; color:var(--accent-primary); margin-bottom:0.35rem;">${m.levelTag}</div>
+        <div style="font-size:0.9rem; margin-bottom:0.55rem; line-height:1.6;">${m.structureNote}</div>
+      </div>
+    `).join('')}
+  `;
+
+  openModal('英文作文・篇章與寫作架構解說', bodyHTML);
 }
 
 /* =====================================================================
@@ -3865,6 +4376,16 @@ function resetCurrentSectionAnswers() {
         delete revealedMap[`hq_${q.num}`];
       });
     });
+  } else if (sec.type === 'writing_q') {
+    if (currentSectionId === 'sec11_essay') {
+      delete userAnswersMap[ESSAY_DATA.id];
+      delete revealedMap[ESSAY_DATA.id];
+    } else {
+      TRANSLATION_DATA.filter(t => t.sectionId === currentSectionId).forEach(t => {
+        delete userAnswersMap[t.id];
+        delete revealedMap[t.id];
+      });
+    }
   }
   window.speechSynthesis.cancel();
   resetTtsButtons();
