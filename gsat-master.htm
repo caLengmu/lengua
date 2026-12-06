@@ -560,43 +560,48 @@
   }
 
   /* =====================================================================
-     通用彈出視窗 (Modal Overlay & Dialog) - 避免頁面上下來回滑動
+     全螢幕通用彈出視窗 (Full-Screen Modal) - 涵蓋整個螢幕，畫面利用最大化
+     所有逐句解說、篇章/語境解說、題號 ✍ 作答視窗（含未來擴充大題）皆共用此全螢幕視窗
      ===================================================================== */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    backdrop-filter: blur(2px);
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--bg-secondary);
     z-index: 500;
     display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 0.85rem;
+    flex-direction: column;
+    padding: 0;
   }
   .modal-backdrop.open {
     display: flex;
-    animation: modalFade 0.16s ease-out;
+    animation: modalFade 0.14s ease-out;
   }
   @keyframes modalFade {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   .modal-dialog {
     background: var(--bg-secondary);
     color: var(--text-primary);
-    border: 1px solid var(--border-color);
-    border-radius: 18px;
-    width: min(760px, 100%);
-    max-height: 88vh;
+    border: none;
+    border-radius: 0;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
     display: flex;
     flex-direction: column;
-    box-shadow: var(--shadow-lg);
+    box-shadow: none;
     overflow: hidden;
   }
 
   .modal-header {
-    padding: 0.9rem 1.15rem;
+    padding: 0.85rem 1.15rem;
+    padding-top: max(0.85rem, env(safe-area-inset-top));
     background: var(--bg-tertiary);
     border-bottom: 1px solid var(--border-color);
     display: flex;
@@ -608,18 +613,18 @@
 
   .modal-title {
     font-weight: 800;
-    font-size: 1rem;
+    font-size: 1.02rem;
     color: var(--accent-primary);
   }
 
   .modal-close-btn {
-    width: 2.2rem;
-    height: 2.2rem;
+    width: 2.3rem;
+    height: 2.3rem;
     border-radius: 50%;
-    border: 1px solid var(--border-color);
+    border: 1.5px solid var(--border-color);
     background: var(--bg-secondary);
     color: var(--text-primary);
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     font-weight: 800;
     cursor: pointer;
     display: inline-flex;
@@ -635,9 +640,19 @@
   }
 
   .modal-body {
-    padding: 1.15rem;
+    flex: 1;
+    width: 100%;
+    padding: 1.15rem 1rem 3rem;
+    padding-bottom: max(3rem, env(safe-area-inset-bottom));
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+  }
+
+  /* 電腦大螢幕時，全螢幕視窗內部內容區置中並保持舒適閱讀寬度，同時保留滿版背景與頂部置頂關閉列 */
+  .modal-body-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    width: 100%;
   }
 
   .panel-section-title {
@@ -733,6 +748,135 @@
   .cefr-tag { font-size: 0.72rem; font-weight: 700; padding: 0.1rem 0.4rem; border-radius: 4px; background: var(--warning-bg); color: var(--warning-text); }
   .collocation-box { font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.3rem; padding-left: 0.5rem; border-left: 2px solid var(--accent-primary); }
 
+  /* 升級版 SRS 閃卡與主動提取 (Active Recall) 樣式 */
+  .srs-section-filter {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 0.95rem 1.05rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .srs-sec-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+  }
+  .srs-sec-check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.68rem;
+    border-radius: 9px;
+    border: 1.5px solid var(--border-color);
+    background: var(--bg-primary);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.15s;
+  }
+  .srs-sec-check-label.checked {
+    background: var(--accent-soft);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    font-weight: 700;
+  }
+  .srs-sec-check-label.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .srs-sec-check-label input[type="checkbox"] {
+    accent-color: var(--accent-primary);
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
+  }
+
+  .srs-dashboard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .srs-mode-switch {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .srs-pill-btn {
+    padding: 0.35rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .srs-pill-btn.active {
+    background: var(--accent-primary);
+    color: #fff;
+    border-color: var(--accent-primary);
+  }
+  .srs-recall-prompt {
+    background: var(--bg-tertiary);
+    border-radius: 12px;
+    padding: 1.1rem;
+    margin: 0.85rem 0;
+    text-align: left;
+  }
+  .srs-choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.55rem;
+    margin-top: 0.85rem;
+  }
+  @media (max-width: 600px) { .srs-choice-grid { grid-template-columns: 1fr; } }
+  .srs-choice-btn {
+    padding: 0.68rem 0.85rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .srs-choice-btn:hover { border-color: var(--accent-primary); }
+  .srs-choice-btn.correct { background: var(--success-bg); border-color: var(--success-text); color: var(--success-text); }
+  .srs-choice-btn.wrong { background: var(--danger-bg); border-color: var(--danger-text); color: var(--danger-text); }
+  .srs-spell-input {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-top: 0.65rem;
+  }
+  .srs-spell-input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+  }
+  .srs-schedule-info {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.65rem;
+  }
+
   /* SRS Flashcard Mode */
   .srs-card { text-align: center; padding: 1.75rem 1.25rem; }
   .srs-word { font-size: 1.9rem; font-weight: 800; color: var(--accent-primary); margin-bottom: 0.25rem; }
@@ -771,6 +915,10 @@
 
   <!-- Settings Popover -->
   <div class="settings-popover" id="settingsPopover">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; padding-bottom:0.55rem; border-bottom:1px solid var(--border-color);">
+      <span style="font-weight:800; font-size:0.95rem; color:var(--accent-primary);">⚙️ 閱讀與語音設定</span>
+      <button class="modal-close-btn" id="btnCloseSettings" style="width:1.9rem; height:1.9rem; font-size:0.95rem;" aria-label="關閉設定">✕</button>
+    </div>
     <div class="setting-group">
       <div class="setting-label"><span>字體大小（手機已自動最佳化放大）</span></div>
       <div class="segmented-control" id="fontSelector">
@@ -2091,7 +2239,7 @@ function openModal(title, bodyHTML) {
   const modal = document.getElementById('globalModal');
   const bodyEl = document.getElementById('globalModalBody');
   document.getElementById('globalModalTitle').textContent = title;
-  bodyEl.innerHTML = bodyHTML;
+  bodyEl.innerHTML = `<div class="modal-body-inner">${bodyHTML}</div>`;
   bodyEl.scrollTop = 0;
   modal.classList.add('open');
   document.body.style.overflow = 'hidden'; // 鎖定背景捲動
@@ -2206,6 +2354,10 @@ function initSettings() {
   document.getElementById('btnSettings').addEventListener('click', (e) => {
     e.stopPropagation();
     popover.classList.toggle('open');
+  });
+  document.getElementById('btnCloseSettings').addEventListener('click', (e) => {
+    e.stopPropagation();
+    popover.classList.remove('open');
   });
   document.addEventListener('click', (e) => {
     if (!popover.contains(e.target) && e.target.id !== 'btnSettings') {
@@ -2737,7 +2889,7 @@ function openPassageQuizModal(pid, qnum) {
         if (!passage.isBankedCloze) {
           userAnswersMap[`p_${q.num}`] = chosen;
           syncPassageSlotsAndBank(passage);
-          bodyEl.innerHTML = renderQuizBody(chosen);
+          bodyEl.innerHTML = `<div class="modal-body-inner">${renderQuizBody(chosen)}</div>`;
           bindModalOptions();
         }
       });
@@ -2799,99 +2951,364 @@ function openPassageDiscModal(pid) {
 }
 
 /* =====================================================================
-   SRS 間隔重複閃卡模式 (只抽取「已勾選」且「已到期」的單字)
+   SRS 間隔重複閃卡模式（真正持久化於 IndexedDB + 大題勾選篩選 + 純主動提取）
+   題型自動輪替：
+   1. 'context_cloze' : 語境挖空＋聽音線索（純主動回想，無選項干擾，按揭曉後核對）
+   2. 'audio_recall'  : 盲聽音形義提取（只播美式發音與音節數提示，先提取再翻牌）
+   3. 'zh_to_en'      : 中譯與搭配詞提示 → 主動拼寫／提取英文
    ===================================================================== */
 let srsQueue = [];
+let srsDrillType = 'mixed'; // 'mixed' | 'context_cloze' | 'audio_recall' | 'zh_to_en'
+let currentCardMode = 'context_cloze';
+let srsDueCheckTimer = null;
+
+// 學習者勾選要納入 SRS 測驗的大題集合（預設全部 unchecked）
+let srsSelectedSections = new Set();
 
 function getDueVocabs() {
   const now = Date.now();
-  return VOCAB_SEED.filter(v => {
-    const st = vocabStateMap[v.id];
-    return st && st.checked && st.nextReview <= now;
-  });
+  return VOCAB_SEED
+    .filter(v => {
+      const st = vocabStateMap[v.id];
+      return st && st.checked && srsSelectedSections.has(v.sectionId) && (st.nextReview || 0) <= now;
+    })
+    .sort((a, b) => (vocabStateMap[a.id].nextReview || 0) - (vocabStateMap[b.id].nextReview || 0));
+}
+
+function getUpcomingVocabs() {
+  const now = Date.now();
+  return VOCAB_SEED
+    .filter(v => {
+      const st = vocabStateMap[v.id];
+      return st && st.checked && srsSelectedSections.has(v.sectionId) && (st.nextReview || 0) > now;
+    })
+    .sort((a, b) => (vocabStateMap[a.id].nextReview || 0) - (vocabStateMap[b.id].nextReview || 0));
+}
+
+function formatRemainingTime(targetTs) {
+  const diffMs = targetTs - Date.now();
+  if (diffMs <= 0) return '已到期（現在）';
+  const mins = Math.ceil(diffMs / 60000);
+  if (mins < 60) return `約 ${mins} 分鐘後到期`;
+  const hours = Math.round(mins / 60);
+  if (hours < 24) return `約 ${hours} 小時後到期`;
+  const days = Math.round(hours / 24);
+  return `約 ${days} 天後到期`;
 }
 
 function updateDueBadge() {
-  document.getElementById('dueCountBadge').textContent = getDueVocabs().length;
+  const dueCount = getDueVocabs().length;
+  const badge = document.getElementById('dueCountBadge');
+  if (badge) badge.textContent = dueCount;
+}
+
+// 每 15 秒檢查一次是否有「10 分鐘後再測」的單字剛好到期，自動更新徽章與畫面
+function startSrsDueWatcher() {
+  if (srsDueCheckTimer) clearInterval(srsDueCheckTimer);
+  srsDueCheckTimer = setInterval(() => {
+    const prevCount = parseInt(document.getElementById('dueCountBadge')?.textContent || '0', 10);
+    const nowCount = getDueVocabs().length;
+    updateDueBadge();
+    const srsSection = document.getElementById('viewSrs');
+    if (srsSection && !srsSection.classList.contains('hidden') && prevCount === 0 && nowCount > 0) {
+      renderSrsView();
+    }
+  }, 15000);
+}
+
+function buildClozeContext(v) {
+  if (v.contextBlank) return v.contextBlank;
+  const base = v.word.split(' ')[0];
+  const stem = base.length > 4 ? base.slice(0, -1) : base;
+  const regex = new RegExp(`\\b${stem}[a-zA-Z]*\\b`, 'i');
+  if (regex.test(v.context)) {
+    return v.context.replace(regex, '_______');
+  }
+  return v.context;
+}
+
+function pickCardModeForVocab(v) {
+  if (srsDrillType !== 'mixed') return srsDrillType;
+  const st = vocabStateMap[v.id] || { srsLevel: 0 };
+  if (st.srsLevel === 0) return 'context_cloze'; // 新字：語境挖空＋聽力線索純回想
+  if (st.srsLevel === 1) return 'audio_recall';  // 生疏／第1階段：盲聽音形義提取
+  return Math.random() < 0.5 ? 'zh_to_en' : 'context_cloze';
+}
+
+function toggleSrsSection(secId, isChecked) {
+  if (isChecked) {
+    srsSelectedSections.add(secId);
+  } else {
+    srsSelectedSections.delete(secId);
+  }
+  updateDueBadge();
+  renderSrsView();
+}
+
+function selectAllSrsSections() {
+  SECTIONS_META.forEach(sec => {
+    const hasWords = VOCAB_SEED.some(v => v.sectionId === sec.id);
+    if (hasWords) srsSelectedSections.add(sec.id);
+  });
+  updateDueBadge();
+  renderSrsView();
+}
+
+function deselectAllSrsSections() {
+  srsSelectedSections.clear();
+  updateDueBadge();
+  renderSrsView();
 }
 
 function renderSrsView() {
   srsQueue = getDueVocabs();
+  const upcoming = getUpcomingVocabs();
   const container = document.getElementById('srsContainer');
 
-  if (srsQueue.length === 0) {
-    container.innerHTML = `
+  // 1. 大題勾選篩選卡片（預設全部 unchecked，附全選／全不選）
+  const sectionFilterHTML = `
+    <div class="srs-section-filter">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <div>
+          <strong style="font-size:0.92rem; color:var(--accent-primary);">🎯 第一步：勾選要納入測驗的大題範圍</strong>
+          <div style="font-size:0.78rem; color:var(--text-secondary);">可依複習進度自由勾選（僅測驗「單字庫」中維持勾選的單字）</div>
+        </div>
+        <div style="display:flex; gap:0.4rem;">
+          <button class="srs-pill-btn" onclick="selectAllSrsSections()">☑️ 全選</button>
+          <button class="srs-pill-btn" onclick="deselectAllSrsSections()">⬜ 全不選</button>
+        </div>
+      </div>
+      <div class="srs-sec-grid">
+        ${SECTIONS_META.map(sec => {
+          const wordsInSec = VOCAB_SEED.filter(v => v.sectionId === sec.id && vocabStateMap[v.id]?.checked);
+          const totalInSec = VOCAB_SEED.filter(v => v.sectionId === sec.id).length;
+          const isAvailable = totalInSec > 0;
+          const isChecked = srsSelectedSections.has(sec.id);
+          return `
+            <label class="srs-sec-check-label ${isChecked ? 'checked' : ''} ${!isAvailable ? 'disabled' : ''}">
+              <input type="checkbox"
+                     ${isChecked ? 'checked' : ''}
+                     ${!isAvailable ? 'disabled' : ''}
+                     onchange="toggleSrsSection('${sec.id}', this.checked)">
+              <span>${sec.title}</span>
+              <small style="opacity:0.75;">(${isAvailable ? `${wordsInSec.length}字` : '未開放'})</small>
+            </label>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+
+  // 若尚未勾選任何大題（預設狀態）
+  if (srsSelectedSections.size === 0) {
+    container.innerHTML = sectionFilterHTML + `
       <div class="card srs-card">
-        <div style="font-size:2.5rem; margin-bottom:0.5rem;">🎉</div>
-        <h3>太棒了！目前勾選的待複習單字已全部完成</h3>
-        <p style="color:var(--text-secondary); margin:0.75rem 0 1.25rem;">
-          系統已根據你的記憶曲線排好下次複習時間。你也可以到「11大題單字庫」勾選更多單字來挑戰！
+        <div style="font-size:2.3rem; margin-bottom:0.45rem;">☝️</div>
+        <h3>請先在上方勾選要測驗的大題</h3>
+        <p style="color:var(--text-secondary); margin:0.6rem 0 1.1rem; font-size:0.92rem;">
+          勾選一個或多個大題（或直接點選「☑️ 全選」），系統就會載入該範圍內已到期的單字開始主動提取練習。
         </p>
-        <button class="icon-btn" onclick="forceReviewAllChecked()">立即再複習一輪已勾選單字</button>
+        <button class="icon-btn" style="background:var(--accent-primary); color:#fff;" onclick="selectAllSrsSections()">☑️ 一鍵全選目前已開放大題</button>
+      </div>
+    `;
+    return;
+  }
+
+  // 2. 排程與題型切換儀表板
+  const dashboardHTML = `
+    <div class="srs-dashboard">
+      <div style="font-size:0.84rem;">
+        <strong>📊 已選大題排程：</strong>
+        <span style="color:var(--accent-primary); font-weight:800;">立即到期 ${srsQueue.length} 字</span>
+        ／ <span style="color:var(--text-secondary);">排程冷卻中 ${upcoming.length} 字</span>
+      </div>
+      <div class="srs-mode-switch">
+        <button class="srs-pill-btn ${srsDrillType === 'mixed' ? 'active' : ''}" onclick="setSrsDrillType('mixed')">🎲 智能輪替</button>
+        <button class="srs-pill-btn ${srsDrillType === 'context_cloze' ? 'active' : ''}" onclick="setSrsDrillType('context_cloze')">🧩 語境填空</button>
+        <button class="srs-pill-btn ${srsDrillType === 'audio_recall' ? 'active' : ''}" onclick="setSrsDrillType('audio_recall')">🎧 盲聽提取</button>
+        <button class="srs-pill-btn ${srsDrillType === 'zh_to_en' ? 'active' : ''}" onclick="setSrsDrillType('zh_to_en')">✍️ 中翻英拼寫</button>
+      </div>
+    </div>
+  `;
+
+  if (srsQueue.length === 0) {
+    const nextUp = upcoming[0];
+    const nextHint = nextUp
+      ? `下一批單字「<strong>${nextUp.word}</strong>」將於 <strong>${formatRemainingTime(vocabStateMap[nextUp.id].nextReview)}</strong> 跳出提醒。`
+      : '所選大題目前沒有排程冷卻中的單字（請確認「單字庫」中是否有勾選要練習的單字）。';
+
+    container.innerHTML = sectionFilterHTML + dashboardHTML + `
+      <div class="card srs-card">
+        <div style="font-size:2.4rem; margin-bottom:0.4rem;">⏳</div>
+        <h3>所選大題「已到期」的單字已全部完成！</h3>
+        <p style="color:var(--text-secondary); margin:0.65rem 0 1.1rem; font-size:0.92rem;">
+          間隔重複系統已將各單字的下次複習時間寫入本機資料庫（IndexedDB）。<br>${nextHint}
+        </p>
+        ${upcoming.length > 0 ? `
+          <div style="text-align:left; background:var(--bg-tertiary); padding:0.85rem; border-radius:12px; margin-bottom:1.1rem; font-size:0.85rem;">
+            <div style="font-weight:800; color:var(--accent-primary); margin-bottom:0.4rem;">📅 已選範圍即將到期排程（前 5 筆）：</div>
+            ${upcoming.slice(0, 5).map(u => `
+              <div style="display:flex; justify-content:space-between; padding:0.2rem 0; border-bottom:1px dashed var(--border-color);">
+                <span><strong>${u.word}</strong> <small style="color:var(--text-muted);">(Lv.${vocabStateMap[u.id].srsLevel})</small></span>
+                <span style="color:var(--text-secondary);">${formatRemainingTime(vocabStateMap[u.id].nextReview)}</span>
+              </div>
+            `).join('')}
+          </div>
+          <button class="icon-btn" onclick="forceReviewNextBatch()">⏩ 提前把已選範圍冷卻中的單字設為「立即到期」</button>
+        ` : ''}
       </div>
     `;
     return;
   }
 
   const current = srsQueue[0];
+  const st = vocabStateMap[current.id] || { srsLevel: 0, intervalDays: 0 };
   const secObj = SECTIONS_META.find(s => s.id === current.sectionId);
+  currentCardMode = pickCardModeForVocab(current);
 
-  container.innerHTML = `
+  // 依據不同 Active Recall 模式建構純回想題目區
+  let promptAreaHTML = '';
+  if (currentCardMode === 'context_cloze') {
+    const syllableCount = current.syllables.split(/[-\s]+/).length;
+    promptAreaHTML = `
+      <div class="srs-recall-prompt">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.5rem;">
+          <span style="font-size:0.8rem; font-weight:800; color:var(--accent-primary);">🧩 主動提取模式 1：語境填空＋聽力線索（純回想）</span>
+          <button class="tts-btn" data-speak="${escapeAttr(current.context)}">🔊 播放完整例句線索</button>
+        </div>
+        <div style="font-size:1.08rem; font-weight:600; line-height:1.75; margin-bottom:0.55rem;">${buildClozeContext(current)}</div>
+        <div style="font-size:0.82rem; color:var(--text-secondary);">
+          💡 提示：詞性 <strong>${current.pos}</strong>（共 <strong>${syllableCount}</strong> 個音節）。可先點擊右上角聽完整例句發音，在腦中主動回想空格的單字拼法與中文意思，再按下方核對答案。
+        </div>
+      </div>
+    `;
+  } else if (currentCardMode === 'audio_recall') {
+    const syllableCount = current.syllables.split(/[-\s]+/).length;
+    promptAreaHTML = `
+      <div class="srs-recall-prompt" style="text-align:center;">
+        <div style="font-size:0.8rem; font-weight:800; color:var(--accent-primary); margin-bottom:0.5rem;">🎧 主動提取模式 2：盲聽音形義提取</div>
+        <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:0.75rem;">
+          先點擊播放發音，在腦中主動拼出單字並回想中文意思與搭配詞（共 <strong>${syllableCount}</strong> 個音節，詞性 <strong>${current.pos}</strong>）：
+        </p>
+        <div style="display:flex; justify-content:center; gap:0.5rem;">
+          <button class="tts-btn" id="srsAutoAudioBtn" data-speak="${escapeAttr(current.word)}">🔊 播放單字發音</button>
+          <button class="tts-btn" data-speak="${escapeAttr(current.context)}">🔊 聽語境句</button>
+        </div>
+      </div>
+    `;
+  } else {
+    // zh_to_en: 中文釋義與搭配詞挖空提示 → 主動輸入拼寫
+    const maskedColloc = current.collocations[0]
+      ? current.collocations[0].replace(new RegExp(current.word.split(' ')[0], 'ig'), '______')
+      : '';
+    promptAreaHTML = `
+      <div class="srs-recall-prompt">
+        <div style="font-size:0.8rem; font-weight:800; color:var(--accent-primary); margin-bottom:0.4rem;">✍️ 主動提取模式 3：中譯與語塊拼寫提取</div>
+        <div style="font-size:1.12rem; font-weight:800; margin-bottom:0.35rem;">${current.zh} <span style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">(${current.pos})</span></div>
+        ${maskedColloc ? `<div style="font-size:0.88rem; color:var(--text-secondary);">常用語塊提示：<code>${maskedColloc}</code></div>` : ''}
+        <input type="text" class="srs-spell-input" id="srsSpellInput" placeholder="請輸入英文單字（或直接按下方揭曉核對）..." autocomplete="off" autocapitalize="none" spellcheck="false">
+        <div id="srsSpellFeedback" style="font-size:0.86rem; margin-top:0.4rem; font-weight:700;"></div>
+      </div>
+    `;
+  }
+
+  container.innerHTML = sectionFilterHTML + dashboardHTML + `
     <div class="card srs-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.4rem;">
-        <span class="q-badge">剩餘待複習：${srsQueue.length} 字</span>
-        <span style="font-size:0.78rem; color:var(--text-muted);">${secObj ? secObj.title : ''}</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem; flex-wrap:wrap; gap:0.4rem;">
+        <span class="q-badge">待複習佇列：第 1 / ${srsQueue.length} 字</span>
+        <span style="font-size:0.78rem; color:var(--text-muted);">${secObj ? secObj.title : ''} • 記憶階段 Lv.${st.srsLevel}</span>
         <span class="cefr-tag">${current.cefr}</span>
       </div>
 
-      <div class="srs-word">${current.word}</div>
-      <div class="srs-syllable">${current.syllables} &nbsp;•&nbsp; ${current.pos}</div>
+      ${promptAreaHTML}
 
-      <div style="display:flex; justify-content:center; gap:0.5rem; margin-bottom:0.75rem;">
-        <button class="tts-btn" data-speak="${escapeAttr(current.word)}">🔊 聽單字發音</button>
-        <button class="tts-btn" data-speak="${escapeAttr(current.context)}">🔊 聽語境例句</button>
-      </div>
-
-      <div class="srs-context">
-        <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.25rem;">語境記憶（先試著回想搭配詞與字義）：</div>
-        <div>${current.context}</div>
-      </div>
-
+      <!-- 揭曉完整單字卡片（音節、發音、中譯、搭配詞、完整例句） -->
       <div id="srsAnswerBox" class="hidden" style="text-align:left; background:var(--accent-soft); padding:1rem; border-radius:12px; margin-top:0.75rem;">
-        <div style="font-weight:800; font-size:1.1rem; color:var(--accent-primary); margin-bottom:0.35rem;">${current.zh}</div>
-        <div style="font-size:0.9rem;"><strong>核心搭配詞：</strong>${current.collocations.join(' ／ ')}</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.35rem;">
+          <div>
+            <span style="font-weight:800; font-size:1.35rem; color:var(--accent-primary);">${current.word}</span>
+            <span class="syllables">${current.syllables}</span>
+            <span style="font-size:0.88rem; color:var(--text-secondary);">(${current.pos})</span>
+          </div>
+          <button class="tts-btn" data-speak="${escapeAttr(current.word)}">🔊 朗讀單字</button>
+        </div>
+        <div style="font-weight:700; font-size:1.05rem; margin-bottom:0.4rem;">${current.zh}</div>
+        <div style="font-size:0.9rem; margin-bottom:0.5rem;"><strong>核心搭配詞：</strong>${current.collocations.join(' ／ ')}</div>
+        <div style="font-size:0.9rem; background:var(--bg-secondary); padding:0.6rem 0.75rem; border-radius:8px; display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+          <span><em>Ex:</em> ${current.context}</span>
+          <button class="tts-btn" data-speak="${escapeAttr(current.context)}">🔊 例句</button>
+        </div>
       </div>
 
-      <div id="srsRevealWrap" style="margin-top:1.25rem;">
+      <div id="srsRevealWrap" style="margin-top:1rem;">
         <button class="icon-btn" style="width:100%; justify-content:center; padding:0.8rem; background:var(--accent-primary); color:#fff;" id="btnRevealSrs">
-          👁️ 顯示中文釋義與搭配詞
+          👁️ 核對完整單字、搭配詞與發音
         </button>
       </div>
 
+      <!-- 依據記憶提取難度排程，寫入 IndexedDB -->
       <div id="srsRateWrap" class="srs-ratings hidden">
         <button class="srs-rate-btn rate-hard" onclick="handleSrsRate('${current.id}', 'hard')">
-          😵 還很生疏<br><small>10 分鐘後再測</small>
+          😵 忘了／答錯<br><small>10 分鐘後再測</small>
         </button>
         <button class="srs-rate-btn rate-good" onclick="handleSrsRate('${current.id}', 'good')">
-          🤔 有點印象<br><small>1 天後複習</small>
+          🤔 想了一下才對<br><small>${st.srsLevel >= 2 ? Math.max(2, st.intervalDays + 1) : 1} 天後複習</small>
         </button>
         <button class="srs-rate-btn rate-easy" onclick="handleSrsRate('${current.id}', 'easy')">
-          ⚡ 秒懂反射<br><small>3 天後複習</small>
+          ⚡ 秒答超熟練<br><small>${Math.max(3, (st.intervalDays || 1) * 2)} 天後複習</small>
         </button>
+      </div>
+
+      <div class="srs-schedule-info">
+        💾 每次評分後將自動寫入本機 IndexedDB，並依照間隔週期自動排程跳出複習
       </div>
     </div>
   `;
 
-  document.getElementById('btnRevealSrs').addEventListener('click', () => {
+  const revealAnswer = (autoSpeakWord = true) => {
     document.getElementById('srsAnswerBox').classList.remove('hidden');
     document.getElementById('srsRevealWrap').classList.add('hidden');
     document.getElementById('srsRateWrap').classList.remove('hidden');
-    speakText(current.context);
+    if (autoSpeakWord) speakText(current.word);
+  };
+
+  // 綁定模式 3：拼寫輸入框按 Enter 核對
+  const spellInput = document.getElementById('srsSpellInput');
+  if (spellInput) {
+    spellInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('btnRevealSrs').click();
+      }
+    });
+  }
+
+  document.getElementById('btnRevealSrs').addEventListener('click', () => {
+    if (spellInput) {
+      const typed = spellInput.value.trim().toLowerCase();
+      const target = current.word.trim().toLowerCase();
+      const fb = document.getElementById('srsSpellFeedback');
+      if (typed) {
+        if (typed === target) {
+          fb.style.color = 'var(--success-text)';
+          fb.textContent = `✅ 拼寫完全正確！(${current.word})`;
+        } else {
+          fb.style.color = 'var(--danger-text)';
+          fb.textContent = `❌ 你的拼寫：「${spellInput.value.trim()}」 → 正確為「${current.word}」`;
+        }
+      }
+    }
+    revealAnswer(true);
   });
 }
 
+function setSrsDrillType(type) {
+  srsDrillType = type;
+  renderSrsView();
+}
+
 async function handleSrsRate(vocabId, rating) {
-  const st = vocabStateMap[vocabId];
+  const st = vocabStateMap[vocabId] || { srsLevel: 0, intervalDays: 0 };
   const now = Date.now();
   let nextReview = now;
   let newLevel = st.srsLevel;
@@ -2900,13 +3317,13 @@ async function handleSrsRate(vocabId, rating) {
   if (rating === 'hard') {
     newLevel = 1;
     intervalDays = 0;
-    nextReview = now + 10 * 60 * 1000;
+    nextReview = now + 10 * 60 * 1000; // 10 分鐘後到期
   } else if (rating === 'good') {
-    newLevel = Math.max(2, st.srsLevel + 1);
-    intervalDays = 1;
-    nextReview = now + 24 * 60 * 60 * 1000;
+    newLevel = st.srsLevel + 1;
+    intervalDays = st.srsLevel >= 2 ? Math.max(2, st.intervalDays + 1) : 1;
+    nextReview = now + intervalDays * 24 * 60 * 60 * 1000;
   } else if (rating === 'easy') {
-    newLevel = Math.max(3, st.srsLevel + 2);
+    newLevel = st.srsLevel + 2;
     intervalDays = Math.max(3, (st.intervalDays || 1) * 2);
     nextReview = now + intervalDays * 24 * 60 * 60 * 1000;
   }
@@ -2915,12 +3332,11 @@ async function handleSrsRate(vocabId, rating) {
   renderSrsView();
 }
 
-async function forceReviewAllChecked() {
+async function forceReviewNextBatch() {
   const now = Date.now();
-  for (const v of VOCAB_SEED) {
-    if (vocabStateMap[v.id]?.checked) {
-      await updateVocabState(v.id, { nextReview: now - 1000 });
-    }
+  const upcoming = getUpcomingVocabs();
+  for (const v of upcoming) {
+    await updateVocabState(v.id, { nextReview: now - 1000 });
   }
   renderSrsView();
 }
@@ -2941,9 +3357,9 @@ function renderVocabBank() {
       const st = vocabStateMap[v.id];
       let statusLabel = '尚未複習';
       let statusClass = 'status-new';
-      if (st.srsLevel === 1) { statusLabel = '需加強 (10分後)'; statusClass = 'status-learning'; }
-      else if (st.srsLevel === 2) { statusLabel = '記憶中 (1天週期)'; statusClass = 'status-learning'; }
-      else if (st.srsLevel >= 3) { statusLabel = `已穩固 (${st.intervalDays}天週期)`; statusClass = 'status-mastered'; }
+      if (st.srsLevel === 1) { statusLabel = `需加強 (${formatRemainingTime(st.nextReview)})`; statusClass = 'status-learning'; }
+      else if (st.srsLevel === 2) { statusLabel = `記憶中 (${formatRemainingTime(st.nextReview)})`; statusClass = 'status-learning'; }
+      else if (st.srsLevel >= 3) { statusLabel = `已穩固 (${formatRemainingTime(st.nextReview)})`; statusClass = 'status-mastered'; }
 
       return `
         <div class="bank-row" style="opacity: ${st.checked ? '1' : '0.55'};">
@@ -3028,6 +3444,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   renderSectionNav();
   renderMainContent();
   updateDueBadge();
+  startSrsDueWatcher();
   initModeTabs();
 });
 </script>
