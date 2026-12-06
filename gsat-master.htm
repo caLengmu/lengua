@@ -1091,7 +1091,7 @@ const SECTIONS_META = [
   { id: 'sec04_banked',    order: 4,  title: '(4) 文意選填',   type: 'passage_q', ready: true },
   { id: 'sec05_discourse', order: 5,  title: '(5) 篇章結構',   type: 'passage_q', ready: true },
   { id: 'sec06_reading1',  order: 6,  title: '(6) 閱讀測驗一', type: 'passage_q', ready: true },
-  { id: 'sec07_reading2',  order: 7,  title: '(7) 閱讀測驗二', type: 'passage_q', ready: false },
+  { id: 'sec07_reading2',  order: 7,  title: '(7) 閱讀測驗二', type: 'passage_q', ready: true },
   { id: 'sec08_reading3',  order: 8,  title: '(8) 閱讀測驗三', type: 'passage_q', ready: false },
   { id: 'sec09_hybrid',    order: 9,  title: '(9) 混合題',     type: 'passage_q', ready: false },
   { id: 'sec10_trans',     order: 10, title: '(10) 中譯英',    type: 'writing_q', ready: false },
@@ -1235,7 +1235,26 @@ const VOCAB_SEED = [
   { id: 'vr1_18', sectionId: 'sec06_reading1', qNum: 37, word: 'beadwork', syllables: 'bead-work', pos: 'n.', cefr: 'C1', zh: '珠飾工藝品、串珠細工', collocations: ['detailed beadwork and color patterns (精細的珠飾與色彩圖案)'], context: "Beadwork is an important part of Maasai culture and is famous for its complexity." },
   { id: 'vr1_19', sectionId: 'sec06_reading1', qNum: 37, word: 'complexity', syllables: 'com-plex-i-ty', pos: 'n.', cefr: 'B2', zh: '複雜性、精巧繁複', collocations: ['famous for its complexity (以其精巧繁複聞名)'], context: "Beaded jewelry is made by women and is famous for its complexity." },
   { id: 'vr1_20', sectionId: 'sec06_reading1', qNum: 37, word: 'ivory', syllables: 'i-vo-ry', pos: 'n.', cefr: 'B2', zh: '象牙；象牙色', collocations: ['clay, shells, and ivory (黏土、貝殼與象牙)'], context: "Natural materials such as clay, shells, and ivory were used before the 19th century." },
-  { id: 'vr1_21', sectionId: 'sec06_reading1', qNum: 37, word: 'unity', syllables: 'u-ni-ty', pos: 'n.', cefr: 'B2', zh: '團結、統一', collocations: ['the symbol of unity and bravery (團結與勇敢的象徵)'], context: "Red, the most favored color among the Maasai, is the symbol of unity and bravery." }
+  { id: 'vr1_21', sectionId: 'sec06_reading1', qNum: 37, word: 'unity', syllables: 'u-ni-ty', pos: 'n.', cefr: 'B2', zh: '團結、統一', collocations: ['the symbol of unity and bravery (團結與勇敢的象徵)'], context: "Red, the most favored color among the Maasai, is the symbol of unity and bravery." },
+
+  // -------------------- (7) 閱讀測驗二：工地安全帽 Hard Hat 的演進 (第 39~42 題) --------------------
+  { id: 'vr2_01', sectionId: 'sec07_reading2', qNum: 39, word: 'helmet', syllables: 'hel-met', pos: 'n.', cefr: 'B1', zh: '頭盔、安全帽', collocations: ['wear a helmet at worksites (在工地戴安全帽)', 'metal helmet (金屬頭盔)'], context: "A hard hat is a helmet used mostly at worksites to protect the head from falling objects." },
+  { id: 'vr2_02', sectionId: 'sec07_reading2', qNum: 42, word: 'headgear', syllables: 'head-gear', pos: 'n.', cefr: 'C1', zh: '頭飾、頭部護具（帽子／頭盔總稱）', collocations: ['protective headgear (頭部防護具)'], context: "Since its introduction in the early 20th century, the headgear has saved countless lives." },
+  { id: 'vr2_03', sectionId: 'sec07_reading2', qNum: 39, word: 'countless', syllables: 'count-less', pos: 'adj.', cefr: 'B2', zh: '無數的、數不盡的', collocations: ['save countless lives (拯救無數性命)'], context: "The safety invention has saved countless lives on construction sites." },
+  { id: 'vr2_04', sectionId: 'sec07_reading2', qNum: 40, word: 'smear', syllables: 'smear', pos: 'v./n.', cefr: 'C1', zh: '塗抹、抹上；汙跡', collocations: ['smear A with B (在 A 上塗抹 B)'], context: "Before the war, workers used to smear their hats with coal tar for protection." },
+  { id: 'vr2_05', sectionId: 'sec07_reading2', qNum: 41, word: 'affordable', syllables: 'af-ford-a-ble', pos: 'adj.', cefr: 'B2', zh: '負擔得起的、價格實惠的', collocations: ['affordable for every worker (每位工人都負擔得起)'], context: "Bullard decided to produce a head protection device that was affordable for every worker." },
+  { id: 'vr2_06', sectionId: 'sec07_reading2', qNum: 40, word: 'canvas', syllables: 'can-vas', pos: 'n.', cefr: 'B2', zh: '帆布；畫布', collocations: ['steamed canvas and leather (蒸氣處理過的帆布與皮革)'], context: "The Hard Boiled Hat was born, using steamed canvas and leather covered with black paint." },
+  { id: 'vr2_07', sectionId: 'sec07_reading2', qNum: 39, word: 'suspension', syllables: 'sus-pen-sion', pos: 'n.', cefr: 'C1', zh: '懸吊系統、減震內襯；暫停', collocations: ['suspension system (懸吊減震系統)'], context: "The helmet featured an internal suspension system to reduce impact." },
+  { id: 'vr2_08', sectionId: 'sec07_reading2', qNum: 39, word: 'mandatory', syllables: 'man-da-to-ry', pos: 'adj.', cefr: 'B2', zh: '強制的、法定的、必須的', collocations: ['make sth mandatory at + 地點 (規定在某處必須使用…)'], context: "The headgear was later made mandatory at construction sites in major projects." },
+  { id: 'vr2_09', sectionId: 'sec07_reading2', qNum: 40, word: 'considerably', syllables: 'con-sid-er-a-bly', pos: 'adv.', cefr: 'B2', zh: '相當大地、顯著地', collocations: ['advance considerably (大幅進步)'], context: "Over the past century, hard hats have advanced considerably in design and materials." },
+  { id: 'vr2_10', sectionId: 'sec07_reading2', qNum: 40, word: 'fiberglass', syllables: 'fi-ber-glass', pos: 'n.', cefr: 'C1', zh: '玻璃纖維', collocations: ['evolve from canvas to fiberglass (從帆布演進到玻璃纖維)'], context: "Materials evolved from canvas and leather to aluminum, fiberglass, and thermoplastic." },
+  { id: 'vr2_11', sectionId: 'sec07_reading2', qNum: 42, word: 'accessory', syllables: 'ac-ces-so-ry', pos: 'n.', cefr: 'B2', zh: '配件、附件', collocations: ['accessories added to hard hats (加裝在安全帽上的配件)'], context: "New models have been introduced and accessories added to meet workers' needs." },
+  { id: 'vr2_12', sectionId: 'sec07_reading2', qNum: 40, word: 'ventilated', syllables: 'ven-ti-lat-ed', pos: 'adj.', cefr: 'C1', zh: '通風良好的、透氣的', collocations: ['a ventilated hard hat (透氣通風安全帽)'], context: "A ventilated hard hat was developed to keep wearers cooler in hot weather." },
+  { id: 'vr2_13', sectionId: 'sec07_reading2', qNum: 40, word: 'hazard', syllables: 'haz-ard', pos: 'n.', cefr: 'B2', zh: '危險、危害、隱患', collocations: ['hazards lurking above (潛伏在頭頂上方的危險)'], context: "See-through face shields were attached to better see the hazards lurking above." },
+  { id: 'vr2_14', sectionId: 'sec07_reading2', qNum: 40, word: 'lurk', syllables: 'lurk', pos: 'v.', cefr: 'C1', zh: '潛伏、埋伏、隱藏', collocations: ['lurk above / in the dark (潛伏在上方／暗處)'], context: "Workers need to watch out for falling hazards lurking above." },
+  { id: 'vr2_15', sectionId: 'sec07_reading2', qNum: 41, word: 'contractor', syllables: 'con-trac-tor', pos: 'n.', cefr: 'B2', zh: '承包商、包商', collocations: ['general laborers and contractors (一般勞工與承包商)'], context: "Yellow hard hats are used for general laborers and contractors on site." },
+  { id: 'vr2_16', sectionId: 'sec07_reading2', qNum: 41, word: 'supervisor', syllables: 'su-per-vi-sor', pos: 'n.', cefr: 'B2', zh: '主管、監督者、工地主任', collocations: ['supervisors and managers (主管與經理)'], context: "White hard hats are typically worn by supervisors and managers." },
+  { id: 'vr2_17', sectionId: 'sec07_reading2', qNum: 41, word: 'inspector', syllables: 'in-spec-tor', pos: 'n.', cefr: 'B2', zh: '檢查員、稽查員', collocations: ['safety inspectors (安全檢查員)'], context: "Green is used for safety inspectors and newly hired workers." }
 ];
 
 /* =====================================================================
@@ -2468,6 +2487,7 @@ const PASSAGES_DATA = [
       {
         num: 35, answer: 'B', answerText: '(B)',
         stem: "Which of the following pictures best represents the image of a typical Maasai warrior?",
+        stemZh: "下列哪一張圖片最能代表典型的馬賽戰士形象？",
         customVisualHTML: `<div class="q35-visual-grid">
   <div class="q35-fig-card">
     <svg viewBox="0 0 120 120" aria-label="圖(A)">
@@ -2538,6 +2558,7 @@ const PASSAGES_DATA = [
       {
         num: 36, answer: 'A', answerText: '(A)',
         stem: "What can we learn from the passage about the Maasai people?",
+        stemZh: "從文章中我們可以得知關於馬賽人的哪一項訊息？",
         options: [
           { key: 'A', text: 'They have been urged by governments to leave behind their traditions.', zh: '他們曾受到政府敦促拋棄傳統（改採現代生活方式）。' },
           { key: 'B', text: 'They resist foreign influence because they were enslaved in the past.', zh: '他們抗拒外來影響是因為過去曾被奴役。' },
@@ -2549,6 +2570,7 @@ const PASSAGES_DATA = [
       {
         num: 37, answer: 'C', answerText: '(C)',
         stem: "Which of the following is true about Maasai clothing and beadwork?",
+        stemZh: "關於馬賽人的服飾與珠飾工藝，下列哪一項敘述是正確的？",
         options: [
           { key: 'A', text: 'Striped and patterned cloth is preferred by young adults.', zh: '條紋與圖案布料受到年輕成人的偏愛。' },
           { key: 'B', text: 'Young men cannot wear black until they become warriors.', zh: '年輕男子直到成為戰士後才能穿黑色衣物。' },
@@ -2560,6 +2582,7 @@ const PASSAGES_DATA = [
       {
         num: 38, answer: 'C', answerText: '(C)',
         stem: "Why does the author quote Blixen's comment at the end of the third paragraph?",
+        stemZh: "作者為何在第三段結尾引用白烈森（Blixen）的評論？",
         options: [
           { key: 'A', text: 'To explain how Maasai warriors hunt for deer in the wild.', zh: '解釋馬賽戰士如何在野外獵鹿。' },
           { key: 'B', text: 'To exemplify the types of weapons used by Maasai warriors.', zh: '舉例說明馬賽戰士所使用的武器種類。' },
@@ -2720,6 +2743,236 @@ const PASSAGES_DATA = [
         {
           paraTitle: "第四段：珠飾工藝的歷史演變 ＋ 色彩文化密碼（Beadwork & Symbolism）",
           internalLogic: "<strong>【主題句】</strong><code>Beadwork is an important part of Maasai culture.</code> → 先依時間軸說明材料演進（19世紀前天然材料 → 貿易後改用彩色玻璃珠）→ 最後用冒號列舉白、綠、紅三色的文化象徵意義收束全文。"
+        }
+      ]
+    }
+  },
+  {
+    id: 'p_reading2',
+    sectionId: 'sec07_reading2',
+    isReadingComp: true,
+    title: '五、閱讀測驗（第 39 至 42 題）：工地安全帽（Hard Hat）的發明與演進',
+    fullPassageAudio: "A hard hat is a helmet used mostly at worksites to protect the head from injuries due to falling objects. Since its introduction in the early 20th century, the headgear has saved countless lives and is considered the number one safety tool for construction workers. The hard hat was invented in 1919 by Edward W. Bullard, who had just returned from World War I. Before the war, workers used to smear their hats with coal tar for protection of their head. Bullard, having witnessed the life-saving power of the metal helmet in the War, decided to produce a head protection device that was affordable for every worker and lightweight enough to be worn all day long. The Hard Boiled Hat was thus born, using steamed canvas and leather, covered with black paint, and featuring a suspension system to reduce impact. Soon, hard hats became widely used. The headgear was later made mandatory at construction sites in major construction projects, such as the Hoover Dam in 1931 and the Golden Gate Bridge in 1933. Over the past century, hard hats have advanced considerably, evolving from canvas and leather to aluminum, fiberglass, and, eventually, to thermoplastic. Recently, new models have been introduced and accessories added to meet the needs of laborers working on various job sites. For instance, a ventilated hard hat was developed to keep wearers cooler, and see-through face shields were attached to better see the hazards lurking above. Today, attachments include radios, sensors, cameras, and a lot more. A common color code has also been developed for recognizing people and their roles on site. Yellow is used for general laborers and contractors, white (or sometimes black) for supervisors and managers, and green for inspectors and new workers. New products continue to expand the market. Global sales of hard hats totaled USD 2.1 billion in 2016, and are expected to reach USD 3.19 billion in 2025.",
+    paragraphs: [
+      {
+        num: 1,
+        text: `A hard hat is a helmet used mostly at worksites to protect the head from injuries due to falling objects. Since its introduction in the early 20th century, the headgear has saved countless lives and is considered the number one safety tool for construction workers.`
+      },
+      {
+        num: 2,
+        text: `The hard hat was invented in 1919 by Edward W. Bullard, who had just returned from World War I. Before the war, workers used to smear their hats with coal tar for protection of their head. Bullard, having witnessed the life-saving power of the metal helmet in the War, decided to produce a head protection device that was affordable for every worker and lightweight enough to be worn all day long. The Hard Boiled Hat was thus born, using steamed canvas and leather, covered with black paint, and featuring a suspension system to reduce impact. Soon, hard hats became widely used. The headgear was later made mandatory at construction sites in major construction projects, such as the Hoover Dam in 1931 and the Golden Gate Bridge in 1933.`
+      },
+      {
+        num: 3,
+        text: `Over the past century, hard hats have advanced considerably, evolving from canvas and leather to aluminum, fiberglass, and, eventually, to thermoplastic. Recently, new models have been introduced and accessories added to meet the needs of laborers working on various job sites. For instance, a ventilated hard hat was developed to keep wearers cooler, and see-through face shields were attached to better see the hazards lurking above. Today, attachments include radios, sensors, cameras, and a lot more. A common color code has also been developed for recognizing people and their roles on site. Yellow is used for general laborers and contractors, white (or sometimes black) for supervisors and managers, and green for inspectors and new workers.`
+      },
+      {
+        num: 4,
+        text: `New products continue to expand the market. Global sales of hard hats totaled USD 2.1 billion in 2016, and are expected to reach USD 3.19 billion in 2025.`
+      }
+    ],
+    questions: [
+      {
+        num: 39, answer: 'D', answerText: '(D)',
+        stem: "Which of the following aspects about hard hats is NOT discussed in the passage?",
+        stemZh: "關於安全帽的下列哪一面向，文章中並未討論？",
+        options: [
+          { key: 'A', text: 'Their functions.', zh: '安全帽的功能（第一段：保護頭部免受掉落物傷害；第三段：通風降溫、區分人員職責）。' },
+          { key: 'B', text: 'Their appearances.', zh: '安全帽的外觀（第二段：塗黑漆；第三段：透明面罩、黃／白／黑／綠等顏色編碼）。' },
+          { key: 'C', text: 'Their materials.', zh: '安全帽的材質（第二、三段：帆布與皮革、鋁、玻璃纖維、熱塑性塑膠）。' },
+          { key: 'D', text: 'Their limitations.', zh: '安全帽的侷限性／缺點（全文並未討論安全帽的限制或缺陷）。' }
+        ],
+        explanation: "<strong>【全文主旨與細節排除】</strong><br>• (A) 功能：保護頭部免遭落物砸傷、區分工地人員角色等。<br>• (B) 外觀：黑漆塗層、透明面罩、黃／白／綠等顏色規範。<br>• (C) 材質：蒸氣帆布與皮革、鋁、玻璃纖維、熱塑性塑膠。<br>• <strong>(D) 侷限性（limitations）</strong>：文章全程介紹安全帽的起源、材質演進、配件與市場成長，並未提及其缺點或使用限制，故選 <strong>(D)</strong>。"
+      },
+      {
+        num: 40, answer: 'A', answerText: '(A)',
+        stem: "In what order did the following protective hats appear?<br><span style='font-weight:500; font-size:0.95rem;'>a. fiberglass hats &nbsp;&nbsp; b. hats with see-through shields &nbsp;&nbsp; c. hats with canvas and leather &nbsp;&nbsp; d. hats with tar over them</span>",
+        stemZh: "下列防護帽出現的先後順序為何？（a. 玻璃纖維帽、b. 附透明面罩帽、c. 帆布與皮革帽、d. 塗有焦油的帽子）",
+        options: [
+          { key: 'A', text: 'd → c → a → b', zh: '塗焦油帽（一戰前）→ 帆布皮革帽（1919年）→ 玻璃纖維帽（近百年演進）→ 透明面罩帽（近期新款）' },
+          { key: 'B', text: 'c → d → b → a', zh: '順序錯誤' },
+          { key: 'C', text: 'c → b → a → d', zh: '順序錯誤' },
+          { key: 'D', text: 'd → c → b → a', zh: '順序錯誤（玻璃纖維早於近期透明面罩款式）' }
+        ],
+        explanation: "<strong>【時間軸排序定位：第二段與第三段】</strong><br>1. <strong>d. 塗煤焦油的帽子</strong>：第二段提到 <code>Before the war [WWI], workers used to smear their hats with coal tar</code>（一戰前）。<br>2. <strong>c. 帆布與皮革安全帽</strong>：第二段提到 <code>invented in 1919... using steamed canvas and leather</code>（1919年）。<br>3. <strong>a. 玻璃纖維安全帽</strong>：第三段首句提到 <code>Over the past century... evolving from canvas and leather to aluminum, fiberglass, and, eventually, to thermoplastic</code>（過去一世紀的材質演進）。<br>4. <strong>b. 附有透明面罩的安全帽</strong>：第三段第二句提到 <code>Recently, new models have been introduced... see-through face shields were attached</code>（近期新款）。<br>正確順序為 <strong>d → c → a → b</strong>，故選 <strong>(A)</strong>。"
+      },
+      {
+        num: 41, answer: 'B', answerText: '(B)',
+        stem: "According to the passage, which of the following statements is true about the hard hat?",
+        stemZh: "根據文章，關於安全帽的下列哪一項敘述是正確的？",
+        options: [
+          { key: 'A', text: 'Global sales have doubled every ten years.', zh: '全球銷售額每十年翻倍一次。' },
+          { key: 'B', text: "The inspiration came from the inventor's wartime experience.", zh: '其發明靈感來自發明者的戰時經歷。' },
+          { key: 'C', text: 'It was standard equipment for construction workers in the 1920s.', zh: '它在 1920 年代就已是建築工人的標準配備。' },
+          { key: 'D', text: 'Different colors are used in different industries to signal the roles of people on site.', zh: '不同產業使用不同顏色來標示現場人員的角色。' }
+        ],
+        explanation: "<strong>【細節判斷：第二段至第四段】</strong><br>• <strong>(B) 正確</strong>：第二段指出發明人 Edward W. Bullard 剛從一次世界大戰歸來，親眼見證金屬頭盔的救命威力（<code>having witnessed the life-saving power of the metal helmet in the War</code>），進而研發出工地安全帽。<br>• (A) 錯誤：2016 年為 21 億美元，預估 2025 年達 31.9 億美元，並未翻倍（doubled）。<br>• (C) 錯誤：直到 1931 年胡佛水壩、1933 年金門大橋等大型工程才列為強制規定（mandatory），非 1920 年代。<br>• (D) 錯誤：顏色編碼是用在「同一工地（on site）」區分勞工、主管、檢查員等不同職務，而非不同產業。"
+      },
+      {
+        num: 42, answer: 'B', answerText: '(B)',
+        stem: "Which of the following words are used in the passage to refer to the hard hat?<br><span style='font-weight:500; font-size:0.95rem;'>a. tool &nbsp;&nbsp; b. code &nbsp;&nbsp; c. device &nbsp;&nbsp; d. helmet &nbsp;&nbsp; e. accessory &nbsp;&nbsp; f. headgear</span>",
+        stemZh: "文章中使用了下列哪些詞彙來指稱安全帽？（a. 工具、b. 編碼、c. 裝置、d. 頭盔、e. 配件、f. 頭部護具）",
+        options: [
+          { key: 'A', text: 'a, b, d, e', zh: '包含誤選項 b (顏色編碼) 與 e (外加配件)' },
+          { key: 'B', text: 'a, c, d, f', zh: '正確：tool（工具）、device（裝置）、helmet（頭盔）、headgear（頭部護具）' },
+          { key: 'C', text: 'c, d, e, f', zh: '包含誤選項 e (外加配件)' },
+          { key: 'D', text: 'a, d, e, f', zh: '包含誤選項 e (外加配件)' }
+        ],
+        explanation: "<strong>【同義代換詞（Lexical Cohesion）追蹤】</strong><br>• <strong>d. helmet</strong>：第一段第1句 <code>A hard hat is a helmet...</code><br>• <strong>f. headgear</strong>：第一段第2句 <code>the headgear has saved countless lives</code><br>• <strong>a. tool</strong>：第一段第2句 <code>the number one safety tool</code><br>• <strong>c. device</strong>：第二段第3句 <code>a head protection device</code><br>• 至於 <strong>b. code</strong> 指顏色編碼（color code），<strong>e. accessory</strong> 指無線電、感測器、相機等外加配件，皆非指稱安全帽本身，故選 <strong>(B)</strong>。"
+      }
+    ],
+    sentences: [
+      {
+        pNum: 1, sNum: 1,
+        en: "A hard hat is a helmet used mostly at worksites to protect the head from injuries due to falling objects.",
+        zh: "安全帽是一種主要在工地使用的頭盔，用來保護頭部免於受到掉落物造成的傷害。",
+        chunks: [
+          { text: "A hard hat is a helmet", role: "主幹定義句（第42題 d. helmet 線索）", type: "c1" },
+          { text: "used mostly at worksites", role: "過去分詞片語後位修飾 helmet", type: "c2" },
+          { text: "to protect the head from injuries due to falling objects.", role: "目的不定詞片語（protect A from B 保護 A 免於 B；due to 因為）", type: "c3" }
+        ],
+        grammar: "1. <strong>used mostly at worksites</strong>（= which is used...）：過去分詞片語修飾先行詞 a helmet。<br>2. <strong>protect + 受詞 + from + N/V-ing</strong>：保護…免受…傷害。",
+        vocabIds: ['vr2_01']
+      },
+      {
+        pNum: 1, sNum: 2,
+        en: "Since its introduction in the early 20th century, the headgear has saved countless lives and is considered the number one safety tool for construction workers.",
+        zh: "自 20 世紀初問世以來，這款頭部護具已拯救了無數性命，並被視為建築工人的頭號安全工具。",
+        chunks: [
+          { text: "Since its introduction in the early 20th century,", role: "完成式時間副詞片語", type: "c2" },
+          { text: "the headgear has saved countless lives", role: "現在完成式動詞 1（第42題 f. headgear）", type: "c1" },
+          { text: "and is considered the number one safety tool for construction workers.", role: "被動動詞 2（第42題 a. tool）", type: "c3" }
+        ],
+        grammar: "<strong>be considered + (to be) + N/adj.</strong>：被視為…（主動為 consider O + N/adj.）。",
+        vocabIds: ['vr2_02', 'vr2_03']
+      },
+      {
+        pNum: 2, sNum: 3,
+        en: "The hard hat was invented in 1919 by Edward W. Bullard, who had just returned from World War I. Before the war, workers used to smear their hats with coal tar for protection of their head.",
+        zh: "安全帽是由愛德華・W・布拉德（Edward W. Bullard）於 1919 年發明的，當時他剛從第一次世界大戰歸來。在戰前，工人們過去常在帽子上塗抹煤焦油來保護頭部。",
+        chunks: [
+          { text: "The hard hat was invented in 1919 by Edward W. Bullard,", role: "被動主幹（發明時間與人物）", type: "c1" },
+          { text: "who had just returned from World War I.", role: "非限定關係子句（過去完成式 had returned 表「在發明之前剛歸來」）", type: "c2" },
+          { text: "Before the war, workers used to smear their hats with coal tar for protection of their head.", role: "戰前背景（used to 過去習慣；第40題 d 項來源）", type: "c3" }
+        ],
+        grammar: "1. <strong>had just returned</strong> 使用過去完成式，強調「從戰場返國」發生在「1919年發明安全帽」之前。<br>2. <strong>smear A with B</strong>：在 A 上塗抹 B。",
+        vocabIds: ['vr2_04']
+      },
+      {
+        pNum: 2, sNum: 4,
+        en: "Bullard, having witnessed the life-saving power of the metal helmet in the War, decided to produce a head protection device that was affordable for every worker and lightweight enough to be worn all day long.",
+        zh: "布拉德在戰爭中親眼見證了金屬頭盔的救命威力後，決定製造出一種每位工人都負擔得起、且輕便到足以整天配戴的頭部防護裝置。",
+        chunks: [
+          { text: "Bullard, having witnessed the life-saving power of the metal helmet in the War,", role: "完成式分詞片語作插入語（強調先親眼見證，第41題考點）", type: "c2" },
+          { text: "decided to produce a head protection device", role: "核心主幹（第42題 c. device）", type: "c1" },
+          { text: "that was affordable for every worker and lightweight enough to be worn all day long.", role: "關係子句（adj. + enough to be p.p. 夠輕盈而能被整天配戴）", type: "c3" }
+        ],
+        grammar: "1. <strong>having witnessed...</strong> 為完成式分詞片語（= after he had witnessed...），強調動作發生在主要動詞 decided 之前。<br>2. <strong>lightweight enough to be worn</strong>：被動不定詞 to be worn 配合主詞 device（裝置是被戴著的）。",
+        vocabIds: ['vr2_05']
+      },
+      {
+        pNum: 2, sNum: 5,
+        en: "The Hard Boiled Hat was thus born, using steamed canvas and leather, covered with black paint, and featuring a suspension system to reduce impact.",
+        zh: "「硬煮帽（Hard Boiled Hat）」便由此誕生，它採用蒸氣處理過的帆布與皮革製成，外層塗上黑漆，並配有減震懸吊系統以降低衝擊力。",
+        chunks: [
+          { text: "The Hard Boiled Hat was thus born,", role: "主幹（第40題 c 項來源）", type: "c1" },
+          { text: "using steamed canvas and leather, covered with black paint,", role: "分詞片語 1（主動使用材質）＋ 分詞片語 2（被動塗上黑漆）", type: "c2" },
+          { text: "and featuring a suspension system to reduce impact.", role: "分詞片語 3（主動具備減震系統，feature 以…為特色）", type: "c3" }
+        ],
+        grammar: "句尾三個平行結構巧妙依主動／被動切換分詞：<strong>using</strong>（主動使用）、<strong>covered</strong>（被動覆蓋）、<strong>featuring</strong>（主動具有）。",
+        vocabIds: ['vr2_06', 'vr2_07']
+      },
+      {
+        pNum: 2, sNum: 6,
+        en: "Soon, hard hats became widely used. The headgear was later made mandatory at construction sites in major construction projects, such as the Hoover Dam in 1931 and the Golden Gate Bridge in 1933.",
+        zh: "很快地，安全帽便獲得廣泛使用。這款護具後來在重大建築工程的工地被列為強制配備，例如 1931 年的胡佛水壩與 1933 年的金門大橋。",
+        chunks: [
+          { text: "Soon, hard hats became widely used.", role: "普及過渡句", type: "c1" },
+          { text: "The headgear was later made mandatory at construction sites", role: "被動句（make O + adj. 的被動式：be made mandatory）", type: "c2" },
+          { text: "in major construction projects, such as the Hoover Dam in 1931 and the Golden Gate Bridge in 1933.", role: "重大工程實例舉證（第41題 C 選項辨析）", type: "c3" }
+        ],
+        grammar: "<strong>make + 受詞 + 形容詞（受詞補語）</strong> 改為被動語態時，受詞補語 mandatory 緊接在 made 之後：<code>was made mandatory</code>。",
+        vocabIds: ['vr2_08']
+      },
+      {
+        pNum: 3, sNum: 7,
+        en: "Over the past century, hard hats have advanced considerably, evolving from canvas and leather to aluminum, fiberglass, and, eventually, to thermoplastic.",
+        zh: "在過去一世紀以來，安全帽已大幅演進，從最初的帆布與皮革，一路進化到鋁、玻璃纖維，最終發展為熱塑性塑膠。",
+        chunks: [
+          { text: "Over the past century, hard hats have advanced considerably,", role: "第三段主題句（現在完成式表一世紀以來的演變）", type: "c1" },
+          { text: "evolving from canvas and leather to aluminum, fiberglass,", role: "分詞片語說明材質演進軌跡（第40題 a 項來源）", type: "c2" },
+          { text: "and, eventually, to thermoplastic.", role: "最終材質階段", type: "c3" }
+        ],
+        grammar: "<strong>evolve from A to B</strong>：從 A 逐步演變成 B。",
+        vocabIds: ['vr2_09', 'vr2_10']
+      },
+      {
+        pNum: 3, sNum: 8,
+        en: "Recently, new models have been introduced and accessories added to meet the needs of laborers working on various job sites.",
+        zh: "近年來，新型號不斷推出並加裝了各種配件，以滿足在不同工地作業的勞工需求。",
+        chunks: [
+          { text: "Recently, new models have been introduced and accessories [have been] added", role: "現在完成被動式並列（第二子句省略 have been）", type: "c1" },
+          { text: "to meet the needs of laborers", role: "目的不定詞片語（meet the needs of 滿足…的需求）", type: "c2" },
+          { text: "working on various job sites.", role: "現在分詞片語後位修飾 laborers", type: "c3" }
+        ],
+        grammar: "<strong>accessories [have been] added</strong>：並列被動結構中，為避免重複而省略相同的助動詞 have been。",
+        vocabIds: ['vr2_11']
+      },
+      {
+        pNum: 3, sNum: 9,
+        en: "For instance, a ventilated hard hat was developed to keep wearers cooler, and see-through face shields were attached to better see the hazards lurking above. Today, attachments include radios, sensors, cameras, and a lot more.",
+        zh: "例如，人們研發了通風安全帽讓配戴者更涼爽，並加裝了透明面罩以便更清楚看見潛伏在頭頂上方的危險。如今，外加配件更包括無線電、感測器、攝影機等眾多設備。",
+        chunks: [
+          { text: "For instance, a ventilated hard hat was developed to keep wearers cooler,", role: "實例 1（通風安全帽；keep + O + 比較級 adj.）", type: "c1" },
+          { text: "and see-through face shields were attached to better see the hazards lurking above.", role: "實例 2（透明面罩，第40題 b 項；lurking above 後位修飾 hazards）", type: "c2" },
+          { text: "Today, attachments include radios, sensors, cameras, and a lot more.", role: "現代科技配件列舉", type: "c3" }
+        ],
+        grammar: "<strong>the hazards lurking above</strong>（= the hazards that are lurking above）：現在分詞片語後位修飾 hazards。",
+        vocabIds: ['vr2_12', 'vr2_13', 'vr2_14']
+      },
+      {
+        pNum: 3, sNum: 10,
+        en: "A common color code has also been developed for recognizing people and their roles on site. Yellow is used for general laborers and contractors, white (or sometimes black) for supervisors and managers, and green for inspectors and new workers.",
+        zh: "工地也發展出一套通用的顏色編碼，用來辨識現場人員及其職務角色。黃色用於一般勞工與承包商，白色（有時為黑色）用於主管與經理，而綠色則用於檢查員與新進人員。",
+        chunks: [
+          { text: "A common color code has also been developed for recognizing people and their roles on site.", role: "顏色編碼制度總說（第41題 D 選項辨析）", type: "c1" },
+          { text: "Yellow is used for general laborers and contractors,", role: "分類 1（黃色）", type: "c2" },
+          { text: "white (or sometimes black) [is used] for supervisors and managers, and green [is used] for inspectors and new workers.", role: "分類 2 & 3（後方兩子句皆省略 is used）", type: "c3" }
+        ],
+        grammar: "<strong>Yellow is used for A, white [is used] for B, and green [is used] for C.</strong>：英文列舉分類時，後方相同動詞片語常省略以保持句子簡潔。",
+        vocabIds: ['vr2_15', 'vr2_16', 'vr2_17']
+      },
+      {
+        pNum: 4, sNum: 11,
+        en: "New products continue to expand the market. Global sales of hard hats totaled USD 2.1 billion in 2016, and are expected to reach USD 3.19 billion in 2025.",
+        zh: "新產品持續擴大市場規模。2016 年全球安全帽銷售額總計達 21 億美元，並預計在 2025 年達到 31.9 億美元。",
+        chunks: [
+          { text: "New products continue to expand the market.", role: "第四段主題句（市場持續擴張）", type: "c1" },
+          { text: "Global sales of hard hats totaled USD 2.1 billion in 2016,", role: "過去數據（total 總計達）", type: "c2" },
+          { text: "and are expected to reach USD 3.19 billion in 2025.", role: "未來預估數據（be expected to V 預計將達到）", type: "c3" }
+        ],
+        grammar: "<strong>be expected to + V</strong>：預計將…；主詞 Global sales 為複數，故用 are expected。",
+        vocabIds: []
+      }
+    ],
+    discourseAnalysis: {
+      overallStructure: "<strong>「定義與核心功能（第一段） → 起源與早期推廣（第二段） → 材質、配件與顏色制度演進（第三段） → 全球市場規模展望（第四段）」</strong>的典型「事物發展史（Product Evolution）」說明文。第 40 題的時間軸排序與第 42 題的同義詞替換，正是閱讀這類文章的兩大核心能力。",
+      paragraphsBreakdown: [
+        {
+          paraTitle: "第一段：定義與核心功能（Definition & Primary Function）",
+          internalLogic: "開門見山定義 <code>hard hat</code>（安全帽），並運用多個同義指稱詞（<code>helmet</code>、<code>headgear</code>、<code>safety tool</code>）點出其拯救無數性命的核心價值。"
+        },
+        {
+          paraTitle: "第二段：歷史起源與強制化進程（1919 Origin & Mandatory Adoption）",
+          internalLogic: "<strong>【對比演進】</strong>先寫一戰前工人塗煤焦油（<code>coal tar</code>）的土法 → 1919 年退伍軍人 Bullard 受金屬軍盔啟發，打造出帆布皮革製的 <code>Hard Boiled Hat</code> → 1931、1933 年重大工程正式列為強制配備（<code>mandatory</code>）。"
+        },
+        {
+          paraTitle: "第三段：近百年三大維度升級（Materials, Accessories & Color Code）",
+          internalLogic: "<strong>【主題句】</strong><code>Over the past century, hard hats have advanced considerably...</code> → 依序從<strong>材質升級</strong>（帆布皮革 → 鋁 → 玻璃纖維 → 熱塑性塑膠）、<strong>功能配件</strong>（通風孔、透明面罩、無線電與感測器），一路介紹到<strong>工地顏色管理制度</strong>（黃、白／黑、綠）。"
+        },
+        {
+          paraTitle: "第四段：商業市場數據收尾（Market Growth）",
+          internalLogic: "以 2016 年（21億美元）與 2025 年預估（31.9億美元）的具體銷售數字，印證安全帽產業隨著新產品研發而持續成長。"
         }
       ]
     }
@@ -3018,7 +3271,7 @@ function renderSectionNav() {
     btn.addEventListener('click', () => {
       const sec = SECTIONS_META.find(s => s.id === btn.dataset.sec);
       if (!sec.ready) {
-        alert(`「${sec.title}」模組架構已預留完成！目前開放 (1) 詞彙題、(2) 綜合測驗一、(3) 綜合測驗二、(4) 文意選填、(5) 篇章結構、(6) 閱讀測驗一。`);
+        alert(`「${sec.title}」模組架構已預留完成！目前開放 (1) 詞彙題、(2) 綜合測驗一、(3) 綜合測驗二、(4) 文意選填、(5) 篇章結構、(6) 閱讀測驗一、(7) 閱讀測驗二。`);
         return;
       }
       window.speechSynthesis.cancel();
@@ -3428,6 +3681,9 @@ function openPassageQuizModal(pid, qnum) {
     // 題幹／語境顯示：閱讀測驗顯示題幹與附圖；克漏字／文意選填顯示所在語境
     let promptCardHTML = '';
     if (passage.isReadingComp) {
+      const stemZhHTML = (isRevealed && q.stemZh)
+        ? `<div class="sentence-zh-box" style="margin-top:0.55rem; margin-bottom:0;"><strong>🇹🇼 題幹中譯：</strong>${q.stemZh}</div>`
+        : '';
       promptCardHTML = `
         <div class="sent-breakdown-card" style="margin-bottom:0.9rem;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.35rem;">
@@ -3435,6 +3691,7 @@ function openPassageQuizModal(pid, qnum) {
             <button class="tts-btn" data-speak="${escapeAttr(q.stem)}">🔊 朗讀題幹</button>
           </div>
           <div style="font-weight:700; font-size:1.04rem; line-height:1.7;">${q.stem}</div>
+          ${stemZhHTML}
           ${q.customVisualHTML ? q.customVisualHTML : ''}
         </div>
       `;
