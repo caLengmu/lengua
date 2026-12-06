@@ -530,6 +530,30 @@
     color: var(--text-secondary);
   }
 
+  /* 混合題非選擇題作答輸入區樣式 */
+  .hybrid-input-box {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.9rem;
+    margin-bottom: 0.9rem;
+  }
+  .hybrid-text-input {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 0.98rem;
+    font-weight: 600;
+    margin-top: 0.45rem;
+  }
+  .hybrid-text-input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+  }
+
   /* Options Grid */
   .options-grid {
     display: grid;
@@ -1092,8 +1116,8 @@ const SECTIONS_META = [
   { id: 'sec05_discourse', order: 5,  title: '(5) 篇章結構',   type: 'passage_q', ready: true },
   { id: 'sec06_reading1',  order: 6,  title: '(6) 閱讀測驗一', type: 'passage_q', ready: true },
   { id: 'sec07_reading2',  order: 7,  title: '(7) 閱讀測驗二', type: 'passage_q', ready: true },
-  { id: 'sec08_reading3',  order: 8,  title: '(8) 閱讀測驗三', type: 'passage_q', ready: false },
-  { id: 'sec09_hybrid',    order: 9,  title: '(9) 混合題',     type: 'passage_q', ready: false },
+  { id: 'sec08_reading3',  order: 8,  title: '(8) 閱讀測驗三', type: 'passage_q', ready: true },
+  { id: 'sec09_hybrid',    order: 9,  title: '(9) 混合題',     type: 'passage_q', ready: true },
   { id: 'sec10_trans',     order: 10, title: '(10) 中譯英',    type: 'writing_q', ready: false },
   { id: 'sec11_essay',     order: 11, title: '(11) 英文作文',  type: 'writing_q', ready: false }
 ];
@@ -1254,7 +1278,35 @@ const VOCAB_SEED = [
   { id: 'vr2_14', sectionId: 'sec07_reading2', qNum: 40, word: 'lurk', syllables: 'lurk', pos: 'v.', cefr: 'C1', zh: '潛伏、埋伏、隱藏', collocations: ['lurk above / in the dark (潛伏在上方／暗處)'], context: "Workers need to watch out for falling hazards lurking above." },
   { id: 'vr2_15', sectionId: 'sec07_reading2', qNum: 41, word: 'contractor', syllables: 'con-trac-tor', pos: 'n.', cefr: 'B2', zh: '承包商、包商', collocations: ['general laborers and contractors (一般勞工與承包商)'], context: "Yellow hard hats are used for general laborers and contractors on site." },
   { id: 'vr2_16', sectionId: 'sec07_reading2', qNum: 41, word: 'supervisor', syllables: 'su-per-vi-sor', pos: 'n.', cefr: 'B2', zh: '主管、監督者、工地主任', collocations: ['supervisors and managers (主管與經理)'], context: "White hard hats are typically worn by supervisors and managers." },
-  { id: 'vr2_17', sectionId: 'sec07_reading2', qNum: 41, word: 'inspector', syllables: 'in-spec-tor', pos: 'n.', cefr: 'B2', zh: '檢查員、稽查員', collocations: ['safety inspectors (安全檢查員)'], context: "Green is used for safety inspectors and newly hired workers." }
+  { id: 'vr2_17', sectionId: 'sec07_reading2', qNum: 41, word: 'inspector', syllables: 'in-spec-tor', pos: 'n.', cefr: 'B2', zh: '檢查員、稽查員', collocations: ['safety inspectors (安全檢查員)'], context: "Green is used for safety inspectors and newly hired workers." },
+
+  // -------------------- (8) 閱讀測驗三：斑馬魚 Zebrafish 的視網膜再生奧秘 (第 43~46 題) --------------------
+  { id: 'vr3_01', sectionId: 'sec08_reading3', qNum: 43, word: 'characteristic', syllables: 'char-ac-ter-is-tic', pos: 'adj./n.', cefr: 'B2', zh: '特有的、典型的；特徵', collocations: ['characteristic stripes (特有的條紋)'], context: "Zebrafish, named for their characteristic stripes, have been a popular test subject." },
+  { id: 'vr3_02', sectionId: 'sec08_reading3', qNum: 43, word: 'captivity', syllables: 'cap-tiv-i-ty', pos: 'n.', cefr: 'C1', zh: '圈養、囚禁', collocations: ['breed easily in captivity (在人工飼養／圈養環境下容易繁殖)'], context: "Only a few centimeters in length, the fish breed easily in captivity." },
+  { id: 'vr3_03', sectionId: 'sec08_reading3', qNum: 43, word: 'transparent', syllables: 'trans-par-ent', pos: 'adj.', cefr: 'B2', zh: '透明的；顯而易見的', collocations: ['transparent body (透明的身體)'], context: "Their transparent body makes it easy to study their internal organs." },
+  { id: 'vr3_04', sectionId: 'sec08_reading3', qNum: 43, word: 'possess', syllables: 'pos-sess', pos: 'v.', cefr: 'B2', zh: '擁有、具備', collocations: ['possess amazing self-healing power (擁有驚人的自癒能力)'], context: "Above all, zebrafish possess some amazing self-healing power." },
+  { id: 'vr3_05', sectionId: 'sec08_reading3', qNum: 43, word: 'regain', syllables: 're-gain', pos: 'v.', cefr: 'B2', zh: '重新獲得、恢復', collocations: ['regain the ability to see / regain sight (重獲視力)'], context: "When blinded, zebrafish can quickly regain the ability to see." },
+  { id: 'vr3_06', sectionId: 'sec08_reading3', qNum: 46, word: 'counterpart', syllables: 'coun-ter-part', pos: 'n.', cefr: 'C1', zh: '對應物、相對應的人或事物', collocations: ['find a counterpart in + N (在…之中找到對應的基因／對象)'], context: "84 percent of human genes associated with disease find a counterpart in zebrafish." },
+  { id: 'vr3_07', sectionId: 'sec08_reading3', qNum: 43, word: 'regenerate', syllables: 're-gen-er-ate', pos: 'v.', cefr: 'C1', zh: '再生、使重新生長', collocations: ['regenerate organs / retina (使器官／視網膜再生)'], context: "Scientists hope that one day humans can regenerate such organs as eyes and hearts." },
+  { id: 'vr3_08', sectionId: 'sec08_reading3', qNum: 44, word: 'retina', syllables: 'ret-i-na', pos: 'n.', cefr: 'C1', zh: '視網膜', collocations: ['retina regeneration (視網膜再生)', 'retinal damage (視網膜損傷)'], context: "Researchers are particularly interested in zebrafish retina regeneration." },
+  { id: 'vr3_09', sectionId: 'sec08_reading3', qNum: 46, word: 'restore', syllables: 're-store', pos: 'v.', cefr: 'B2', zh: '恢復、修復、歸還', collocations: ['vision is restored (視力獲得恢復)'], context: "It only takes about three to four weeks before vision is restored." },
+  { id: 'vr3_10', sectionId: 'sec08_reading3', qNum: 45, word: 'replicate', syllables: 'rep-li-cate', pos: 'v.', cefr: 'C1', zh: '複製、重現、再現', collocations: ['replicate the process in humans (在人體中重現此過程)'], context: "If the process can be replicated in humans, it may give rise to new treatments." },
+  { id: 'vr3_11', sectionId: 'sec08_reading3', qNum: 44, word: 'neurotransmitter', syllables: 'neu-ro-trans-mit-ter', pos: 'n.', cefr: 'C1', zh: '神經傳導物質', collocations: ['neurotransmitter in the brain (大腦中的神經傳導物質)'], context: "The team looked at the neurotransmitter GABA, a chemical messenger in the brain." },
+  { id: 'vr3_12', sectionId: 'sec08_reading3', qNum: 44, word: 'neuron', syllables: 'neu-ron', pos: 'n.', cefr: 'C1', zh: '神經元、神經細胞', collocations: ['reduce the activity of neurons (降低神經元活性)'], context: "GABA is a chemical messenger in the brain that reduces the activity of neurons." },
+  { id: 'vr3_13', sectionId: 'sec08_reading3', qNum: 44, word: 'trigger', syllables: 'trig-ger', pos: 'v./n.', cefr: 'B2', zh: '觸發、引發；扳機', collocations: ['trigger retina regeneration (觸發視網膜再生)'], context: "Lowering GABA levels in zebrafish can trigger retina regeneration." },
+  { id: 'vr3_14', sectionId: 'sec08_reading3', qNum: 44, word: 'concentration', syllables: 'con-cen-tra-tion', pos: 'n.', cefr: 'B2', zh: '濃度；專注、集中', collocations: ['a high level of GABA concentration (高濃度的 GABA)'], context: "A high level of GABA concentration will suppress the regeneration process." },
+  { id: 'vr3_15', sectionId: 'sec08_reading3', qNum: 44, word: 'suppress', syllables: 'sup-press', pos: 'v.', cefr: 'C1', zh: '抑制、壓制、遏止', collocations: ['suppress the regeneration process (抑制再生過程)'], context: "High GABA concentration will suppress the regeneration process in the eye." },
+  { id: 'vr3_16', sectionId: 'sec08_reading3', qNum: 46, word: 'trial', syllables: 'tri-al', pos: 'n.', cefr: 'B2', zh: '試驗、臨床實驗；審判', collocations: ['human trials (人體試驗)', 'on the agenda (在議程／計畫中)'], context: "If the mouse experiment works, human trials will be next on the agenda." },
+
+  // -------------------- (9) 混合題：咖啡渣的多元創新用途 (第 47~50 題) --------------------
+  { id: 'vh1_01', sectionId: 'sec09_hybrid', qNum: 49, word: 'methane', syllables: 'meth-ane', pos: 'n.', cefr: 'C1', zh: '甲烷（一種強力溫室氣體）', collocations: ['release methane (釋放甲烷)', 'potent greenhouse gas (強力溫室氣體)'], context: "Most spent coffee grounds end up in landfills, where they release methane." },
+  { id: 'vh1_02', sectionId: 'sec09_hybrid', qNum: 47, word: 'entrepreneur', syllables: 'en-tre-pre-neur', pos: 'n.', cefr: 'C1', zh: '企業家、創業家', collocations: ['researchers and entrepreneurs (研究人員與企業家)'], context: "Researchers and entrepreneurs are finding creative ways to turn coffee waste into useful products." },
+  { id: 'vh1_03', sectionId: 'sec09_hybrid', qNum: 48, word: 'amendment', syllables: 'a-mend-ment', pos: 'n.', cefr: 'B2', zh: '改良劑、修正案', collocations: ['soil amendments (土壤改良劑)'], context: "Spent coffee grounds can serve as soil amendments or compost in gardening." },
+  { id: 'vh1_04', sectionId: 'sec09_hybrid', qNum: 48, word: 'hinder', syllables: 'hin-der', pos: 'v.', cefr: 'C1', zh: '阻礙、妨礙、減緩', collocations: ['hinder plant growth (阻礙植物生長)'], context: "Applying too much coffee grounds directly may hinder plant growth." },
+  { id: 'vh1_05', sectionId: 'sec09_hybrid', qNum: 50, word: 'biofuel', syllables: 'bi-o-fu-el', pos: 'n.', cefr: 'C1', zh: '生質燃料', collocations: ['biofuel production (生質燃料生產)'], context: "Oils extracted from coffee grounds can be processed into biofuel." },
+  { id: 'vh1_06', sectionId: 'sec09_hybrid', qNum: 50, word: 'briquette', syllables: 'bri-quette', pos: 'n.', cefr: 'C1', zh: '型煤、燃料塊、炭磚', collocations: ['fuel briquettes (燃料塊)'], context: "Dried coffee grounds can be compressed into fuel briquettes for heating." },
+  { id: 'vh1_07', sectionId: 'sec09_hybrid', qNum: 50, word: 'polymer', syllables: 'pol-y-mer', pos: 'n.', cefr: 'C1', zh: '聚合物、高分子材料', collocations: ['blend with polymers (與高分子材料混摻)'], context: "Manufacturers mix coffee grounds with polymers to make eco-friendly cups." },
+  { id: 'vh1_08', sectionId: 'sec09_hybrid', qNum: 47, word: 'byproduct', syllables: 'by-prod-uct', pos: 'n.', cefr: 'C1', zh: '副產品', collocations: ['everyday byproducts (日常副產品)'], context: "Coffee grounds show how everyday byproducts can support a circular economy." }
 ];
 
 /* =====================================================================
@@ -2976,6 +3028,397 @@ const PASSAGES_DATA = [
         }
       ]
     }
+  },
+  {
+    id: 'p_reading3',
+    sectionId: 'sec08_reading3',
+    isReadingComp: true,
+    title: '五、閱讀測驗（第 43 至 46 題）：斑馬魚（Zebrafish）的器官與視網膜再生奧秘',
+    fullPassageAudio: "Zebrafish, named for their characteristic stripes, have been a popular test subject for researchers. Only a few centimeters in length, the fish breed easily in captivity, grow quickly, and their transparent body makes it easy to study their organs. Above all, they possess some amazing self-healing power. When part of their heart is removed, they can grow it back in a matter of weeks. When blinded, they can quickly regain the ability to see. Recent studies show that humans and zebrafish have the same major organs and share 70 percent of the genes. Moreover, 84 percent of human genes associated with disease find a counterpart in zebrafish. Scientists thus hope that understanding the self-healing mystery of the fish may one day allow humans to regenerate such organs as eyes, hearts, and spines. Researchers at Vanderbilt University are particularly interested in zebrafish retina regeneration. They have learned that damage of retina can cause blindness in zebrafish, yet it only takes about three to four weeks before vision is restored. The structure and cell types of zebrafish retinas are almost identical to those of humans. If the process can be replicated in humans, it may give rise to new treatments for blindness caused by retinal damage. In order to know exactly how zebrafish retina is regenerated, the team looked at the neurotransmitter gamma-aminobutyric acid (GABA), a chemical messenger in the brain that reduces the activity of neurons. They found that lowering GABA levels in zebrafish can trigger retina regeneration, while a high level of GABA concentration will suppress the regeneration process. This suggested that GABA plays an important role in the fish's ability to regain their sight. The team is beginning to test the GABA theory on mice. If that works, human trials will be next on the agenda. If the research proves successful in humans, some of the nearly 40 million blind people worldwide may one day have a tiny, striped fish to thank.",
+    paragraphs: [
+      {
+        num: 1,
+        text: `Zebrafish, named for their characteristic stripes, have been a popular test subject for researchers. Only a few centimeters in length, the fish breed easily in captivity, grow quickly, and their transparent body makes it easy to study their organs. Above all, they possess some amazing "self-healing" power. When part of their heart is removed, they can grow it back in a matter of weeks. When blinded, they can quickly regain the ability to see.`
+      },
+      {
+        num: 2,
+        text: `Recent studies show that humans and zebrafish have the same major organs and share 70 percent of the genes. Moreover, 84 percent of human genes associated with disease find a counterpart in zebrafish. Scientists thus hope that understanding the self-healing mystery of the fish may one day allow humans to regenerate such organs as eyes, hearts, and spines.`
+      },
+      {
+        num: 3,
+        text: `Researchers at Vanderbilt University are particularly interested in zebrafish retina regeneration. They have learned that damage of retina can cause blindness in zebrafish, yet it only takes about three to four weeks before vision is restored. The structure and cell types of zebrafish retinas are almost identical to those of humans. If the process can be replicated in humans, it may give rise to new treatments for blindness caused by retinal damage.`
+      },
+      {
+        num: 4,
+        text: `In order to know exactly how zebrafish retina is regenerated, the team looked at the neurotransmitter gamma-aminobutyric acid (GABA), a chemical messenger in the brain that reduces the activity of neurons. They found that lowering GABA levels in zebrafish can trigger retina regeneration, while a high level of GABA concentration will suppress the regeneration process. This suggested that GABA plays an important role in the fish's ability to regain their sight.`
+      },
+      {
+        num: 5,
+        text: `The team is beginning to test the GABA theory on mice. If that works, human trials will be next on the agenda. If the research proves successful in humans, some of the nearly 40 million blind people worldwide may one day have a tiny, striped fish to thank.`
+      }
+    ],
+    questions: [
+      {
+        num: 43, answer: 'D', answerText: '(D)',
+        stem: "What can we learn about zebrafish from the passage?",
+        stemZh: "從文章中我們可以得知關於斑馬魚的哪一項訊息？",
+        options: [
+          { key: 'A', text: 'How they should be studied in labs.', zh: '牠們應該如何在實驗室中被飼養與研究（文章僅提及體型小、透明易觀察，未說明實驗操作步驟）。' },
+          { key: 'B', text: 'Where they derive their regenerative ability.', zh: '牠們的再生能力是從哪裡演化而來的（文章說明「如何觸發」再生，未說明演化起源）。' },
+          { key: 'C', text: "Why they share humans' genetic code.", zh: '為何牠們與人類共享基因密碼（文章僅陳述共享 70% 基因的事實，未解釋原因）。' },
+          { key: 'D', text: 'What they may offer in medical advancements.', zh: '牠們在醫療進展上可能帶來的貢獻（有機會幫助人類再生器官與治療視網膜損傷導致的失明）。' }
+        ],
+        explanation: "<strong>【主旨歸納：第二段、第三段與第五段】</strong>文章核心聚焦於科學家如何藉由研究斑馬魚的自癒與視網膜再生機制，未來有望研發出治療人類器官損傷與失明的新療法（<code>allow humans to regenerate such organs...</code>、<code>give rise to new treatments for blindness</code>），故選 <strong>(D)</strong>。"
+      },
+      {
+        num: 44, answer: 'C', answerText: '(C)',
+        stem: "Which of the following statements is true regarding GABA in zebrafish?",
+        stemZh: "關於斑馬魚體內的 GABA（γ-胺基丁酸），下列哪一項敘述是正確的？",
+        options: [
+          { key: 'A', text: 'Increasing GABA level facilitates neuron activities.', zh: '提高 GABA 濃度會促進神經元活性（與原文 reduces the activity of neurons 相反）。' },
+          { key: 'B', text: 'There is a high level of GABA in the brain of zebrafish.', zh: '斑馬魚大腦中含有高濃度的 GABA（原文未提及其先天濃度高低，而是比較高低濃度的不同作用）。' },
+          { key: 'C', text: 'Lowering GABA levels in the brain can stimulate retina regrowth.', zh: '降低大腦中的 GABA 濃度能刺激視網膜重新生長。' },
+          { key: 'D', text: 'GABA contains chemical elements that trigger the growth of neurons.', zh: 'GABA 含有能觸發神經元生長的化學元素（原文無此敘述）。' }
+        ],
+        explanation: "<strong>【細節定位：第四段】</strong>第四段第二句明確指出 <code>lowering GABA levels in zebrafish can trigger retina regeneration</code>（降低斑馬魚體內的 GABA 濃度可以觸發視網膜再生），<code>stimulate retina regrowth</code> 正是 <code>trigger retina regeneration</code> 的同義替換，故選 <strong>(C)</strong>。"
+      },
+      {
+        num: 45, answer: 'A', answerText: '(A)',
+        stem: 'Which of the following is closest in meaning to "replicated" in the third paragraph?',
+        stemZh: "第三段中的「replicated」一詞與下列哪個選項的意思最接近？",
+        options: [
+          { key: 'A', text: 'Reproduced.', zh: '複製、重現（正確同義字）。' },
+          { key: 'B', text: 'Reassembled.', zh: '重新組裝。' },
+          { key: 'C', text: 'Recycled.', zh: '回收再利用。' },
+          { key: 'D', text: 'Restored.', zh: '恢復、修復。' }
+        ],
+        explanation: "<strong>【字義推論：第三段末句】</strong>上下文為：斑馬魚視網膜受損後只需三到四週就能再生，且其結構與細胞類型幾乎與人類相同，「如果這個再生過程能在人類身上<strong>重現／複製（replicated）</strong>，就可能帶來治療失明的新療法」。<code>replicate</code> 意為「複製、重現」，與 <strong>(A) Reproduced</strong> 意義最接近。"
+      },
+      {
+        num: 46, answer: 'D', answerText: '(D)',
+        stem: "According to the passage, which of the following is an opinion, but NOT a fact?",
+        stemZh: "根據文章，下列哪一項屬於「觀點／推測（opinion）」，而非「客觀事實（fact）」？",
+        options: [
+          { key: 'A', text: 'Humans and zebrafish have 70 percent of genes in common.', zh: '人類與斑馬魚有 70% 的相同基因（第二段明確的研究統計事實）。' },
+          { key: 'B', text: 'Zebrafish can quickly recover vision after damage to the retina.', zh: '斑馬魚在視網膜受損後能快速恢復視力（第三段已證實的觀察事實）。' },
+          { key: 'C', text: 'Scientists are testing if the GABA theory works on mice as it does on zebrafish.', zh: '科學家正開始在老鼠身上測試 GABA 理論是否有效（第五段首句陳述的進行中事實）。' },
+          { key: 'D', text: 'Understanding regeneration in zebrafish may allow humans to regrow their organs.', zh: '了解斑馬魚的再生機制「或許有朝一日能讓」人類重新長出器官（科學家的期許與推測，尚未成真）。' }
+        ],
+        explanation: "<strong>【事實與觀點辨析（Fact vs. Opinion）】</strong>第二段末句寫道 <code>Scientists thus hope that understanding the self-healing mystery of the fish may one day allow humans to regenerate such organs...</code>，句中使用了 <strong>hope（希望）</strong> 與 <strong>may one day（有朝一日或許會）</strong>，顯示這是科學家對未來的期許與推測（opinion），而非已經發生的客觀事實（fact），故選 <strong>(D)</strong>。"
+      }
+    ],
+    sentences: [
+      {
+        pNum: 1, sNum: 1,
+        en: "Zebrafish, named for their characteristic stripes, have been a popular test subject for researchers.",
+        zh: "斑馬魚因其特有的條紋而得名，一直以來都是研究人員喜愛的實驗對象。",
+        chunks: [
+          { text: "Zebrafish,", role: "主詞", type: "c1" },
+          { text: "named for their characteristic stripes,", role: "過去分詞片語作插入語（be named for 以…命名）", type: "c2" },
+          { text: "have been a popular test subject for researchers.", role: "現在完成式主幹（have been + N）", type: "c3" }
+        ],
+        grammar: "<strong>be named for / after + N</strong>：以…命名（此處省略 which are，以過去分詞 named 作非限定修飾）。",
+        vocabIds: ['vr3_01']
+      },
+      {
+        pNum: 1, sNum: 2,
+        en: "Only a few centimeters in length, the fish breed easily in captivity, grow quickly, and their transparent body makes it easy to study their organs.",
+        zh: "這種魚身長僅有幾公分，在人工圈養環境下容易繁殖、生長迅速，且牠們透明的身體讓研究人員很容易觀察其器官。",
+        chunks: [
+          { text: "Only a few centimeters in length,", role: "同位語形容詞片語放句首（說明體型特徵）", type: "c2" },
+          { text: "the fish breed easily in captivity, grow quickly,", role: "主要動作 1 & 2（breed 繁殖）", type: "c1" },
+          { text: "and their transparent body makes it easy to study their organs.", role: "對等子句（make + 虛受詞 it + adj. + 真正受詞 to V）", type: "c3" }
+        ],
+        grammar: "<strong>make it + 形容詞 + to + V</strong>：it 為形式受詞，代替後方的不定詞片語 to study their organs。",
+        vocabIds: ['vr3_02', 'vr3_03']
+      },
+      {
+        pNum: 1, sNum: 3,
+        en: "Above all, they possess some amazing 'self-healing' power. When part of their heart is removed, they can grow it back in a matter of weeks. When blinded, they can quickly regain the ability to see.",
+        zh: "最重要的是，牠們擁有驚人的「自癒」能力。當牠們心臟的一部分被切除時，能在幾週內重新長回來；當眼睛失明時，也能迅速恢復視力。",
+        chunks: [
+          { text: "Above all, they possess some amazing 'self-healing' power.", role: "第一段核心重點（Above all 最重要的是）", type: "c1" },
+          { text: "When part of their heart is removed, they can grow it back in a matter of weeks.", role: "實例 1：心臟再生（in a matter of weeks 僅需幾週時間）", type: "c2" },
+          { text: "When [they are] blinded, they can quickly regain the ability to see.", role: "實例 2：視力恢復（When blinded 省略主詞與 be 動詞）", type: "c3" }
+        ],
+        grammar: "1. <strong>in a matter of + 時間名詞</strong>：在短短…之內。<br>2. <strong>When [they are] blinded</strong>：時間副詞子句省略相同主詞與 be 動詞。",
+        vocabIds: ['vr3_04', 'vr3_05']
+      },
+      {
+        pNum: 2, sNum: 4,
+        en: "Recent studies show that humans and zebrafish have the same major organs and share 70 percent of the genes. Moreover, 84 percent of human genes associated with disease find a counterpart in zebrafish.",
+        zh: "近期研究顯示，人類與斑馬魚擁有相同的主要器官，並共享 70% 的基因。此外，84% 與疾病相關的人類基因都能在斑馬魚體內找到對應的基因。",
+        chunks: [
+          { text: "Recent studies show that humans and zebrafish have the same major organs and share 70 percent of the genes.", role: "科學研究數據 1（共享 70% 基因）", type: "c1" },
+          { text: "Moreover, 84 percent of human genes associated with disease", role: "遞進連接詞 Moreover + 主詞（associated with... 過去分詞片語修飾 genes）", type: "c2" },
+          { text: "find a counterpart in zebrafish.", role: "謂語動詞與受詞（找到對應基因）", type: "c3" }
+        ],
+        grammar: "1. <strong>分數／百分比 + of + 名詞</strong> 當主詞時，動詞單複數由 of 後方的名詞決定（human genes 為複數，故動詞用 find）。<br>2. <strong>associated with disease</strong>（= which are associated with disease）：與疾病相關的。",
+        vocabIds: ['vr3_06']
+      },
+      {
+        pNum: 2, sNum: 5,
+        en: "Scientists thus hope that understanding the self-healing mystery of the fish may one day allow humans to regenerate such organs as eyes, hearts, and spines.",
+        zh: "科學家因此期盼，解開這種魚類的自癒奧秘，有朝一日或許能讓人類再生眼睛、心臟和脊椎等器官。",
+        chunks: [
+          { text: "Scientists thus hope that", role: "推論主幹（第46題 Opinion 判斷關鍵）", type: "c1" },
+          { text: "understanding the self-healing mystery of the fish", role: "動名詞片語當 that 子句主詞", type: "c2" },
+          { text: "may one day allow humans to regenerate such organs as eyes, hearts, and spines.", role: "allow sb to V 允許／使某人能夠做某事；such A as B 像 B 這類的 A", type: "c3" }
+        ],
+        grammar: "<strong>allow + 受詞 + to + V</strong>：使…能夠做某事；<strong>such organs as eyes, hearts, and spines</strong>：諸如眼睛、心臟與脊椎等器官。",
+        vocabIds: ['vr3_07']
+      },
+      {
+        pNum: 3, sNum: 6,
+        en: "Researchers at Vanderbilt University are particularly interested in zebrafish retina regeneration. They have learned that damage of retina can cause blindness in zebrafish, yet it only takes about three to four weeks before vision is restored.",
+        zh: "范德堡大學的研究人員對斑馬魚的視網膜再生特別感興趣。他們發現視網膜受損會導致斑馬魚失明，但只需約三到四週，視力就能恢復。",
+        chunks: [
+          { text: "Researchers at Vanderbilt University are particularly interested in zebrafish retina regeneration.", role: "第三段主題句（聚焦視網膜再生）", type: "c1" },
+          { text: "They have learned that damage of retina can cause blindness in zebrafish,", role: "研究發現 1", type: "c2" },
+          { text: "yet it only takes about three to four weeks before vision is restored.", role: "對等轉折 yet + 時間花費句型（it takes + 時間 + before...）", type: "c3" }
+        ],
+        grammar: "<strong>yet</strong> 在此作對等連接詞，意為「然而、可是」（= but）。",
+        vocabIds: ['vr3_08', 'vr3_09']
+      },
+      {
+        pNum: 3, sNum: 7,
+        en: "The structure and cell types of zebrafish retinas are almost identical to those of humans. If the process can be replicated in humans, it may give rise to new treatments for blindness caused by retinal damage.",
+        zh: "斑馬魚視網膜的結構與細胞類型幾乎與人類完全相同。如果這個再生過程能在人類身上重現，就可能為視網膜損傷所導致的失明帶來新的治療方法。",
+        chunks: [
+          { text: "The structure and cell types of zebrafish retinas are almost identical to those of humans.", role: "比較結構（those 代指前面的 the structure and cell types，第43題線索）", type: "c1" },
+          { text: "If the process can be replicated in humans,", role: "條件子句（被動式 can be replicated，第45題考點）", type: "c2" },
+          { text: "it may give rise to new treatments for blindness caused by retinal damage.", role: "結果主句（give rise to 引起、帶來；caused by... 修飾 blindness）", type: "c3" }
+        ],
+        grammar: "1. <strong>be identical to + N</strong>：與…完全相同；比較句中用 <strong>those</strong> 代替前面出現過的複數名詞以避免重複。<br>2. <strong>give rise to + N</strong>：導致、催生、帶來。",
+        vocabIds: ['vr3_10']
+      },
+      {
+        pNum: 4, sNum: 8,
+        en: "In order to know exactly how zebrafish retina is regenerated, the team looked at the neurotransmitter gamma-aminobutyric acid (GABA), a chemical messenger in the brain that reduces the activity of neurons.",
+        zh: "為了確切了解斑馬魚視網膜是如何再生的，研究團隊觀察了神經傳導物質 γ-胺基丁酸（GABA），這是大腦中一種會降低神經元活性的化學信使。",
+        chunks: [
+          { text: "In order to know exactly how zebrafish retina is regenerated,", role: "目的片語 + 間接問句（how + S + V）", type: "c2" },
+          { text: "the team looked at the neurotransmitter gamma-aminobutyric acid (GABA),", role: "核心主幹（切入關鍵分子 GABA）", type: "c1" },
+          { text: "a chemical messenger in the brain that reduces the activity of neurons.", role: "同位語 + 關係子句解釋 GABA 功能（第44題 A 選項辨析）", type: "c3" }
+        ],
+        grammar: "<strong>a chemical messenger...</strong> 為專有名詞 GABA 的同位語，用來向讀者解釋專業術語的定義。",
+        vocabIds: ['vr3_11', 'vr3_12']
+      },
+      {
+        pNum: 4, sNum: 9,
+        en: "They found that lowering GABA levels in zebrafish can trigger retina regeneration, while a high level of GABA concentration will suppress the regeneration process. This suggested that GABA plays an important role in the fish's ability to regain their sight.",
+        zh: "他們發現，降低斑馬魚體內的 GABA 濃度可以觸發視網膜再生，而高濃度的 GABA 則會抑制再生過程。這顯示 GABA 在斑馬魚恢復視力的能力中扮演著重要角色。",
+        chunks: [
+          { text: "They found that lowering GABA levels in zebrafish can trigger retina regeneration,", role: "核心機制 1（低 GABA → 觸發再生，第44題正解）", type: "c1" },
+          { text: "while a high level of GABA concentration will suppress the regeneration process.", role: "對比機制 2（高 GABA → 抑制再生）", type: "c2" },
+          { text: "This suggested that GABA plays an important role in the fish's ability to regain their sight.", role: "實驗結論（play an important role in 在…中扮演重要角色）", type: "c3" }
+        ],
+        grammar: "<strong>while</strong> 在此表對比（「而、相反地」），對照「降低 GABA（觸發再生）」與「高濃度 GABA（抑制再生）」。",
+        vocabIds: ['vr3_13', 'vr3_14', 'vr3_15']
+      },
+      {
+        pNum: 5, sNum: 10,
+        en: "The team is beginning to test the GABA theory on mice. If that works, human trials will be next on the agenda. If the research proves successful in humans, some of the nearly 40 million blind people worldwide may one day have a tiny, striped fish to thank.",
+        zh: "該團隊正開始在老鼠身上測試這項 GABA 理論。如果實驗成功，接下來就將進行人體試驗。倘若這項研究在人類身上證實成功，全球近四千萬名失明人士中，有朝一日或許都得感謝這條小小的條紋魚。",
+        chunks: [
+          { text: "The team is beginning to test the GABA theory on mice. If that works, human trials will be next on the agenda.", role: "研究進度：動物實驗 → 人體試驗（next on the agenda 接下來排入議程）", type: "c2" },
+          { text: "If the research proves successful in humans,", role: "條件子句（prove + adj. 證實是…）", type: "c1" },
+          { text: "some of the nearly 40 million blind people worldwide may one day have a tiny, striped fish to thank.", role: "全篇溫馨結尾（have sb/sth to thank 有…值得感謝）", type: "c3" }
+        ],
+        grammar: "1. <strong>prove + 形容詞</strong>（= turn out to be + adj.）：證實為…。<br>2. <strong>have sb/sth to thank (for...)</strong>：有某人／某物值得感謝。",
+        vocabIds: ['vr3_16']
+      }
+    ],
+    discourseAnalysis: {
+      overallStructure: "<strong>「實驗動物特性與自癒能力（第一段） → 人類基因高度相似與醫療潛力（第二段） → 視網膜再生研究（第三段） → 關鍵分子 GABA 機制揭秘（第四段） → 臨床實驗進程與展望（第五段）」</strong>的經典「生醫科普研究（Biomedical Research）」五段式結構。由宏觀現象逐步聚焦到微觀分子機制，最後再拉回人類醫療應用。",
+      paragraphsBreakdown: [
+        {
+          paraTitle: "第一段：研究主角特性與驚人自癒力（Subject & Phenomenon）",
+          internalLogic: "先介紹斑馬魚作為實驗對象的三大優勢（易繁殖、生長快、身體透明）→ 用 <code>Above all</code> 引出核心亮點：心臟與視力的驚人再生能力。"
+        },
+        {
+          paraTitle: "第二段：基因相似性連結人類醫療願景（Connection to Humans）",
+          internalLogic: "用具體數據建立關聯（70% 基因相同、84% 疾病基因有對應）→ <code>Scientists thus hope...</code> 提出「人類器官再生」的研究願景（第 46 題 Opinion 來源）。"
+        },
+        {
+          paraTitle: "第三段：聚焦「視網膜再生」與人體治療潛力（Focus: Retina Regeneration）",
+          internalLogic: "將範圍從全身器官縮小至「視網膜」：指出斑馬魚只需 3～4 週即可恢復視力，且視網膜結構與人類幾乎相同，若能複製此過程將帶來失明新療法。"
+        },
+        {
+          paraTitle: "第四段：微觀分子機制揭秘——GABA 的開關作用（Mechanism: GABA）",
+          internalLogic: "以 <code>In order to know exactly how...</code> 帶出實驗核心：透過 <code>while</code> 對比「低濃度 GABA 觸發再生」與「高濃度 GABA 抑制再生」，證實 GABA 是控制視力再生的關鍵開關。"
+        },
+        {
+          paraTitle: "第五段：實驗階段進程與人文收尾（Future Trials & Conclusion）",
+          internalLogic: "依時間與階段推進：<strong>老鼠實驗（目前） → 人體試驗（下一步） → 造福全球近四千萬盲人（未來願景）</strong>，呼應開頭的小小條紋魚意象。"
+        }
+      ]
+    }
+  },
+  {
+    id: 'p_hybrid',
+    sectionId: 'sec09_hybrid',
+    isReadingComp: true,
+    title: '六、混合題（第 47 至 50 題）：咖啡渣的環保挑戰與循環經濟應用',
+    fullPassageAudio: "Coffee is one of the world's favorite beverages, generating millions of tons of spent coffee grounds every year. Most of this waste ends up in landfills, where it breaks down and releases methane, a potent greenhouse gas. In recent years, however, scientists and entrepreneurs have sought creative ways to turn spent coffee grounds into valuable resources. In agriculture and gardening, coffee grounds provide organic matter and nutrients such as nitrogen, potassium, and phosphorus, making them helpful as soil amendments or compost. Still, applying large amounts directly to plants can hinder growth due to caffeine and acidity. In energy production, oils extracted from spent grounds can be converted into biodiesel, while dried grounds can be pressed into briquettes for heating. Meanwhile, in materials and consumer products, designers blend coffee grounds with polymers or textiles to manufacture reusable cups, phone cases, and odor-absorbing footwear. Turning coffee waste into practical goods demonstrates how everyday byproducts can advance a circular economy.",
+    paragraphs: [
+      {
+        num: 1,
+        text: `Coffee is one of the world's favorite beverages, generating millions of tons of spent coffee grounds every year. Most of this waste ends up in landfills, where it breaks down and releases <u>methane</u>, a potent greenhouse gas. In recent years, however, scientists and entrepreneurs have sought creative ways to turn spent coffee grounds into valuable resources.`
+      },
+      {
+        num: 2,
+        text: `In agriculture and gardening, coffee grounds provide organic matter and nutrients such as nitrogen, potassium, and phosphorus, making them helpful as soil amendments or compost. Still, applying large amounts directly to plants can hinder growth due to caffeine and acidity. In energy production, oils extracted from spent grounds can be converted into biodiesel, while dried grounds can be pressed into briquettes for heating.`
+      },
+      {
+        num: 3,
+        text: `Meanwhile, in materials and consumer products, designers blend coffee grounds with polymers or textiles to manufacture reusable cups, phone cases, and odor-absorbing footwear. Turning coffee waste into practical goods demonstrates how everyday byproducts can advance a circular economy.`
+      }
+    ],
+    questions: [
+      {
+        num: 47, answer: 'B', answerText: '(B)',
+        stem: "What is the main purpose of the passage?",
+        stemZh: "這篇文章的主要寫作目的為何？",
+        options: [
+          { key: 'A', text: 'To compare different methods of brewing coffee.', zh: '比較沖煮咖啡的不同方法（文章未討論沖煮方式）。' },
+          { key: 'B', text: 'To highlight environmental and commercial uses of coffee waste.', zh: '凸顯咖啡廢棄物在環保與商業應用上的價值（減少掩埋溫室氣體並轉化為肥料、生質能源與環保商品）。' },
+          { key: 'C', text: 'To warn against the health risks of drinking too much coffee.', zh: '警告飲用過量咖啡的健康風險（非全文重點）。' },
+          { key: 'D', text: 'To explain why landfills are running out of space worldwide.', zh: '解釋為何全球掩埋場空間即將耗盡（非全文重點）。' }
+        ],
+        explanation: "<strong>【主旨歸納：第一段至第三段】</strong>文章先指出咖啡渣在掩埋場會產生溫室氣體，接著介紹其在農業、能源與環保消費品上的多元再利用，最後總結其對「循環經濟（circular economy）」的貢獻，故選 <strong>(B)</strong>。"
+      },
+      {
+        num: 48, answer: 'B', answerText: '(B)',
+        stem: "According to the passage, what is a potential drawback of using spent coffee grounds directly in large amounts on plants?",
+        stemZh: "根據文章，將大量咖啡渣直接施用於植物上可能產生的缺點為何？",
+        options: [
+          { key: 'A', text: 'They attract harmful insects to the soil.', zh: '會吸引害蟲進入土壤（原文未提及）。' },
+          { key: 'B', text: 'They may hinder plant growth.', zh: '可能會阻礙植物生長（呼應第二段 Still, applying large amounts directly to plants can hinder growth...）。' },
+          { key: 'C', text: 'They wash away essential minerals from the roots.', zh: '會將根部的必要礦物質沖走（原文未提及）。' },
+          { key: 'D', text: 'They turn soil completely into sand.', zh: '會讓土壤完全變成沙子（原文未提及）。' }
+        ],
+        explanation: "<strong>【細節比對：第二段】</strong>第二段第二句明確提到 <code>Still, applying large amounts directly to plants can hinder growth due to caffeine and acidity.</code>（然而，因咖啡因與酸度影響，直接將大量咖啡渣施用於植物上可能會阻礙生長），<code>hinder plant growth</code> 對應選項 <strong>(B)</strong>。"
+      },
+      {
+        num: 49, isOpenHybrid: true, answer: 'methane', answerText: 'methane',
+        stem: 'Complete the sentence below with ONE word from the first paragraph.<br><span style="font-weight:500; font-size:0.95rem;">"Disposing of spent coffee grounds in landfills releases __________, which is a potent greenhouse gas."</span>',
+        stemZh: "請從第一段選出一個單字填入空格，完成句子：「將咖啡渣棄置於掩埋場會釋放出 __________，這是一種強力的溫室氣體。」",
+        inputPlaceholder: "請輸入第一段中的單字（如 methane）...",
+        referenceAnswerText: "methane（甲烷）",
+        explanation: "<strong>【文本擷取：第一段第2句】</strong>原文寫道 <code>Most of this waste ends up in landfills, where it breaks down and releases methane, a potent greenhouse gas.</code>，空格應填入 <strong>methane</strong>。"
+      },
+      {
+        num: 50, isOpenHybrid: true, answer: 'energy production, materials and consumer products', answerText: 'energy production 與 materials and consumer products',
+        stem: "According to the second and third paragraphs, identify the TWO application areas where spent coffee grounds are used to make fuel/heating blocks or everyday goods.",
+        stemZh: "根據第二段與第三段，找出咖啡渣被用來製作燃料／加熱塊或日常用品的兩個應用領域名稱。",
+        inputPlaceholder: "請輸入兩個領域名稱（例如：energy production, materials and consumer products）...",
+        referenceAnswerText: "energy production（能源生產）與 materials and consumer products（材料與消費性產品）",
+        explanation: "<strong>【跨段歸納：第二段與第三段】</strong>第二段後段以 <code>In energy production...</code> 介紹生質柴油與加熱燃料塊；第三段開頭以 <code>in materials and consumer products...</code> 介紹環保杯、手機殼與除臭鞋款，故這兩個領域為 <strong>energy production</strong> 與 <strong>materials and consumer products</strong>。"
+      }
+    ],
+    sentences: [
+      {
+        pNum: 1, sNum: 1,
+        en: "Coffee is one of the world's favorite beverages, generating millions of tons of spent coffee grounds every year.",
+        zh: "咖啡是世上最受歡迎的飲品之一，每年產生數百萬噸的咖啡渣。",
+        chunks: [
+          { text: "Coffee is one of the world's favorite beverages,", role: "主幹句（one of + 複數名詞）", type: "c1" },
+          { text: "generating millions of tons of spent coffee grounds every year.", role: "現在分詞片語表伴隨結果（spent 用作形容詞指「已使用過的／用盡的」）", type: "c2" }
+        ],
+        grammar: "<strong>spent</strong> 在此作形容詞，意為「用完的、耗盡的、泡過的」（spent coffee grounds 即「咖啡渣」）。",
+        vocabIds: ['vh1_02']
+      },
+      {
+        pNum: 1, sNum: 2,
+        en: "Most of this waste ends up in landfills, where it breaks down and releases methane, a potent greenhouse gas.",
+        zh: "這些廢棄物大多最終進入掩埋場，在那裡分解並釋放出甲烷——一種強力的溫室氣體。",
+        chunks: [
+          { text: "Most of this waste ends up in landfills,", role: "主幹（end up + 介系詞片語 最終落腳於…）", type: "c1" },
+          { text: "where it breaks down and releases methane,", role: "非限定關係副詞子句（break down 分解；第49題考點）", type: "c2" },
+          { text: "a potent greenhouse gas.", role: "同位語解釋 methane 屬性", type: "c3" }
+        ],
+        grammar: "<strong>end up in/at/doing...</strong>：最終成為／最終處於某狀態；<strong>where</strong> 補充說明掩埋場中發生的化學分解現象。",
+        vocabIds: ['vh1_01']
+      },
+      {
+        pNum: 2, sNum: 3,
+        en: "In agriculture and gardening, coffee grounds provide organic matter and nutrients such as nitrogen, potassium, and phosphorus, making them helpful as soil amendments or compost.",
+        zh: "在農業與園藝領域，咖啡渣能提供有機質以及氮、鉀、磷等養分，使其適合作為土壤改良劑或堆肥。",
+        chunks: [
+          { text: "In agriculture and gardening,", role: "應用領域 1（農業與園藝）", type: "c2" },
+          { text: "coffee grounds provide organic matter and nutrients such as nitrogen, potassium, and phosphorus,", role: "提供養分主幹", type: "c1" },
+          { text: "making them helpful as soil amendments or compost.", role: "現在分詞片語表結果（make + O + adj.）", type: "c3" }
+        ],
+        grammar: "<strong>making them helpful...</strong> 為現在分詞片語，說明提供養分所帶來的實用價值。",
+        vocabIds: ['vh1_03']
+      },
+      {
+        pNum: 2, sNum: 4,
+        en: "Still, applying large amounts directly to plants can hinder growth due to caffeine and acidity.",
+        zh: "然而，由於咖啡因與酸度的影響，直接將大量咖啡渣施用於植物上可能會阻礙生長。",
+        chunks: [
+          { text: "Still, applying large amounts directly to plants", role: "轉折副詞 Still（= however）+ 動名詞片語當主詞", type: "c2" },
+          { text: "can hinder growth", role: "謂語動詞（第48題考點）", type: "c1" },
+          { text: "due to caffeine and acidity.", role: "原因片語", type: "c3" }
+        ],
+        grammar: "<strong>Still</strong> 放在句首並以逗號隔開時，常作連接副詞表轉折（同 however）。",
+        vocabIds: ['vh1_04']
+      },
+      {
+        pNum: 2, sNum: 5,
+        en: "In energy production, oils extracted from spent grounds can be converted into biodiesel, while dried grounds can be pressed into briquettes for heating.",
+        zh: "在能源生產方面，從咖啡渣中萃取出的油脂可轉化為生質柴油，而乾燥的咖啡渣則可壓製成供暖用的燃料塊。",
+        chunks: [
+          { text: "In energy production, oils extracted from spent grounds", role: "應用領域 2（第50題領域 1）+ 過去分詞片語修飾 oils", type: "c1" },
+          { text: "can be converted into biodiesel,", role: "被動轉化（convert A into B 將 A 轉化為 B）", type: "c2" },
+          { text: "while dried grounds can be pressed into briquettes for heating.", role: "對比連接詞 while + 另一種能源形式", type: "c3" }
+        ],
+        grammar: "<strong>convert A into B</strong>（被動：A be converted into B）：將 A 轉換為 B。",
+        vocabIds: ['vh1_05', 'vh1_06']
+      },
+      {
+        pNum: 3, sNum: 6,
+        en: "Meanwhile, in materials and consumer products, designers blend coffee grounds with polymers or textiles to manufacture reusable cups, phone cases, and odor-absorbing footwear.",
+        zh: "與此同時，在材料與消費性產品領域，設計師將咖啡渣與高分子材料或紡織品混合，以製造可重複使用的杯子、手機殼與除臭鞋款。",
+        chunks: [
+          { text: "Meanwhile, in materials and consumer products,", role: "平行推進副詞 + 應用領域 3（第50題領域 2）", type: "c2" },
+          { text: "designers blend coffee grounds with polymers or textiles", role: "核心製程（blend A with B 將 A 與 B 混摻）", type: "c1" },
+          { text: "to manufacture reusable cups, phone cases, and odor-absorbing footwear.", role: "目的不定詞片語 + 環保商品列舉", type: "c3" }
+        ],
+        grammar: "<strong>blend A with B</strong>：將 A 與 B 混合均勻；<strong>odor-absorbing</strong> 為複合形容詞，意為「吸味／除臭的」。",
+        vocabIds: ['vh1_07']
+      },
+      {
+        pNum: 3, sNum: 7,
+        en: "Turning coffee waste into practical goods demonstrates how everyday byproducts can advance a circular economy.",
+        zh: "將咖啡廢棄物轉化為實用商品，展現了日常副產品如何推動循環經濟。",
+        chunks: [
+          { text: "Turning coffee waste into practical goods", role: "動名詞片語當單數主詞", type: "c2" },
+          { text: "demonstrates", role: "單數動詞（證明、展現）", type: "c1" },
+          { text: "how everyday byproducts can advance a circular economy.", role: "間接問句當受詞（第47題主旨呼應）", type: "c3" }
+        ],
+        grammar: "<strong>turn A into B</strong>：將 A 轉化為 B；<strong>how + S + V</strong> 引導名詞子句作 demonstrates 的受詞。",
+        vocabIds: ['vh1_08']
+      }
+    ],
+    discourseAnalysis: {
+      overallStructure: "<strong>「掩埋溫室氣體問題導入（第一段） → 農業與能源雙軌應用（第二段） → 材料商品與循環經濟總結（第三段）」</strong>的混合題型結構。兼顧選擇題（第 47、48 題）與文本擷取／跨段歸納題（第 49、50 題）。",
+      paragraphsBreakdown: [
+        {
+          paraTitle: "第一段：現況與環保痛點（Problem & Opportunity）",
+          internalLogic: "先點出咖啡渣龐大的產量與掩埋釋放 <code>methane</code> 的問題，再以 <code>however</code> 帶出轉化為資源的契機。"
+        },
+        {
+          paraTitle: "第二段：農業園藝與能源生產（Agriculture & Energy）",
+          internalLogic: "先說明養分與直接大量施用的限制（<code>hinder growth</code>），再以 <code>In energy production</code> 帶出生質柴油與燃料塊。"
+        },
+        {
+          paraTitle: "第三段：材料商品與循環經濟收尾（Materials & Circular Economy）",
+          internalLogic: "以 <code>Meanwhile, in materials and consumer products</code> 帶出日常環保商品，最後總結日常副產品如何推動循環經濟。"
+        }
+      ]
+    }
   }
 ];
 
@@ -3271,7 +3714,7 @@ function renderSectionNav() {
     btn.addEventListener('click', () => {
       const sec = SECTIONS_META.find(s => s.id === btn.dataset.sec);
       if (!sec.ready) {
-        alert(`「${sec.title}」模組架構已預留完成！目前開放 (1) 詞彙題、(2) 綜合測驗一、(3) 綜合測驗二、(4) 文意選填、(5) 篇章結構、(6) 閱讀測驗一、(7) 閱讀測驗二。`);
+        alert(`「${sec.title}」模組架構已預留完成！目前開放 (1) 詞彙題、(2) 綜合測驗一、(3) 綜合測驗二、(4) 文意選填、(5) 篇章結構、(6) 閱讀測驗一、(7) 閱讀測驗二、(8) 閱讀測驗三、(9) 混合題。`);
         return;
       }
       window.speechSynthesis.cancel();
@@ -3712,6 +4155,31 @@ function openPassageQuizModal(pid, qnum) {
       `;
     }
 
+    if (q.isOpenHybrid) {
+      const savedText = userAnswersMap[`p_${q.num}`] || '';
+      const isSubmitted = Boolean(savedText) || Boolean(revealedMap[`q_${q.num}`]);
+      return `
+        ${promptCardHTML}
+        <div class="hybrid-input-box">
+          <label for="hybridAnswerInput" style="font-size:0.88rem; font-weight:800; color:var(--accent-primary);">
+            ✍️ 你的作答內容：
+          </label>
+          <input type="text" id="hybridAnswerInput" class="hybrid-text-input"
+                 value="${escapeAttr(savedText)}"
+                 placeholder="${escapeAttr(q.inputPlaceholder || '請輸入答案...')}">
+          <div style="margin-top:0.75rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="reveal-btn ${isSubmitted ? 'revealed' : ''}" id="btnSubmitHybrid">
+              ${isSubmitted ? '✅ 已核對參考答案' : '📢 送出並核對參考答案'}
+            </button>
+          </div>
+        </div>
+        <div id="modalQuizExp" class="${isSubmitted ? '' : 'hidden'}" style="font-size:0.94rem; background:var(--bg-tertiary); padding:0.9rem; border-radius:10px; border-left:4px solid var(--success-text); line-height:1.65;">
+          <div style="margin-bottom:0.45rem;"><strong>📌 參考答案：</strong>${q.referenceAnswerText || q.answerText}</div>
+          <div><strong>✅ 解題關鍵：</strong>${q.explanation}</div>
+        </div>
+      `;
+    }
+
     return `
       ${promptCardHTML}
 
@@ -3764,6 +4232,22 @@ function openPassageQuizModal(pid, qnum) {
 
   const bindModalOptions = () => {
     const bodyEl = document.getElementById('globalModalBody');
+    const hybridBtn = bodyEl.querySelector('#btnSubmitHybrid');
+    if (hybridBtn) {
+      hybridBtn.addEventListener('click', () => {
+        const inputEl = bodyEl.querySelector('#hybridAnswerInput');
+        const val = inputEl ? inputEl.value.trim() : '';
+        if (val) userAnswersMap[`p_${q.num}`] = val;
+        revealedMap[`q_${q.num}`] = true;
+        const slot = document.getElementById(`slot-${q.num}`);
+        if (slot) {
+          slot.classList.remove('pending', 'wrong');
+          slot.classList.add('filled');
+        }
+        bodyEl.innerHTML = `<div class="modal-body-inner">${renderQuizBody(userAnswersMap[`p_${q.num}`] || 'checked')}</div>`;
+        bindModalOptions();
+      });
+    }
     bodyEl.querySelectorAll('#modalQuizOptions .opt-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const chosen = btn.dataset.key;
