@@ -530,28 +530,47 @@
     color: var(--text-secondary);
   }
 
-  /* 混合題非選擇題作答輸入區樣式 */
-  .hybrid-input-box {
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 0.9rem;
-    margin-bottom: 0.9rem;
-  }
-  .hybrid-text-input {
+  /* 混合題（填空、簡答、多選題）作答樣式 */
+  .hybrid-input {
     width: 100%;
     padding: 0.65rem 0.85rem;
     border-radius: 10px;
     border: 1.5px solid var(--border-color);
     background: var(--bg-secondary);
     color: var(--text-primary);
-    font-size: 0.98rem;
+    font-size: 1rem;
     font-weight: 600;
-    margin-top: 0.45rem;
+    margin-top: 0.35rem;
   }
-  .hybrid-text-input:focus {
+  .hybrid-input:focus {
     outline: none;
     border-color: var(--accent-primary);
+  }
+  .hybrid-field-row {
+    margin-bottom: 0.85rem;
+  }
+  .hybrid-submit-btn {
+    padding: 0.65rem 1.2rem;
+    border-radius: 10px;
+    border: none;
+    background: var(--accent-primary);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+  }
+  .hybrid-submit-btn:hover {
+    background: var(--accent-hover);
+  }
+  .opt-btn.multi-picked {
+    background: var(--accent-soft);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    font-weight: 700;
   }
 
   /* Options Grid */
@@ -1298,15 +1317,19 @@ const VOCAB_SEED = [
   { id: 'vr3_15', sectionId: 'sec08_reading3', qNum: 44, word: 'suppress', syllables: 'sup-press', pos: 'v.', cefr: 'C1', zh: '抑制、壓制、遏止', collocations: ['suppress the regeneration process (抑制再生過程)'], context: "High GABA concentration will suppress the regeneration process in the eye." },
   { id: 'vr3_16', sectionId: 'sec08_reading3', qNum: 46, word: 'trial', syllables: 'tri-al', pos: 'n.', cefr: 'B2', zh: '試驗、臨床實驗；審判', collocations: ['human trials (人體試驗)', 'on the agenda (在議程／計畫中)'], context: "If the mouse experiment works, human trials will be next on the agenda." },
 
-  // -------------------- (9) 混合題：咖啡渣的多元創新用途 (第 47~50 題) --------------------
-  { id: 'vh1_01', sectionId: 'sec09_hybrid', qNum: 49, word: 'methane', syllables: 'meth-ane', pos: 'n.', cefr: 'C1', zh: '甲烷（一種強力溫室氣體）', collocations: ['release methane (釋放甲烷)', 'potent greenhouse gas (強力溫室氣體)'], context: "Most spent coffee grounds end up in landfills, where they release methane." },
-  { id: 'vh1_02', sectionId: 'sec09_hybrid', qNum: 47, word: 'entrepreneur', syllables: 'en-tre-pre-neur', pos: 'n.', cefr: 'C1', zh: '企業家、創業家', collocations: ['researchers and entrepreneurs (研究人員與企業家)'], context: "Researchers and entrepreneurs are finding creative ways to turn coffee waste into useful products." },
-  { id: 'vh1_03', sectionId: 'sec09_hybrid', qNum: 48, word: 'amendment', syllables: 'a-mend-ment', pos: 'n.', cefr: 'B2', zh: '改良劑、修正案', collocations: ['soil amendments (土壤改良劑)'], context: "Spent coffee grounds can serve as soil amendments or compost in gardening." },
-  { id: 'vh1_04', sectionId: 'sec09_hybrid', qNum: 48, word: 'hinder', syllables: 'hin-der', pos: 'v.', cefr: 'C1', zh: '阻礙、妨礙、減緩', collocations: ['hinder plant growth (阻礙植物生長)'], context: "Applying too much coffee grounds directly may hinder plant growth." },
-  { id: 'vh1_05', sectionId: 'sec09_hybrid', qNum: 50, word: 'biofuel', syllables: 'bi-o-fu-el', pos: 'n.', cefr: 'C1', zh: '生質燃料', collocations: ['biofuel production (生質燃料生產)'], context: "Oils extracted from coffee grounds can be processed into biofuel." },
-  { id: 'vh1_06', sectionId: 'sec09_hybrid', qNum: 50, word: 'briquette', syllables: 'bri-quette', pos: 'n.', cefr: 'C1', zh: '型煤、燃料塊、炭磚', collocations: ['fuel briquettes (燃料塊)'], context: "Dried coffee grounds can be compressed into fuel briquettes for heating." },
-  { id: 'vh1_07', sectionId: 'sec09_hybrid', qNum: 50, word: 'polymer', syllables: 'pol-y-mer', pos: 'n.', cefr: 'C1', zh: '聚合物、高分子材料', collocations: ['blend with polymers (與高分子材料混摻)'], context: "Manufacturers mix coffee grounds with polymers to make eco-friendly cups." },
-  { id: 'vh1_08', sectionId: 'sec09_hybrid', qNum: 47, word: 'byproduct', syllables: 'by-prod-uct', pos: 'n.', cefr: 'C1', zh: '副產品', collocations: ['everyday byproducts (日常副產品)'], context: "Coffee grounds show how everyday byproducts can support a circular economy." }
+  // -------------------- (9) 混合題：難民奧運代表隊 (第 47~49 題) --------------------
+  { id: 'vh1_01', sectionId: 'sec09_hybrid', qNum: 47, word: 'refugee', syllables: 'ref-u-gee', pos: 'n.', cefr: 'B2', zh: '難民、流亡者', collocations: ['refugee athletes (難民運動員)', 'the Refugee Olympic Team (難民奧運代表隊)'], context: "To support refugees and people facing crises around the world, the International Olympic Committee created the Refugee Olympic Team." },
+  { id: 'vh1_02', sectionId: 'sec09_hybrid', qNum: 47, word: 'crisis', syllables: 'cri-sis', pos: 'n.', cefr: 'B1', zh: '危機、危急關頭（複數 crises）', collocations: ['people facing crises (面臨危機的人們)', 'economic / refugee crisis (經濟／難民危機)'], context: "The committee supports refugees and people facing crises around the world." },
+  { id: 'vh1_03', sectionId: 'sec09_hybrid', qNum: 47, word: 'war-torn', syllables: 'war-torn', pos: 'adj.', cefr: 'C1', zh: '飽受戰火蹂躪的', collocations: ['a war-torn country (戰亂蹂躪的國家)'], context: "Yusra Mardini is a swimmer who grew up in the war-torn country of Syria." },
+  { id: 'vh1_04', sectionId: 'sec09_hybrid', qNum: 47, word: 'flee', syllables: 'flee', pos: 'v.', cefr: 'B2', zh: '逃離、逃避', collocations: ['flee one’s home country (逃離祖國)'], context: "Her house was destroyed in the civil war, so she decided to flee her home country." },
+  { id: 'vh1_05', sectionId: 'sec09_hybrid', qNum: 47, word: 'superior', syllables: 'su-pe-ri-or', pos: 'adj.', cefr: 'B2', zh: '優越的、卓越的、高超的', collocations: ['superior swimming skills (高超的泳技)', 'be superior to + N (優於…)'], context: "Her incredible story and superior swimming skills won her the opportunity to participate in the Olympic Games." },
+  { id: 'vh1_06', sectionId: 'sec09_hybrid', qNum: 49, word: 'displaced', syllables: 'dis-placed', pos: 'adj.', cefr: 'B2', zh: '流離失所的', collocations: ['displaced children (流離失所的兒童)'], context: "He was rescued and taken to a center for displaced children in the capital, Kinshasa." },
+  { id: 'vh1_07', sectionId: 'sec09_hybrid', qNum: 47, word: 'serenity', syllables: 'se-ren-i-ty', pos: 'n.', cefr: 'C1', zh: '寧靜、平靜、沉著', collocations: ['serenity, discipline, commitment (平靜、紀律、投入)'], context: "Judo helped me by giving me serenity, discipline, and commitment." },
+  { id: 'vh1_08', sectionId: 'sec09_hybrid', qNum: 47, word: 'discipline', syllables: 'dis-ci-pline', pos: 'n.', cefr: 'B2', zh: '紀律、自律；學科', collocations: ['self-discipline / discipline (自律／紀律)'], context: "Judo gave him serenity, discipline, and commitment in body and mind." },
+  { id: 'vh1_09', sectionId: 'sec09_hybrid', qNum: 47, word: 'commitment', syllables: 'com-mit-ment', pos: 'n.', cefr: 'B2', zh: '投入、奉獻、承諾', collocations: ['commitment to training (對訓練的投入與承諾)'], context: "He gained strength, serenity, discipline, and commitment through judo." },
+  { id: 'vh1_10', sectionId: 'sec09_hybrid', qNum: 47, word: 'cruelly', syllables: 'cru-el-ly', pos: 'adv.', cefr: 'B2', zh: '殘酷地、殘忍地', collocations: ['be cruelly abused (遭到殘酷虐待)'], context: "He was cruelly abused for not winning medals at the 2013 World Championships." },
+  { id: 'vh1_11', sectionId: 'sec09_hybrid', qNum: 48, word: 'asylum', syllables: 'a-sy-lum', pos: 'n.', cefr: 'C1', zh: '政治庇護、庇護', collocations: ['be granted asylum by + 國家/政府 (獲得…給予的庇護)'], context: "Popole was granted asylum in 2014 by the Brazilian government." },
+  { id: 'vh1_12', sectionId: 'sec09_hybrid', qNum: 49, word: 'debut', syllables: 'de-but', pos: 'n.', cefr: 'B2', zh: '初次登場、首秀', collocations: ['make one’s Olympic debut (完成奧運首秀／初次登上奧運)'], context: "He made his Olympic debut at Rio 2016." }
 ];
 
 /* =====================================================================
@@ -3258,164 +3281,217 @@ const PASSAGES_DATA = [
   {
     id: 'p_hybrid',
     sectionId: 'sec09_hybrid',
-    isReadingComp: true,
-    title: '六、混合題（第 47 至 50 題）：咖啡渣的環保挑戰與循環經濟應用',
-    fullPassageAudio: "Coffee is one of the world's favorite beverages, generating millions of tons of spent coffee grounds every year. Most of this waste ends up in landfills, where it breaks down and releases methane, a potent greenhouse gas. In recent years, however, scientists and entrepreneurs have sought creative ways to turn spent coffee grounds into valuable resources. In agriculture and gardening, coffee grounds provide organic matter and nutrients such as nitrogen, potassium, and phosphorus, making them helpful as soil amendments or compost. Still, applying large amounts directly to plants can hinder growth due to caffeine and acidity. In energy production, oils extracted from spent grounds can be converted into biodiesel, while dried grounds can be pressed into briquettes for heating. Meanwhile, in materials and consumer products, designers blend coffee grounds with polymers or textiles to manufacture reusable cups, phone cases, and odor-absorbing footwear. Turning coffee waste into practical goods demonstrates how everyday byproducts can advance a circular economy.",
+    isHybrid: true,
+    title: '六、混合題（第 47 至 49 題）：難民奧運代表隊與兩位難民運動員的故事',
+    fullPassageAudio: "To support refugees and people facing crises around the world, the International Olympic Committee created the Refugee Olympic Team. Refugee athletes have been invited to compete in the Olympic Games since 2016. Here are two refugee athletes and their stories. Yusra Mardini is a swimmer who grew up in the war-torn country of Syria. Due to the unstable political situation there, Yusra sometimes had to train in pools under roofs that had been blown open by bombings. In 2015 when she was just a 17-year-old, her house was destroyed in the civil war, so she decided to flee her home country. She managed to reach Turkey through Lebanon. From Turkey, she boarded a small boat that held 20 people and set sail into the deep waters of the Aegean Sea. But 30 minutes later, the engine stopped and the boat began to sink. Yusra dove into the cold water, and—with the help of her sister and two men—swam and pushed the boat for over three hours to reach the Greek island of Lesbos. They saved everyone aboard. Yusra eventually settled in Germany and has since worked to inspire others to pursue their dreams. Her incredible story and superior swimming skills won her the opportunity to participate in the Olympic Games. She was a member of the Refugee Olympic Team for both the 2016 Rio Games and 2021 Tokyo Games. Popole Misenga was born in the Democratic Republic of the Congo. When he was nine, the country's civil war claimed the life of his mother and left him homeless. Escaping from the war zone, he wandered alone for a week in a rainforest before being rescued and taken to a center for displaced children in the capital, Kinshasa. There, Popole discovered judo, from which he gained strength in body and mind. Judo helped me by giving me serenity, discipline, commitment—everything, he said. He trained hard and became a professional judoka. However, each time he lost a competition, his coaches would lock him in a cage for days, feeding him only coffee and bread. Finally, when he was cruelly abused for not winning medals at the 2013 World Championships in Brazil, he decided to seek protection. Popole was granted asylum in 2014 by Brazilian government and later continued judo training at a youth facility. He made his Olympic debut at Rio 2016. He also represented the Refugee Olympic Team in 2021 Tokyo Games.",
     paragraphs: [
       {
         num: 1,
-        text: `Coffee is one of the world's favorite beverages, generating millions of tons of spent coffee grounds every year. Most of this waste ends up in landfills, where it breaks down and releases <u>methane</u>, a potent greenhouse gas. In recent years, however, scientists and entrepreneurs have sought creative ways to turn spent coffee grounds into valuable resources.`
+        text: `To support refugees and people facing crises around the world, the International Olympic Committee created the Refugee Olympic Team. Refugee athletes have been invited to compete in the Olympic Games since 2016. Here are two refugee athletes and their stories.`
       },
       {
         num: 2,
-        text: `In agriculture and gardening, coffee grounds provide organic matter and nutrients such as nitrogen, potassium, and phosphorus, making them helpful as soil amendments or compost. Still, applying large amounts directly to plants can hinder growth due to caffeine and acidity. In energy production, oils extracted from spent grounds can be converted into biodiesel, while dried grounds can be pressed into briquettes for heating.`
+        text: `Yusra Mardini is a swimmer who grew up in the war-torn country of Syria. Due to the unstable political situation there, Yusra sometimes had to train in pools under roofs that had been blown open by bombings.`
       },
       {
         num: 3,
-        text: `Meanwhile, in materials and consumer products, designers blend coffee grounds with polymers or textiles to manufacture reusable cups, phone cases, and odor-absorbing footwear. Turning coffee waste into practical goods demonstrates how everyday byproducts can advance a circular economy.`
+        text: `In 2015 when she was just a 17-year-old, her house was destroyed in the civil war, so she decided to flee her home country. She managed to reach Turkey through Lebanon. From Turkey, she boarded a small boat that held 20 people and set sail into the deep waters of the Aegean Sea. But 30 minutes later, the engine stopped and the boat began to sink. Yusra dove into the cold water, and—with the help of her sister and two men—swam and pushed the boat for over three hours to reach the Greek island of Lesbos. They saved everyone aboard.`
+      },
+      {
+        num: 4,
+        text: `Yusra eventually settled in Germany and has since worked to inspire others to pursue their dreams. Her incredible story and superior swimming skills won her the opportunity to participate in the Olympic Games. She was a member of the Refugee Olympic Team for both the 2016 Rio Games and 2021 Tokyo Games.`
+      },
+      {
+        num: 5,
+        text: `Popole Misenga was born in the Democratic Republic of the Congo. When he was nine, the country's civil war claimed the life of his mother and left him homeless. Escaping from the war zone, he wandered alone for a week in a rainforest before being rescued and taken to a center for displaced children in the capital, Kinshasa.`
+      },
+      {
+        num: 6,
+        text: `There, Popole discovered judo, from which he gained strength in body and mind. "Judo helped me by giving me serenity, discipline, commitment—everything," he said. He trained hard and became a professional judoka. However, each time he lost a competition, his coaches would lock him in a cage for days, feeding him only coffee and bread. Finally, when he was cruelly abused for not winning medals at the 2013 World Championships in Brazil, he decided to seek protection.`
+      },
+      {
+        num: 7,
+        text: `Popole was granted asylum in 2014 by Brazilian government and later continued judo training at a youth facility. He made his Olympic debut at Rio 2016. He also represented the Refugee Olympic Team in 2021 Tokyo Games.`
       }
     ],
     questions: [
       {
-        num: 47, answer: 'B', answerText: '(B)',
-        stem: "What is the main purpose of the passage?",
-        stemZh: "這篇文章的主要寫作目的為何？",
-        options: [
-          { key: 'A', text: 'To compare different methods of brewing coffee.', zh: '比較沖煮咖啡的不同方法（文章未討論沖煮方式）。' },
-          { key: 'B', text: 'To highlight environmental and commercial uses of coffee waste.', zh: '凸顯咖啡廢棄物在環保與商業應用上的價值（減少掩埋溫室氣體並轉化為肥料、生質能源與環保商品）。' },
-          { key: 'C', text: 'To warn against the health risks of drinking too much coffee.', zh: '警告飲用過量咖啡的健康風險（非全文重點）。' },
-          { key: 'D', text: 'To explain why landfills are running out of space worldwide.', zh: '解釋為何全球掩埋場空間即將耗盡（非全文重點）。' }
+        num: 47,
+        qType: 'fill_blank',
+        answerText: '(A) participating（或 competing） ／ (B) abuse',
+        stem: `請根據選文內容，從兩則故事中各選出一個單詞（word），分別填入下列兩句的空格，並視語法需要作適當的字形變化，使句子語意完整、語法正確，且符合全文文意。（填空，4分）<br><div style="margin-top:0.55rem; padding:0.65rem 0.8rem; background:var(--bg-secondary); border-radius:8px; font-weight:500;">• With her amazing courage and swimming skills, Yusra Mardini was not only able to save lives but also fulfill her dream of <u>&nbsp;&nbsp;&nbsp;(A)&nbsp;&nbsp;&nbsp;</u> in the Olympic Games.<br>• Judo helped Popole Misenga to be strong both physically and mentally, and gave him the courage to escape from the <u>&nbsp;&nbsp;&nbsp;(B)&nbsp;&nbsp;&nbsp;</u> of his coaches.</div>`,
+        stemZh: `請依文意從兩則故事各挑出一個單字並作適當詞性／字形變化：（A）填入「參加／競賽」動名詞（participating 或 competing）；（B）填入「虐待」名詞（abuse）。`,
+        fields: [
+          { id: 'f47_a', label: '(A) 空格：', placeholder: '請輸入單字' },
+          { id: 'f47_b', label: '(B) 空格：', placeholder: '請輸入單字' }
         ],
-        explanation: "<strong>【主旨歸納：第一段至第三段】</strong>文章先指出咖啡渣在掩埋場會產生溫室氣體，接著介紹其在農業、能源與環保消費品上的多元再利用，最後總結其對「循環經濟（circular economy）」的貢獻，故選 <strong>(B)</strong>。"
+        explanation: `<strong>【第 47 題解析】</strong><br>• <strong>(A) <code>participating</code>（亦可用 <code>competing</code>）</strong>：第四段提到 <code>won her the opportunity to participate in the Olympic Games</code>（第一段亦有用到 <code>compete in the Olympic Games</code>）。此處位於介系詞 <code>of</code> 之後，須改為動名詞 <code>participating</code>（或 <code>competing</code>）。<br>• <strong>(B) <code>abuse</code></strong>：第六段提到 <code>when he was cruelly abused for not winning medals</code>。此處位於定冠詞 <code>the</code> 與介系詞 <code>of</code> 之間，須將動詞 <code>abuse</code> 轉為名詞 <code>abuse</code>（虐待）。`
       },
       {
-        num: 48, answer: 'B', answerText: '(B)',
-        stem: "According to the passage, what is a potential drawback of using spent coffee grounds directly in large amounts on plants?",
-        stemZh: "根據文章，將大量咖啡渣直接施用於植物上可能產生的缺點為何？",
-        options: [
-          { key: 'A', text: 'They attract harmful insects to the soil.', zh: '會吸引害蟲進入土壤（原文未提及）。' },
-          { key: 'B', text: 'They may hinder plant growth.', zh: '可能會阻礙植物生長（呼應第二段 Still, applying large amounts directly to plants can hinder growth...）。' },
-          { key: 'C', text: 'They wash away essential minerals from the roots.', zh: '會將根部的必要礦物質沖走（原文未提及）。' },
-          { key: 'D', text: 'They turn soil completely into sand.', zh: '會讓土壤完全變成沙子（原文未提及）。' }
+        num: 48,
+        qType: 'short_answer',
+        answerText: 'asylum',
+        stem: `Which word in Popole Misenga’s story means “protection given by a country or embassy to refugees from another country”?（簡答，2分）`,
+        stemZh: `在 Popole Misenga 的故事中，哪一個單字的意思是「一個國家或大使館給予來自其他國家難民的庇護」？`,
+        fields: [
+          { id: 'f48_a', label: '請寫出文中的單字：', placeholder: '請輸入單字' }
         ],
-        explanation: "<strong>【細節比對：第二段】</strong>第二段第二句明確提到 <code>Still, applying large amounts directly to plants can hinder growth due to caffeine and acidity.</code>（然而，因咖啡因與酸度影響，直接將大量咖啡渣施用於植物上可能會阻礙生長），<code>hinder plant growth</code> 對應選項 <strong>(B)</strong>。"
+        explanation: `<strong>【第 48 題解析】</strong>第七段第一句寫道 <code>Popole was granted asylum in 2014 by Brazilian government</code>（Popole 於 2014 年獲得巴西政府給予的政治庇護），因此符合題意定義的單字為 <strong><code>asylum</code></strong>。`
       },
       {
-        num: 49, isOpenHybrid: true, answer: 'methane', answerText: 'methane',
-        stem: 'Complete the sentence below with ONE word from the first paragraph.<br><span style="font-weight:500; font-size:0.95rem;">"Disposing of spent coffee grounds in landfills releases __________, which is a potent greenhouse gas."</span>',
-        stemZh: "請從第一段選出一個單字填入空格，完成句子：「將咖啡渣棄置於掩埋場會釋放出 __________，這是一種強力的溫室氣體。」",
-        inputPlaceholder: "請輸入第一段中的單字（如 methane）...",
-        referenceAnswerText: "methane（甲烷）",
-        explanation: "<strong>【文本擷取：第一段第2句】</strong>原文寫道 <code>Most of this waste ends up in landfills, where it breaks down and releases methane, a potent greenhouse gas.</code>，空格應填入 <strong>methane</strong>。"
-      },
-      {
-        num: 50, isOpenHybrid: true, answer: 'energy production, materials and consumer products', answerText: 'energy production 與 materials and consumer products',
-        stem: "According to the second and third paragraphs, identify the TWO application areas where spent coffee grounds are used to make fuel/heating blocks or everyday goods.",
-        stemZh: "根據第二段與第三段，找出咖啡渣被用來製作燃料／加熱塊或日常用品的兩個應用領域名稱。",
-        inputPlaceholder: "請輸入兩個領域名稱（例如：energy production, materials and consumer products）...",
-        referenceAnswerText: "energy production（能源生產）與 materials and consumer products（材料與消費性產品）",
-        explanation: "<strong>【跨段歸納：第二段與第三段】</strong>第二段後段以 <code>In energy production...</code> 介紹生質柴油與加熱燃料塊；第三段開頭以 <code>in materials and consumer products...</code> 介紹環保杯、手機殼與除臭鞋款，故這兩個領域為 <strong>energy production</strong> 與 <strong>materials and consumer products</strong>。"
+        num: 49,
+        qType: 'multi_choice',
+        answer: ['C', 'D'],
+        answerText: '(C), (D)',
+        stem: `請從下列(A)到(F)中，選出對Yusra Mardini 和 Popole Misenga都正確的選項。（多選題，4分）`,
+        stemZh: `請從 (A) 到 (F) 中，選出對 Yusra Mardini 與 Popole Misenga「兩人皆正確」的選項（正解：C、D）。`,
+        options: [
+          { key: 'A', text: 'Being an Olympic medalist.', zh: '成為奧運獎牌得主（兩人皆參賽，但文中未提及獲得獎牌）。' },
+          { key: 'B', text: 'Growing up in an orphanage.', zh: '在孤兒院長大（Popole 9 歲喪母後被安置於流離失所兒童中心，非在孤兒院長大；Yusra 則在敘利亞家中長大）。' },
+          { key: 'C', text: 'Joining the Olympic Games more than once.', zh: '不只一次參加奧運會（兩人皆參加了 2016 里約奧運與 2021 東京奧運）。' },
+          { key: 'D', text: 'Leaving his/her hometown because of war.', zh: '因為戰爭而離開家鄉（Yusra 逃離敘利亞內戰；Popole 逃離剛果民主共和國內戰）。' },
+          { key: 'E', text: 'Showing talent in sports after going to a foreign country.', zh: '出國後才展現運動天賦（Yusra 在敘利亞已是泳將；Popole 在首都金夏沙接觸柔道並成為職業選手，後才赴巴西）。' },
+          { key: 'F', text: 'Traveling through several countries before securing protection.', zh: '在獲得庇護前輾轉經過多個國家（Yusra 經黎巴嫩、土耳其至希臘與德國；Popole 由剛果至巴西，並非兩人都輾轉多國才獲庇護）。' }
+        ],
+        explanation: `<strong>【第 49 題多選解析（正解：C、D）】</strong><br>• <strong>(C) 正確</strong>：第四段末句指出 Yusra 參加 2016 里約與 2021 東京奧運；第七段末兩句指出 Popole 亦在 2016 里約奧運首秀並參加 2021 東京奧運，兩人皆參加兩屆奧運。<br>• <strong>(D) 正確</strong>：Yusra 因敘利亞內戰（civil war）逃離家鄉；Popole 9 歲時因剛果內戰（civil war）失去母親與家園而逃離戰區。<br>• (A)(B)(E)(F) 皆不符合「對兩人皆正確」的條件，故選 <strong>(C), (D)</strong>。`
       }
     ],
     sentences: [
       {
         pNum: 1, sNum: 1,
-        en: "Coffee is one of the world's favorite beverages, generating millions of tons of spent coffee grounds every year.",
-        zh: "咖啡是世上最受歡迎的飲品之一，每年產生數百萬噸的咖啡渣。",
+        en: "To support refugees and people facing crises around the world, the International Olympic Committee created the Refugee Olympic Team. Refugee athletes have been invited to compete in the Olympic Games since 2016.",
+        zh: "為了支持世界各地的難民與面臨危機的人們，國際奧林匹克委員會成立了「難民奧林匹克代表隊」。自 2016 年起，難民運動員便獲邀參加奧運會。",
         chunks: [
-          { text: "Coffee is one of the world's favorite beverages,", role: "主幹句（one of + 複數名詞）", type: "c1" },
-          { text: "generating millions of tons of spent coffee grounds every year.", role: "現在分詞片語表伴隨結果（spent 用作形容詞指「已使用過的／用盡的」）", type: "c2" }
+          { text: "To support refugees and people facing crises around the world,", role: "目的不定詞片語（facing crises 現在分詞片語後位修飾 people）", type: "c2" },
+          { text: "the International Olympic Committee created the Refugee Olympic Team.", role: "主幹句（成立難民奧運代表隊的緣由）", type: "c1" },
+          { text: "Refugee athletes have been invited to compete in the Olympic Games since 2016.", role: "現在完成被動式 + since 2016（自2016年起至今）", type: "c3" }
         ],
-        grammar: "<strong>spent</strong> 在此作形容詞，意為「用完的、耗盡的、泡過的」（spent coffee grounds 即「咖啡渣」）。",
-        vocabIds: ['vh1_02']
+        grammar: "1. <strong>people facing crises</strong>（= people who face crises）：現在分詞片語後位修飾 people；crisis 的複數為 <strong>crises</strong>。<br>2. <strong>since + 過去時間點</strong> 與現在完成被動式 <strong>have been invited</strong> 連用。",
+        vocabIds: ['vh1_01', 'vh1_02']
       },
       {
-        pNum: 1, sNum: 2,
-        en: "Most of this waste ends up in landfills, where it breaks down and releases methane, a potent greenhouse gas.",
-        zh: "這些廢棄物大多最終進入掩埋場，在那裡分解並釋放出甲烷——一種強力的溫室氣體。",
+        pNum: 2, sNum: 2,
+        en: "Yusra Mardini is a swimmer who grew up in the war-torn country of Syria. Due to the unstable political situation there, Yusra sometimes had to train in pools under roofs that had been blown open by bombings.",
+        zh: "尤斯拉・馬汀尼（Yusra Mardini）是一名在飽受戰火蹂躪的敘利亞長大的泳將。由於當地政局不穩，尤斯拉有時不得不在屋頂被轟炸掀開的泳池中訓練。",
         chunks: [
-          { text: "Most of this waste ends up in landfills,", role: "主幹（end up + 介系詞片語 最終落腳於…）", type: "c1" },
-          { text: "where it breaks down and releases methane,", role: "非限定關係副詞子句（break down 分解；第49題考點）", type: "c2" },
-          { text: "a potent greenhouse gas.", role: "同位語解釋 methane 屬性", type: "c3" }
+          { text: "Yusra Mardini is a swimmer who grew up in the war-torn country of Syria.", role: "人物介紹與關係子句（who 修飾 swimmer）", type: "c1" },
+          { text: "Due to the unstable political situation there,", role: "原因介系詞片語（Due to + N）", type: "c2" },
+          { text: "Yusra sometimes had to train in pools under roofs that had been blown open by bombings.", role: "訓練困境（had been blown open 過去完成被動式，表轟炸發生在訓練之前）", type: "c3" }
         ],
-        grammar: "<strong>end up in/at/doing...</strong>：最終成為／最終處於某狀態；<strong>where</strong> 補充說明掩埋場中發生的化學分解現象。",
-        vocabIds: ['vh1_01']
-      },
-      {
-        pNum: 2, sNum: 3,
-        en: "In agriculture and gardening, coffee grounds provide organic matter and nutrients such as nitrogen, potassium, and phosphorus, making them helpful as soil amendments or compost.",
-        zh: "在農業與園藝領域，咖啡渣能提供有機質以及氮、鉀、磷等養分，使其適合作為土壤改良劑或堆肥。",
-        chunks: [
-          { text: "In agriculture and gardening,", role: "應用領域 1（農業與園藝）", type: "c2" },
-          { text: "coffee grounds provide organic matter and nutrients such as nitrogen, potassium, and phosphorus,", role: "提供養分主幹", type: "c1" },
-          { text: "making them helpful as soil amendments or compost.", role: "現在分詞片語表結果（make + O + adj.）", type: "c3" }
-        ],
-        grammar: "<strong>making them helpful...</strong> 為現在分詞片語，說明提供養分所帶來的實用價值。",
+        grammar: "<strong>roofs that had been blown open</strong>：過去完成被動式（had been + p.p.），表示屋頂「先前已被炸開」，再由形容詞 open 補充說明炸開後的狀態。",
         vocabIds: ['vh1_03']
       },
       {
-        pNum: 2, sNum: 4,
-        en: "Still, applying large amounts directly to plants can hinder growth due to caffeine and acidity.",
-        zh: "然而，由於咖啡因與酸度的影響，直接將大量咖啡渣施用於植物上可能會阻礙生長。",
+        pNum: 3, sNum: 3,
+        en: "In 2015 when she was just a 17-year-old, her house was destroyed in the civil war, so she decided to flee her home country. She managed to reach Turkey through Lebanon.",
+        zh: "2015 年，當時她才 17 歲，住家在內戰中被摧毀，因此她決定逃離祖國。她設法經由黎巴嫩抵達土耳其。",
         chunks: [
-          { text: "Still, applying large amounts directly to plants", role: "轉折副詞 Still（= however）+ 動名詞片語當主詞", type: "c2" },
-          { text: "can hinder growth", role: "謂語動詞（第48題考點）", type: "c1" },
-          { text: "due to caffeine and acidity.", role: "原因片語", type: "c3" }
+          { text: "In 2015 when she was just a 17-year-old,", role: "時間背景（a 17-year-old 17歲的青少年）", type: "c2" },
+          { text: "her house was destroyed in the civil war, so she decided to flee her home country.", role: "因果連接詞 so + 逃離祖國決定（第49題 D 選項線索）", type: "c1" },
+          { text: "She managed to reach Turkey through Lebanon.", role: "manage to + V 設法成功做到（第49題 F 選項線索）", type: "c3" }
         ],
-        grammar: "<strong>Still</strong> 放在句首並以逗號隔開時，常作連接副詞表轉折（同 however）。",
+        grammar: "<strong>manage to + 原形動詞</strong>：強調克服困難後「設法成功做到某事」。",
         vocabIds: ['vh1_04']
       },
       {
-        pNum: 2, sNum: 5,
-        en: "In energy production, oils extracted from spent grounds can be converted into biodiesel, while dried grounds can be pressed into briquettes for heating.",
-        zh: "在能源生產方面，從咖啡渣中萃取出的油脂可轉化為生質柴油，而乾燥的咖啡渣則可壓製成供暖用的燃料塊。",
+        pNum: 3, sNum: 4,
+        en: "From Turkey, she boarded a small boat that held 20 people and set sail into the deep waters of the Aegean Sea. But 30 minutes later, the engine stopped and the boat began to sink.",
+        zh: "從土耳其出發，她搭上一艘可容納 20 人的小船，啟航駛入愛琴海的深處。但 30 分鐘後，引擎熄火，船開始下沉。",
         chunks: [
-          { text: "In energy production, oils extracted from spent grounds", role: "應用領域 2（第50題領域 1）+ 過去分詞片語修飾 oils", type: "c1" },
-          { text: "can be converted into biodiesel,", role: "被動轉化（convert A into B 將 A 轉化為 B）", type: "c2" },
-          { text: "while dried grounds can be pressed into briquettes for heating.", role: "對比連接詞 while + 另一種能源形式", type: "c3" }
+          { text: "From Turkey, she boarded a small boat that held 20 people", role: "登船（board 登上船／飛機；hold 在此表「容納」）", type: "c1" },
+          { text: "and set sail into the deep waters of the Aegean Sea.", role: "啟航（set sail 啟航）", type: "c2" },
+          { text: "But 30 minutes later, the engine stopped and the boat began to sink.", role: "突發危機轉折（But...）", type: "c3" }
         ],
-        grammar: "<strong>convert A into B</strong>（被動：A be converted into B）：將 A 轉換為 B。",
-        vocabIds: ['vh1_05', 'vh1_06']
+        grammar: "<strong>board + 交通工具</strong> 為及物動詞用法，不需加介系詞（例：board a boat / plane）。",
+        vocabIds: []
       },
       {
-        pNum: 3, sNum: 6,
-        en: "Meanwhile, in materials and consumer products, designers blend coffee grounds with polymers or textiles to manufacture reusable cups, phone cases, and odor-absorbing footwear.",
-        zh: "與此同時，在材料與消費性產品領域，設計師將咖啡渣與高分子材料或紡織品混合，以製造可重複使用的杯子、手機殼與除臭鞋款。",
+        pNum: 3, sNum: 5,
+        en: "Yusra dove into the cold water, and—with the help of her sister and two men—swam and pushed the boat for over three hours to reach the Greek island of Lesbos. They saved everyone aboard.",
+        zh: "尤斯拉跳入冰冷的海水中，並在姊姊與兩名男子的協助下，游了超過三個小時並推著船前進，最終抵達希臘的萊斯沃斯島（Lesbos）。他們救了船上的每一個人。",
         chunks: [
-          { text: "Meanwhile, in materials and consumer products,", role: "平行推進副詞 + 應用領域 3（第50題領域 2）", type: "c2" },
-          { text: "designers blend coffee grounds with polymers or textiles", role: "核心製程（blend A with B 將 A 與 B 混摻）", type: "c1" },
-          { text: "to manufacture reusable cups, phone cases, and odor-absorbing footwear.", role: "目的不定詞片語 + 環保商品列舉", type: "c3" }
+          { text: "Yusra dove into the cold water,", role: "跳入水中（dive 的過去式可用 dove 或 dived）", type: "c1" },
+          { text: "and—with the help of her sister and two men—swam and pushed the boat for over three hours", role: "破折號插入協助者 + 兩個並列過去式動詞（swam and pushed）", type: "c2" },
+          { text: "to reach the Greek island of Lesbos. They saved everyone aboard.", role: "目的不定詞 + 救援結果（everyone aboard 船上所有人）", type: "c3" }
         ],
-        grammar: "<strong>blend A with B</strong>：將 A 與 B 混合均勻；<strong>odor-absorbing</strong> 為複合形容詞，意為「吸味／除臭的」。",
-        vocabIds: ['vh1_07']
+        grammar: "<strong>everyone aboard</strong>：形容詞／副詞 <strong>aboard</strong>（在船上／機上）後位修飾不定代名詞 everyone。",
+        vocabIds: []
       },
       {
-        pNum: 3, sNum: 7,
-        en: "Turning coffee waste into practical goods demonstrates how everyday byproducts can advance a circular economy.",
-        zh: "將咖啡廢棄物轉化為實用商品，展現了日常副產品如何推動循環經濟。",
+        pNum: 4, sNum: 6,
+        en: "Yusra eventually settled in Germany and has since worked to inspire others to pursue their dreams. Her incredible story and superior swimming skills won her the opportunity to participate in the Olympic Games. She was a member of the Refugee Olympic Team for both the 2016 Rio Games and 2021 Tokyo Games.",
+        zh: "尤斯拉最終在德國定居，從那時起便致力於激勵他人追逐夢想。她令人難以置信的故事與高超的泳技，為她贏得了參加奧運的機會。她曾是 2016 里約奧運與 2021 東京奧運難民奧林匹克代表隊的成員。",
         chunks: [
-          { text: "Turning coffee waste into practical goods", role: "動名詞片語當單數主詞", type: "c2" },
-          { text: "demonstrates", role: "單數動詞（證明、展現）", type: "c1" },
-          { text: "how everyday byproducts can advance a circular economy.", role: "間接問句當受詞（第47題主旨呼應）", type: "c3" }
+          { text: "Yusra eventually settled in Germany and has since worked to inspire others to pursue their dreams.", role: "定居與影響力（settle in 定居；inspire sb to V 激勵某人做…）", type: "c2" },
+          { text: "Her incredible story and superior swimming skills won her the opportunity to participate in the Olympic Games.", role: "第47題 (A) participating 線索（win sb sth 為某人贏得某物）", type: "c1" },
+          { text: "She was a member of the Refugee Olympic Team for both the 2016 Rio Games and 2021 Tokyo Games.", role: "第49題 (C) 參賽經歷線索（both A and B）", type: "c3" }
         ],
-        grammar: "<strong>turn A into B</strong>：將 A 轉化為 B；<strong>how + S + V</strong> 引導名詞子句作 demonstrates 的受詞。",
-        vocabIds: ['vh1_08']
+        grammar: "1. <strong>has since worked</strong>：since 在此作副詞，意為「自此以後」，搭配現在完成式。<br>2. <strong>both... and...</strong>：兩者皆是。",
+        vocabIds: ['vh1_05']
+      },
+      {
+        pNum: 5, sNum: 7,
+        en: "Popole Misenga was born in the Democratic Republic of the Congo. When he was nine, the country's civil war claimed the life of his mother and left him homeless. Escaping from the war zone, he wandered alone for a week in a rainforest before being rescued and taken to a center for displaced children in the capital, Kinshasa.",
+        zh: "波波勒・米森加（Popole Misenga）出生於剛果民主共和國。九歲時，該國內戰奪走了母親的生命，並使他無家可歸。在逃離戰區的過程中，他在熱帶雨林中獨自流浪了一週，隨後才獲救並被送到首都金夏沙（Kinshasa）的流離失所兒童中心。",
+        chunks: [
+          { text: "Popole Misenga was born in the Democratic Republic of the Congo. When he was nine, the country's civil war claimed the life of his mother and left him homeless.", role: "童年戰亂遭遇（claim one's life 奪走某人性命；leave + O + adj. 使…處於某狀態）", type: "c1" },
+          { text: "Escaping from the war zone,", role: "現在分詞片語放句首（表時間／伴隨）", type: "c2" },
+          { text: "he wandered alone for a week in a rainforest before being rescued and taken to a center for displaced children in the capital, Kinshasa.", role: "before + 動名詞被動式（being rescued and taken）", type: "c3" }
+        ],
+        grammar: "<strong>before being rescued and taken...</strong>：介系詞 before 後接動名詞被動式，說明獲救與被安置的歷程。",
+        vocabIds: ['vh1_06']
+      },
+      {
+        pNum: 6, sNum: 8,
+        en: "There, Popole discovered judo, from which he gained strength in body and mind. 'Judo helped me by giving me serenity, discipline, commitment—everything,' he said. He trained hard and became a professional judoka.",
+        zh: "在那裡，波波勒接觸到了柔道，並從中獲得了身心力量。「柔道給了我平靜、紀律、投入——一切的一切，幫助了我，」他說。他刻苦訓練並成為一名職業柔道選手。",
+        chunks: [
+          { text: "There, Popole discovered judo, from which he gained strength in body and mind.", role: "介系詞＋關代 from which（= from judo）", type: "c1" },
+          { text: "'Judo helped me by giving me serenity, discipline, commitment—everything,' he said.", role: "引述柔道帶來的內在力量（by + V-ing 表方式）", type: "c2" },
+          { text: "He trained hard and became a professional judoka.", role: "成為職業柔道選手（第49題 E 選項辨析線索）", type: "c3" }
+        ],
+        grammar: "<strong>from which he gained strength...</strong>：關係代名詞 which 指代先行詞 judo，因搭配動詞片語 gain strength from... 而將介系詞 from 提前。",
+        vocabIds: ['vh1_07', 'vh1_08', 'vh1_09']
+      },
+      {
+        pNum: 6, sNum: 9,
+        en: "However, each time he lost a competition, his coaches would lock him in a cage for days, feeding him only coffee and bread. Finally, when he was cruelly abused for not winning medals at the 2013 World Championships in Brazil, he decided to seek protection.",
+        zh: "然而，每當他輸掉比賽，教練就會把他關在籠子裡好幾天，只給他咖啡和麵包。最後，當他在 2013 年巴西世界錦標賽未能奪牌而遭到殘酷虐待時，他決定尋求庇護。",
+        chunks: [
+          { text: "However, each time he lost a competition,", role: "轉折 + 時間副詞片語（each time 每當…）", type: "c2" },
+          { text: "his coaches would lock him in a cage for days, feeding him only coffee and bread.", role: "過去反覆發生的行為（would 表過去習慣；feeding... 分詞片語表伴隨）", type: "c1" },
+          { text: "Finally, when he was cruelly abused for not winning medals at the 2013 World Championships in Brazil, he decided to seek protection.", role: "第47題 (B) abuse 與第49題 (D) 線索", type: "c3" }
+        ],
+        grammar: "1. <strong>each time + 子句</strong>：每次／每當…（可直接作時間連接詞）。<br>2. <strong>for not winning medals</strong>：介系詞 for 後接否定動名詞 not + V-ing。",
+        vocabIds: ['vh1_10']
+      },
+      {
+        pNum: 7, sNum: 10,
+        en: "Popole was granted asylum in 2014 by Brazilian government and later continued judo training at a youth facility. He made his Olympic debut at Rio 2016. He also represented the Refugee Olympic Team in 2021 Tokyo Games.",
+        zh: "波波勒於 2014 年獲得巴西政府給予政治庇護，之後在青年訓練中心繼續接受柔道訓練。他在 2016 里約奧運完成了奧運首秀，也代表難民奧林匹克代表隊參加了 2021 東京奧運。",
+        chunks: [
+          { text: "Popole was granted asylum in 2014 by Brazilian government", role: "第48題 asylum 與第49題 (F) 線索（grant sb asylum 給予某人庇護）", type: "c1" },
+          { text: "and later continued judo training at a youth facility.", role: "後續訓練（continue + N）", type: "c2" },
+          { text: "He made his Olympic debut at Rio 2016. He also represented the Refugee Olympic Team in 2021 Tokyo Games.", role: "第49題 (C) 兩屆奧運參賽線索", type: "c3" }
+        ],
+        grammar: "<strong>make one's debut</strong>：初次登台／亮相。",
+        vocabIds: ['vh1_11', 'vh1_12']
       }
     ],
     discourseAnalysis: {
-      overallStructure: "<strong>「掩埋溫室氣體問題導入（第一段） → 農業與能源雙軌應用（第二段） → 材料商品與循環經濟總結（第三段）」</strong>的混合題型結構。兼顧選擇題（第 47、48 題）與文本擷取／跨段歸納題（第 49、50 題）。",
+      overallStructure: "<strong>「難民奧運代表隊緣起（第一段） → 泳將 Yusra Mardini 故事（第二至四段） → 柔道選手 Popole Misenga 故事（第五至七段）」</strong>的平行雙人物敘事（Parallel Biographical Narrative）架構。混合題常考「跨段落資訊整合與比對」（如第 49 題要求同時檢核兩位主角的共同經歷與差異）。",
       paragraphsBreakdown: [
         {
-          paraTitle: "第一段：現況與環保痛點（Problem & Opportunity）",
-          internalLogic: "先點出咖啡渣龐大的產量與掩埋釋放 <code>methane</code> 的問題，再以 <code>however</code> 帶出轉化為資源的契機。"
+          paraTitle: "第一段：政策背景與代表隊成立（Background & Purpose）",
+          internalLogic: "先點出國際奧會成立難民代表隊的目的（支持難民與危機族群）與起始年份（2016），再以 <code>Here are two refugee athletes and their stories.</code> 領出下文兩位主角。"
         },
         {
-          paraTitle: "第二段：農業園藝與能源生產（Agriculture & Energy）",
-          internalLogic: "先說明養分與直接大量施用的限制（<code>hinder growth</code>），再以 <code>In energy production</code> 帶出生質柴油與燃料塊。"
+          paraTitle: "第二至四段：Yusra Mardini（敘利亞泳將 → 渡海救人 → 兩屆奧運）",
+          internalLogic: "依時間與事件發展推進：戰亂下苦練（第2段）→ 2015 年逃難遇險並游泳推船救人（第3段）→ 定居德國並代表難民隊出戰 2016、2021 奧運（第4段）。"
         },
         {
-          paraTitle: "第三段：材料商品與循環經濟收尾（Materials & Circular Economy）",
-          internalLogic: "以 <code>Meanwhile, in materials and consumer products</code> 帶出日常環保商品，最後總結日常副產品如何推動循環經濟。"
+          paraTitle: "第五至七段：Popole Misenga（剛果內戰孤兒 → 柔道重拾力量 → 獲庇護與兩屆奧運）",
+          internalLogic: "同樣依生命歷程推進：9 歲逢內戰失親並於雨林獲救（第5段）→ 練柔道卻遭教練關籠虐待，2013 世錦賽後尋求庇護（第6段）→ 2014 年獲巴西庇護並出戰 2016、2021 奧運（第7段）。"
         }
       ]
     }
@@ -3784,6 +3860,9 @@ function resetCurrentSectionAnswers() {
       delete revealedMap[p.id];
       p.questions.forEach(q => {
         delete userAnswersMap[`p_${q.num}`];
+        delete userAnswersMap[`hf_${q.num}`];
+        delete userAnswersMap[`hm_${q.num}`];
+        delete revealedMap[`hq_${q.num}`];
       });
     });
   }
@@ -3962,8 +4041,15 @@ function syncPassageSlotsAndBank(p) {
           slot.classList.add('wrong');
         }
       }
+    } else if (p.isHybrid) {
+      if (revealedMap[`hq_${q.num}`]) {
+        slot.textContent = `${q.num}. 已看解析 ✍`;
+        slot.classList.add('filled');
+      } else {
+        slot.textContent = `${q.num} ✍`;
+      }
     } else {
-      // 一般綜合測驗（即時作答）
+      // 一般綜合測驗／閱讀測驗（即時作答）
       if (chosenKey) {
         slot.textContent = `${q.num}. ${q.answerText} ✍`;
         if (chosenKey === q.answer) slot.classList.add('filled');
@@ -4039,8 +4125,8 @@ function renderPassageSection() {
       </button>
     ` : '';
 
-    // 閱讀測驗專屬題號按鈕列 (35 ✍ ~ 38 ✍)，緊貼文章下方，點擊即開全螢幕作答視窗
-    const readingQuestionsBarHTML = p.isReadingComp ? `
+    // 閱讀測驗與混合題專屬題號按鈕列 (35 ✍ ~ 49 ✍)，緊貼文章下方，點擊即開全螢幕作答視窗
+    const readingQuestionsBarHTML = (p.isReadingComp || p.isHybrid) ? `
       <div class="reading-q-bar">
         <span class="reading-q-bar-label">📝 點選題號作答：</span>
         ${p.questions.map(qItem => `
@@ -4049,7 +4135,7 @@ function renderPassageSection() {
       </div>
     ` : '';
 
-    const guideTipHTML = p.isReadingComp
+    const guideTipHTML = (p.isReadingComp || p.isHybrid)
       ? `💡 讀完文章後，點擊下方 <strong>題號 ✍</strong> 即可彈出全螢幕題目作答並立即查看解析，無需上下滑動頁面。`
       : `💡 點擊文章中的 <strong>題號 ✍</strong> 即可直接彈出選項作答，無需上下滑動頁面。`;
 
@@ -4118,6 +4204,79 @@ function openPassageQuizModal(pid, qnum) {
   if (!q) return;
 
   const renderQuizBody = (chosenKey) => {
+    // 混合題（填空、簡答、多選題）專屬渲染
+    if (passage.isHybrid) {
+      const hybridRevealed = Boolean(revealedMap[`hq_${q.num}`]);
+      const stemZhHTML = (hybridRevealed && q.stemZh)
+        ? `<div class="sentence-zh-box" style="margin-top:0.55rem; margin-bottom:0;"><strong>🇹🇼 題意說明：</strong>${q.stemZh}</div>`
+        : '';
+
+      const promptCardHTML = `
+        <div class="sent-breakdown-card" style="margin-bottom:0.9rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.35rem;">
+            <span class="q-badge">第 ${q.num} 題</span>
+            <button class="tts-btn" data-speak="${escapeAttr(q.stem.replace(/<[^>]*>/g, ' '))}">🔊 朗讀題目</button>
+          </div>
+          <div style="font-weight:700; font-size:1.03rem; line-height:1.7;">${q.stem}</div>
+          ${stemZhHTML}
+        </div>
+      `;
+
+      let interactiveAreaHTML = '';
+      if (q.qType === 'fill_blank' || q.qType === 'short_answer') {
+        const savedInputs = userAnswersMap[`hf_${q.num}`] || {};
+        interactiveAreaHTML = `
+          <div class="sent-breakdown-card" style="margin-bottom:0.85rem;">
+            ${q.fields.map(f => `
+              <div class="hybrid-field-row">
+                <label style="font-size:0.9rem; font-weight:700; color:var(--accent-primary);">${f.label}</label>
+                <input type="text" class="hybrid-input" data-fid="${f.id}" value="${escapeAttr(savedInputs[f.id] || '')}" placeholder="${escapeAttr(f.placeholder)}">
+              </div>
+            `).join('')}
+          </div>
+          <button class="hybrid-submit-btn" id="btnHybridReveal">👁️ 核對參考答案與解題關鍵</button>
+        `;
+      } else if (q.qType === 'multi_choice') {
+        const pickedSet = new Set(userAnswersMap[`hm_${q.num}`] || []);
+        const ansSet = new Set(q.answer || []);
+        interactiveAreaHTML = `
+          <div class="options-grid single-col" id="modalHybridMultiOptions">
+            ${q.options.map(opt => {
+              let cls = '';
+              if (hybridRevealed) {
+                if (ansSet.has(opt.key)) cls = 'correct';
+                else if (pickedSet.has(opt.key)) cls = 'wrong';
+              } else if (pickedSet.has(opt.key)) {
+                cls = 'multi-picked';
+              }
+              return `
+                <button class="opt-btn ${cls}" style="flex-direction:column; align-items:flex-start;" data-key="${opt.key}">
+                  <span><strong>(${opt.key})</strong> ${opt.text}</span>
+                  <span class="opt-zh ${hybridRevealed ? '' : 'hidden'}" style="font-size:0.85rem; display:block; margin-top:0.35rem; color:var(--text-secondary);">${opt.zh}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <button class="hybrid-submit-btn" id="btnHybridReveal">📢 確認送出並揭曉答案</button>
+        `;
+      }
+
+      const refAnsBoxHTML = hybridRevealed ? `
+        <div style="background:var(--success-bg); color:var(--success-text); padding:0.7rem 0.9rem; border-radius:10px; margin-bottom:0.85rem; font-weight:800;">
+          🎯 參考答案：${q.answerText}
+        </div>
+      ` : '';
+
+      return `
+        ${promptCardHTML}
+        ${interactiveAreaHTML}
+        ${refAnsBoxHTML}
+        <div id="modalQuizExp" class="${hybridRevealed ? '' : 'hidden'}" style="font-size:0.94rem; background:var(--bg-tertiary); padding:0.9rem; border-radius:10px; border-left:4px solid var(--success-text); line-height:1.65;">
+          <strong>✅ 解題關鍵：</strong>${q.explanation}
+        </div>
+      `;
+    }
+
     const isBanked = Boolean(passage.isDelayedReveal);
     const isRevealed = isBanked ? Boolean(revealedMap[passage.id]) : Boolean(chosenKey);
 
@@ -4151,31 +4310,6 @@ function openPassageQuizModal(pid, qnum) {
         <div class="sent-breakdown-card" style="margin-bottom:0.9rem;">
           <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.3rem;">題目所在語境：</div>
           <div style="font-weight:600; line-height:1.7;">${displaySnippet}</div>
-        </div>
-      `;
-    }
-
-    if (q.isOpenHybrid) {
-      const savedText = userAnswersMap[`p_${q.num}`] || '';
-      const isSubmitted = Boolean(savedText) || Boolean(revealedMap[`q_${q.num}`]);
-      return `
-        ${promptCardHTML}
-        <div class="hybrid-input-box">
-          <label for="hybridAnswerInput" style="font-size:0.88rem; font-weight:800; color:var(--accent-primary);">
-            ✍️ 你的作答內容：
-          </label>
-          <input type="text" id="hybridAnswerInput" class="hybrid-text-input"
-                 value="${escapeAttr(savedText)}"
-                 placeholder="${escapeAttr(q.inputPlaceholder || '請輸入答案...')}">
-          <div style="margin-top:0.75rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
-            <button class="reveal-btn ${isSubmitted ? 'revealed' : ''}" id="btnSubmitHybrid">
-              ${isSubmitted ? '✅ 已核對參考答案' : '📢 送出並核對參考答案'}
-            </button>
-          </div>
-        </div>
-        <div id="modalQuizExp" class="${isSubmitted ? '' : 'hidden'}" style="font-size:0.94rem; background:var(--bg-tertiary); padding:0.9rem; border-radius:10px; border-left:4px solid var(--success-text); line-height:1.65;">
-          <div style="margin-bottom:0.45rem;"><strong>📌 參考答案：</strong>${q.referenceAnswerText || q.answerText}</div>
-          <div><strong>✅ 解題關鍵：</strong>${q.explanation}</div>
         </div>
       `;
     }
@@ -4232,22 +4366,49 @@ function openPassageQuizModal(pid, qnum) {
 
   const bindModalOptions = () => {
     const bodyEl = document.getElementById('globalModalBody');
-    const hybridBtn = bodyEl.querySelector('#btnSubmitHybrid');
-    if (hybridBtn) {
-      hybridBtn.addEventListener('click', () => {
-        const inputEl = bodyEl.querySelector('#hybridAnswerInput');
-        const val = inputEl ? inputEl.value.trim() : '';
-        if (val) userAnswersMap[`p_${q.num}`] = val;
-        revealedMap[`q_${q.num}`] = true;
-        const slot = document.getElementById(`slot-${q.num}`);
-        if (slot) {
-          slot.classList.remove('pending', 'wrong');
-          slot.classList.add('filled');
-        }
-        bodyEl.innerHTML = `<div class="modal-body-inner">${renderQuizBody(userAnswersMap[`p_${q.num}`] || 'checked')}</div>`;
-        bindModalOptions();
+
+    if (passage.isHybrid) {
+      // 儲存文字輸入框內容
+      bodyEl.querySelectorAll('.hybrid-input').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const cur = userAnswersMap[`hf_${q.num}`] || {};
+          cur[inp.dataset.fid] = inp.value;
+          userAnswersMap[`hf_${q.num}`] = cur;
+        });
       });
+
+      // 多選題切換選項
+      bodyEl.querySelectorAll('#modalHybridMultiOptions .opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (revealedMap[`hq_${q.num}`]) return;
+          const k = btn.dataset.key;
+          const set = new Set(userAnswersMap[`hm_${q.num}`] || []);
+          if (set.has(k)) set.delete(k);
+          else set.add(k);
+          userAnswersMap[`hm_${q.num}`] = Array.from(set);
+          bodyEl.innerHTML = `<div class="modal-body-inner">${renderQuizBody(null)}</div>`;
+          bindModalOptions();
+        });
+      });
+
+      // 揭曉混合題答案與解析
+      const btnRev = bodyEl.querySelector('#btnHybridReveal');
+      if (btnRev) {
+        btnRev.addEventListener('click', () => {
+          revealedMap[`hq_${q.num}`] = true;
+          const slot = document.getElementById(`slot-${q.num}`);
+          if (slot) {
+            slot.classList.remove('pending', 'wrong');
+            slot.classList.add('filled');
+            slot.textContent = `${q.num}. 已看解析 ✍`;
+          }
+          bodyEl.innerHTML = `<div class="modal-body-inner">${renderQuizBody(null)}</div>`;
+          bindModalOptions();
+        });
+      }
+      return;
     }
+
     bodyEl.querySelectorAll('#modalQuizOptions .opt-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const chosen = btn.dataset.key;
