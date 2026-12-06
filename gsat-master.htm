@@ -459,6 +459,77 @@
     margin-left: 0.35rem;
   }
 
+  /* 篇章結構 (A~D 句子選項) 專用樣式 */
+  .discourse-bank-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    width: 100%;
+  }
+  .wb-sentence-chip {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.45rem 0.7rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+    transition: all 0.15s;
+  }
+  .wb-sentence-chip.used {
+    opacity: 0.5;
+    text-decoration: line-through;
+    background: var(--bg-tertiary);
+    color: var(--text-muted);
+    border-color: var(--border-color);
+  }
+  .options-grid.single-col {
+    grid-template-columns: 1fr;
+  }
+
+  /* 閱讀測驗題號列 (35 ✍ ~ 38 ✍) 與圖示選項樣式 */
+  .reading-q-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.75rem 0.9rem;
+    background: var(--bg-tertiary);
+    border-radius: 12px;
+    margin-bottom: 0.85rem;
+  }
+  .reading-q-bar-label {
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--accent-primary);
+    margin-right: 0.25rem;
+  }
+  .q35-visual-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+    margin-top: 0.65rem;
+  }
+  .q35-fig-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.5rem;
+    text-align: center;
+  }
+  .q35-fig-card svg {
+    width: 100%;
+    max-width: 130px;
+    height: 125px;
+    display: block;
+    margin: 0 auto 0.25rem;
+  }
+  .q35-fig-caption {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+
   /* Options Grid */
   .options-grid {
     display: grid;
@@ -1018,8 +1089,8 @@ const SECTIONS_META = [
   { id: 'sec02_cloze1',    order: 2,  title: '(2) 綜合測驗一', type: 'passage_q', ready: true },
   { id: 'sec03_cloze2',    order: 3,  title: '(3) 綜合測驗二', type: 'passage_q', ready: true },
   { id: 'sec04_banked',    order: 4,  title: '(4) 文意選填',   type: 'passage_q', ready: true },
-  { id: 'sec05_discourse', order: 5,  title: '(5) 篇章結構',   type: 'passage_q', ready: false },
-  { id: 'sec06_reading1',  order: 6,  title: '(6) 閱讀測驗一', type: 'passage_q', ready: false },
+  { id: 'sec05_discourse', order: 5,  title: '(5) 篇章結構',   type: 'passage_q', ready: true },
+  { id: 'sec06_reading1',  order: 6,  title: '(6) 閱讀測驗一', type: 'passage_q', ready: true },
   { id: 'sec07_reading2',  order: 7,  title: '(7) 閱讀測驗二', type: 'passage_q', ready: false },
   { id: 'sec08_reading3',  order: 8,  title: '(8) 閱讀測驗三', type: 'passage_q', ready: false },
   { id: 'sec09_hybrid',    order: 9,  title: '(9) 混合題',     type: 'passage_q', ready: false },
@@ -1126,7 +1197,45 @@ const VOCAB_SEED = [
   { id: 'vb1_15', sectionId: 'sec04_banked', qNum: 28, word: 'evolve', syllables: 'e-volve', pos: 'v.', cefr: 'B2', zh: '演變、進化、逐步發展', collocations: ['evolve into + N (演變成…)', 'continue to evolve (持續演進)'], context: "Stunt technology has continued to evolve into the present day." },
   { id: 'vb1_16', sectionId: 'sec04_banked', qNum: 29, word: 'lifelike', syllables: 'life-like', pos: 'adj.', cefr: 'C1', zh: '逼真的、栩栩如生的', collocations: ['lifelike scenes / images (逼真的場景／影像)'], context: "Modern CGI makes it possible to create very lifelike action scenes." },
   { id: 'vb1_17', sectionId: 'sec04_banked', qNum: 30, word: 'realism', syllables: 're-al-ism', pos: 'n.', cefr: 'C1', zh: '真實感、寫實主義', collocations: ['demand for realism (對真實感的需求)'], context: "Audiences still appreciate the realism of an actual stunt over computer graphics." },
-  { id: 'vb1_18', sectionId: 'sec04_banked', qNum: 30, word: 'sensation', syllables: 'sen-sa-tion', pos: 'n.', cefr: 'B2', zh: '感覺、刺激感；轟動', collocations: ['thrilling sensation (令人腎上腺素飆升的刺激感)', 'cause a sensation (引起轟動)'], context: "Nothing beats the thrilling sensation of watching a real stunt performed live." }
+  { id: 'vb1_18', sectionId: 'sec04_banked', qNum: 30, word: 'sensation', syllables: 'sen-sa-tion', pos: 'n.', cefr: 'B2', zh: '感覺、刺激感；轟動', collocations: ['thrilling sensation (令人腎上腺素飆升的刺激感)', 'cause a sensation (引起轟動)'], context: "Nothing beats the thrilling sensation of watching a real stunt performed live." },
+
+  // -------------------- (5) 篇章結構：日本盂蘭盆節 Obon (第 31~34 題) --------------------
+  { id: 'vd1_01', sectionId: 'sec05_discourse', qNum: 31, word: 'spirit', syllables: 'spir-it', pos: 'n.', cefr: 'B1', zh: '靈魂、精神、神靈', collocations: ['honor the spirits of the dead (緬懷亡靈)', 'team spirit (團隊精神)'], context: "Obon is a Japanese holiday that honors the spirits of the dead." },
+  { id: 'vd1_02', sectionId: 'sec05_discourse', qNum: 31, word: 'originate', syllables: 'o-rig-i-nate', pos: 'v.', cefr: 'B2', zh: '起源於、發源於', collocations: ['originate from + N (起源於…)', 'originate in + 地點/時間 (發源於…)'], context: "Originating from the Chinese Ghost Festival, Obon has become a time of family reunion." },
+  { id: 'vd1_03', sectionId: 'sec05_discourse', qNum: 31, word: 'reunion', syllables: 're-un-ion', pos: 'n.', cefr: 'B2', zh: '團聚、重逢', collocations: ['family reunion (家庭團聚)', 'class reunion (同學會)'], context: "During Obon, many people travel back to their hometowns for a family reunion." },
+  { id: 'vd1_04', sectionId: 'sec05_discourse', qNum: 32, word: 'bonfire', syllables: 'bon-fire', pos: 'n.', cefr: 'B2', zh: '營火、篝火', collocations: ['make a small bonfire (生起一小堆篝火)'], context: "People make a small bonfire in front of their house to guide spirits home." },
+  { id: 'vd1_05', sectionId: 'sec05_discourse', qNum: 32, word: 'cemetery', syllables: 'cem-e-ter-y', pos: 'n.', cefr: 'B2', zh: '墓地、公墓', collocations: ['visit the cemetery (掃墓、前往墓園)'], context: "Some people also visit the cemetery to clean up the family graves." },
+  { id: 'vd1_06', sectionId: 'sec05_discourse', qNum: 32, word: 'ancestor', syllables: 'an-ces-tor', pos: 'n.', cefr: 'B1', zh: '祖先、先人', collocations: ['pray for their ancestors (為祖先祈福)'], context: "Families gather to clean the graves and pray for their ancestors." },
+  { id: 'vd1_07', sectionId: 'sec05_discourse', qNum: 32, word: 'altar', syllables: 'al-tar', pos: 'n.', cefr: 'C1', zh: '祭壇、神桌', collocations: ['house altars and temples (家中神桌與寺廟)'], context: "Food offerings are presented at house altars and temples during the festival." },
+  { id: 'vd1_08', sectionId: 'sec05_discourse', qNum: 32, word: 'offering', syllables: 'of-fer-ing', pos: 'n.', cefr: 'B2', zh: '祭品、供品；提供物', collocations: ['food offerings (食物供品)', 'make an offering (獻上供品)'], context: "Paper lanterns and offerings are sent floating down rivers." },
+  { id: 'vd1_09', sectionId: 'sec05_discourse', qNum: 33, word: 'lantern', syllables: 'lan-tern', pos: 'n.', cefr: 'B1', zh: '燈籠、提燈', collocations: ['paper lanterns (紙燈籠)', 'sky lantern (天燈)'], context: "Paper lanterns are sent floating down rivers to accompany the ancestors' spirits." },
+  { id: 'vd1_10', sectionId: 'sec05_discourse', qNum: 33, word: 'rhythm', syllables: 'rhyth-m', pos: 'n.', cefr: 'B2', zh: '節奏、韻律', collocations: ['based on the rhythms of taiko drums (以太鼓的節奏為基礎)'], context: "The style of the dances is normally based on the rhythms of taiko drums." },
+  { id: 'vd1_11', sectionId: 'sec05_discourse', qNum: 33, word: 'banner', syllables: 'ban-ner', pos: 'n.', cefr: 'B2', zh: '橫幅、旗幟、布條', collocations: ['lanterns and banners strung all around (四周掛滿燈籠與旗幟)'], context: "Performers usually play on a tall stage with lanterns and banners strung all around." },
+  { id: 'vd1_12', sectionId: 'sec05_discourse', qNum: 33, word: 'participant', syllables: 'par-tic-i-pant', pos: 'n.', cefr: 'B2', zh: '參與者、參加人員', collocations: ['participants dressed in kimonos (身穿和服的參與者)'], context: "Participants are encouraged to dance to the music around the stage." },
+  { id: 'vd1_13', sectionId: 'sec05_discourse', qNum: 34, word: 'deceased', syllables: 'de-ceased', pos: 'adj./n.', cefr: 'C1', zh: '已故的；亡者（the deceased）', collocations: ['dedicated to the deceased (獻給亡者的)'], context: "Originally dedicated to the deceased, the dances have now become a summer symbol." },
+
+  // -------------------- (6) 閱讀測驗一：東非馬賽人 Maasai 文化與服飾 (第 35~38 題) --------------------
+  { id: 'vr1_01', sectionId: 'sec06_reading1', qNum: 35, word: 'savannah', syllables: 'sa-van-nah', pos: 'n.', cefr: 'C1', zh: '熱帶稀樹草原', collocations: ['stand proud in the savannah (傲立於稀樹草原上)'], context: "Standing proud in the savannah with their red blankets and painted shields, the Maasai people are well-known." },
+  { id: 'vr1_02', sectionId: 'sec06_reading1', qNum: 35, word: 'shield', syllables: 'shield', pos: 'n./v.', cefr: 'B2', zh: '盾牌；保護、遮蔽', collocations: ['spear and shield (長矛與盾牌)', 'painted shields (彩繪盾牌)'], context: "A Maasai warrior is rarely seen without his spear and shield." },
+  { id: 'vr1_03', sectionId: 'sec06_reading1', qNum: 35, word: 'remark', syllables: 're-mark', pos: 'v./n.', cefr: 'B2', zh: '評論、說道；言論', collocations: ['as remarked by + 人名 (正如…所評論的)'], context: "Their unique style, as remarked by Karen Blixen, has grown from the inside." },
+  { id: 'vr1_04', sectionId: 'sec06_reading1', qNum: 36, word: 'semi-nomadic', syllables: 'sem-i-no-mad-ic', pos: 'adj.', cefr: 'C1', zh: '半游牧的', collocations: ['a semi-nomadic group / tribe (半游牧族群／部落)'], context: "The Maasai are a semi-nomadic group in Kenya and northern Tanzania." },
+  { id: 'vr1_05', sectionId: 'sec06_reading1', qNum: 36, word: 'herd', syllables: 'herd', pos: 'n./v.', cefr: 'B2', zh: '獸群、牧群；放牧', collocations: ['the meat, blood, and milk of their herds (牲畜群的肉、血與奶)'], context: "They wander in bands and live almost entirely on the meat, blood, and milk of their herds." },
+  { id: 'vr1_06', sectionId: 'sec06_reading1', qNum: 36, word: 'slavery', syllables: 'slav-er-y', pos: 'n.', cefr: 'B2', zh: '奴隸制度、奴役', collocations: ['stand strong against slavery (堅定抵禦奴隸制度)'], context: "Over the years, the fearless tribesmen have stood strong against slavery." },
+  { id: 'vr1_07', sectionId: 'sec06_reading1', qNum: 36, word: 'urge', syllables: 'urge', pos: 'v./n.', cefr: 'B2', zh: '敦促、力勸；強烈衝動', collocations: ['resist the urging of (抗拒…的敦促／勸說)', 'urge sb to + V (敦促某人做…)'], context: "They resisted the urging of the Kenyan and Tanzanian governments to adopt a modern lifestyle." },
+  { id: 'vr1_08', sectionId: 'sec06_reading1', qNum: 36, word: 'retain', syllables: 're-tain', pos: 'v.', cefr: 'B2', zh: '保留、保持、留存', collocations: ['retain most of their traditions (保留了大部分傳統)'], context: "In fact, they are one of the few tribes that have retained most of their traditions." },
+  { id: 'vr1_09', sectionId: 'sec06_reading1', qNum: 36, word: 'single-handedly', syllables: 'sin-gle-hand-ed-ly', pos: 'adv.', cefr: 'C1', zh: '單槍匹馬地、獨自一人地', collocations: ['single-handedly kill a lion (獨力獵殺一頭獅子)'], context: "The only way for a Maasai boy to achieve warrior status was to single-handedly kill a lion with his spear." },
+  { id: 'vr1_10', sectionId: 'sec06_reading1', qNum: 35, word: 'spear', syllables: 'spear', pos: 'n.', cefr: 'B2', zh: '長矛、標槍', collocations: ['kill a lion with his spear (用長矛獵殺獅子)'], context: "A Maasai warrior is rarely seen without his spear and shield." },
+  { id: 'vr1_11', sectionId: 'sec06_reading1', qNum: 37, word: 'recognizable', syllables: 'rec-og-niz-a-ble', pos: 'adj.', cefr: 'B2', zh: '容易辨認的、可識別的', collocations: ['the most recognizable piece of clothing (最具辨識度的服飾)'], context: "The most recognizable piece of clothing is the shúkà, a sheet of fabric worn wrapped around the body." },
+  { id: 'vr1_12', sectionId: 'sec06_reading1', qNum: 37, word: 'fabric', syllables: 'fab-ric', pos: 'n.', cefr: 'B2', zh: '布料、織物', collocations: ['a sheet of fabric (一塊布料)'], context: "The shúkà is a colorful sheet of fabric worn wrapped around the body." },
+  { id: 'vr1_13', sectionId: 'sec06_reading1', qNum: 37, word: 'striped', syllables: 'striped', pos: 'adj.', cefr: 'B1', zh: '有條紋的', collocations: ['checked, striped, or patterned cloth (格紋、條紋或圖案布料)'], context: "Women generally opt for checked, striped, or patterned pieces of cloth." },
+  { id: 'vr1_14', sectionId: 'sec06_reading1', qNum: 37, word: 'ritual', syllables: 'rit-u-al', pos: 'n./adj.', cefr: 'B2', zh: '儀式、典禮；例行公事', collocations: ['a ritual signifying their coming of age (象徵成年的儀式)'], context: "Young men wear black for several months after a ritual signifying their coming of age." },
+  { id: 'vr1_15', sectionId: 'sec06_reading1', qNum: 37, word: 'signify', syllables: 'sig-ni-fy', pos: 'v.', cefr: 'C1', zh: '象徵、表示、意味著', collocations: ['signify one’s coming of age (象徵某人成年)'], context: "This traditional ritual signifies a young man's coming of age in the tribe." },
+  { id: 'vr1_16', sectionId: 'sec06_reading1', qNum: 38, word: 'finery', syllables: 'fin-er-y', pos: 'n.', cefr: 'C1', zh: '華麗服飾、盛裝', collocations: ['weapons and finery (武器與華美服飾)'], context: "Their weapons and finery are as much a part of their being as are a stag's antlers." },
+  { id: 'vr1_17', sectionId: 'sec06_reading1', qNum: 38, word: 'antler', syllables: 'ant-ler', pos: 'n.', cefr: 'C1', zh: '鹿角（尤指雄鹿分叉的角）', collocations: ["a stag's antlers (雄鹿的鹿角)"], context: "Weapons are as essential to a warrior as antlers are to a male deer." },
+  { id: 'vr1_18', sectionId: 'sec06_reading1', qNum: 37, word: 'beadwork', syllables: 'bead-work', pos: 'n.', cefr: 'C1', zh: '珠飾工藝品、串珠細工', collocations: ['detailed beadwork and color patterns (精細的珠飾與色彩圖案)'], context: "Beadwork is an important part of Maasai culture and is famous for its complexity." },
+  { id: 'vr1_19', sectionId: 'sec06_reading1', qNum: 37, word: 'complexity', syllables: 'com-plex-i-ty', pos: 'n.', cefr: 'B2', zh: '複雜性、精巧繁複', collocations: ['famous for its complexity (以其精巧繁複聞名)'], context: "Beaded jewelry is made by women and is famous for its complexity." },
+  { id: 'vr1_20', sectionId: 'sec06_reading1', qNum: 37, word: 'ivory', syllables: 'i-vo-ry', pos: 'n.', cefr: 'B2', zh: '象牙；象牙色', collocations: ['clay, shells, and ivory (黏土、貝殼與象牙)'], context: "Natural materials such as clay, shells, and ivory were used before the 19th century." },
+  { id: 'vr1_21', sectionId: 'sec06_reading1', qNum: 37, word: 'unity', syllables: 'u-ni-ty', pos: 'n.', cefr: 'B2', zh: '團結、統一', collocations: ['the symbol of unity and bravery (團結與勇敢的象徵)'], context: "Red, the most favored color among the Maasai, is the symbol of unity and bravery." }
 ];
 
 /* =====================================================================
@@ -1781,7 +1890,7 @@ const PASSAGES_DATA = [
   {
     id: 'p_banked',
     sectionId: 'sec04_banked',
-    isBankedCloze: true,
+    isDelayedReveal: true,
     title: '三、文意選填（第 21 至 30 題）：好萊塢特技替身演員的演進史',
     sharedOptions: [
           { key: 'A', text: 'possible', pos: 'adj.', zh: '可能的' },
@@ -2129,6 +2238,491 @@ const PASSAGES_DATA = [
         }
       ]
     }
+  },
+  {
+    id: 'p_discourse',
+    sectionId: 'sec05_discourse',
+    isDelayedReveal: true,
+    isSentenceOptions: true,
+    title: '四、篇章結構（第 31 至 34 題）：日本傳統節日「盂蘭盆節（Obon）」',
+    sharedOptions: [
+          { key: 'A', text: 'Some people also visit the cemetery to clean up the family graves and pray for their ancestors.', zh: '有些人也會前往墓園打掃家族墳墓並為祖先祈福。' },
+          { key: 'B', text: 'Such festive activities are usually held in parks, temples, and other public places around Japan.', zh: '這類節慶活動通常在日本各地的公園、寺廟及其他公共場所舉行。' },
+          { key: 'C', text: "Obon concludes with another bonfire, okuribi, lighting up the sky to see the ancestors' spirits off.", zh: '盂蘭盆節以另一場名為「送火（okuribi）」的篝火劃下句點，照亮夜空以送別祖先的靈魂。' },
+          { key: 'D', text: 'Originating from the Chinese Ghost Festival, this annual event has evolved into a time of family reunion.', zh: '這項一年一度的盛會起源於中國的中元節，如今已演變成家人團聚的時刻。' }
+        ],
+    fullPassageAudio: "Obon, or the Bon Festival, is a Japanese holiday that honors the spirits of the dead. Originating from the Chinese Ghost Festival, this annual event has evolved into a time of family reunion. The festival usually lasts for four to five days in August. During this period, many people travel back to their hometowns and spend time with loved ones, both past and present. Though not a national holiday, Obon is surely one of the most traditional events of the year. Celebration often begins with mukaebi (welcoming fire), during which people make a small bonfire in front of their house to guide spirits upon their return back home. Some people also visit the cemetery to clean up the family graves and pray for their ancestors. Food offerings are presented at house altars and temples. Some regions prepare horses made of cucumbers and cows made of eggplants, hoping that the spirits will come back to Earth quickly, on a horse, and leave slowly, riding the cow. Obon concludes with another bonfire, okuribi, lighting up the sky to see the ancestors' spirits off. Paper lanterns and offerings are sent floating down rivers to accompany the ancestors back to their resting place. Many areas will also organize bon-odori dances. The style of the dances varies from region to region but is normally based on the rhythms of taiko drums. Performers usually play on a tall stage with lanterns and banners strung all around. Participants, often dressed in light cotton kimonos, are encouraged to dance to the music around the stage. Such festive activities are usually held in parks, temples, and other public places around Japan. Originally dedicated to the deceased, the dances have now become a symbol of the summer festival themselves.",
+    paragraphs: [
+      {
+        num: 1,
+        text: `Obon, or the Bon Festival, is a Japanese holiday that honors the spirits of the dead. {{31}} The festival usually lasts for four to five days in August. During this period, many people travel back to their hometowns and spend time with loved ones, both past and present.`
+      },
+      {
+        num: 2,
+        text: `Though not a national holiday, Obon is surely one of the most traditional events of the year. Celebration often begins with mukaebi (welcoming fire), during which people make a small bonfire in front of their house to guide spirits upon their return back home. {{32}} Food offerings are presented at house altars and temples. Some regions prepare horses made of cucumbers and cows made of eggplants, hoping that the spirits will come back to Earth quickly, on a horse, and leave slowly, riding the cow.`
+      },
+      {
+        num: 3,
+        text: `{{33}} Paper lanterns and offerings are sent floating down rivers to accompany the ancestors back to their resting place. Many areas will also organize bon-odori dances. The style of the dances varies from region to region but is normally based on the rhythms of taiko drums. Performers usually play on a tall stage with lanterns and banners strung all around. Participants, often dressed in light cotton kimonos, are encouraged to dance to the music around the stage. {{34}} Originally dedicated to the deceased, the dances have now become a symbol of the summer festival themselves.`
+      }
+    ],
+    questions: [
+      {
+        num: 31, answer: 'D', answerText: '(D) Originating from the Chinese Ghost Festival, this annual event has evolved into a time of family reunion.',
+        contextSnippet: "Obon, or the Bon Festival, is a Japanese holiday that honors the spirits of the dead. [ 31 ] The festival usually lasts for four to five days in August. During this period, many people travel back to their hometowns and spend time with loved ones, both past and present.",
+        options: [
+          { key: 'A', text: 'Some people also visit the cemetery to clean up the family graves and pray for their ancestors.', zh: '有些人也會前往墓園打掃家族墳墓並為祖先祈福。' },
+          { key: 'B', text: 'Such festive activities are usually held in parks, temples, and other public places around Japan.', zh: '這類節慶活動通常在日本各地的公園、寺廟及其他公共場所舉行。' },
+          { key: 'C', text: "Obon concludes with another bonfire, okuribi, lighting up the sky to see the ancestors' spirits off.", zh: '盂蘭盆節以另一場名為「送火（okuribi）」的篝火劃下句點，照亮夜空以送別祖先的靈魂。' },
+          { key: 'D', text: 'Originating from the Chinese Ghost Festival, this annual event has evolved into a time of family reunion.', zh: '這項一年一度的盛會起源於中國的中元節，如今已演變成家人團聚的時刻。' }
+        ],
+        explanation: "<strong>【線索 1：名詞指代與語意銜接】</strong>前句剛定義 <code>Obon, or the Bon Festival, is a Japanese holiday</code>，選項 (D) 的 <code>this annual event</code>（這項年度盛會）正好承接前句的節日名稱，且句尾點出的 <code>family reunion</code>（家人團聚）直接引出後文「人們返鄉與親友共度時光（travel back to their hometowns and spend time with loved ones）」。"
+      },
+      {
+        num: 32, answer: 'A', answerText: '(A) Some people also visit the cemetery to clean up the family graves and pray for their ancestors.',
+        contextSnippet: "Celebration often begins with mukaebi (welcoming fire), during which people make a small bonfire in front of their house to guide spirits upon their return back home. [ 32 ] Food offerings are presented at house altars and temples.",
+        options: [
+          { key: 'A', text: 'Some people also visit the cemetery to clean up the family graves and pray for their ancestors.', zh: '有些人也會前往墓園打掃家族墳墓並為祖先祈福。' },
+          { key: 'B', text: 'Such festive activities are usually held in parks, temples, and other public places around Japan.', zh: '這類節慶活動通常在日本各地的公園、寺廟及其他公共場所舉行。' },
+          { key: 'C', text: "Obon concludes with another bonfire, okuribi, lighting up the sky to see the ancestors' spirits off.", zh: '盂蘭盆節以另一場名為「送火（okuribi）」的篝火劃下句點，照亮夜空以送別祖先的靈魂。' },
+          { key: 'D', text: 'Originating from the Chinese Ghost Festival, this annual event has evolved into a time of family reunion.', zh: '這項一年一度的盛會起源於中國的中元節，如今已演變成家人團聚的時刻。' }
+        ],
+        explanation: "<strong>【線索 2：並列習俗列舉 (also)】</strong>第二段開頭說節慶以「迎火」引導亡靈回家揭開序幕，接著列舉一連串祭祖儀式：先在家門前生火 → <strong>(A) 有些人也會前往墓園掃墓並為祖先祈福（also visit the cemetery...）</strong> → 接著在家中神桌與寺廟擺放食物供品，三者構成完整的迎靈與祭祖序列。"
+      },
+      {
+        num: 33, answer: 'C', answerText: "(C) Obon concludes with another bonfire, okuribi, lighting up the sky to see the ancestors' spirits off.",
+        contextSnippet: "[ 33 ] Paper lanterns and offerings are sent floating down rivers to accompany the ancestors back to their resting place.",
+        options: [
+          { key: 'A', text: 'Some people also visit the cemetery to clean up the family graves and pray for their ancestors.', zh: '有些人也會前往墓園打掃家族墳墓並為祖先祈福。' },
+          { key: 'B', text: 'Such festive activities are usually held in parks, temples, and other public places around Japan.', zh: '這類節慶活動通常在日本各地的公園、寺廟及其他公共場所舉行。' },
+          { key: 'C', text: "Obon concludes with another bonfire, okuribi, lighting up the sky to see the ancestors' spirits off.", zh: '盂蘭盆節以另一場名為「送火（okuribi）」的篝火劃下句點，照亮夜空以送別祖先的靈魂。' },
+          { key: 'D', text: 'Originating from the Chinese Ghost Festival, this annual event has evolved into a time of family reunion.', zh: '這項一年一度的盛會起源於中國的中元節，如今已演變成家人團聚的時刻。' }
+        ],
+        explanation: "<strong>【線索 3：時間順序與關鍵字對照（begins with ↔ concludes with）】</strong>第二段開頭是 <code>begins with mukaebi (welcoming fire)... a small bonfire</code>（以迎火篝火開始），第三段段首正好由 <strong>(C) <code>concludes with another bonfire, okuribi... to see the ancestors' spirits off</code>（以另一場送火篝火結束，送別祖先靈魂）</strong>承接，並與下句「放水燈送祖先回到安息之地（back to their resting place）」完美呼應。"
+      },
+      {
+        num: 34, answer: 'B', answerText: '(B) Such festive activities are usually held in parks, temples, and other public places around Japan.',
+        contextSnippet: "Participants, often dressed in light cotton kimonos, are encouraged to dance to the music around the stage. [ 34 ] Originally dedicated to the deceased, the dances have now become a symbol of the summer festival themselves.",
+        options: [
+          { key: 'A', text: 'Some people also visit the cemetery to clean up the family graves and pray for their ancestors.', zh: '有些人也會前往墓園打掃家族墳墓並為祖先祈福。' },
+          { key: 'B', text: 'Such festive activities are usually held in parks, temples, and other public places around Japan.', zh: '這類節慶活動通常在日本各地的公園、寺廟及其他公共場所舉行。' },
+          { key: 'C', text: "Obon concludes with another bonfire, okuribi, lighting up the sky to see the ancestors' spirits off.", zh: '盂蘭盆節以另一場名為「送火（okuribi）」的篝火劃下句點，照亮夜空以送別祖先的靈魂。' },
+          { key: 'D', text: 'Originating from the Chinese Ghost Festival, this annual event has evolved into a time of family reunion.', zh: '這項一年一度的盛會起源於中國的中元節，如今已演變成家人團聚的時刻。' }
+        ],
+        explanation: "<strong>【線索 4：指示形容詞代名詞回指（Such festive activities）】</strong>前幾句詳細描寫 <code>bon-odori dances</code>（盆踊舞）的太鼓節奏、高台燈籠與民眾圍舞台共舞的熱鬧場面，選項 (B) 開頭的 <strong><code>Such festive activities</code>（這類節慶活動）</strong>精準回指前述舞蹈活動並補充舉辦地點（公園、寺廟等公共場所）。"
+      }
+    ],
+    sentences: [
+      {
+        pNum: 1, sNum: 1,
+        en: "Obon, or the Bon Festival, is a Japanese holiday that honors the spirits of the dead. Originating from the Chinese Ghost Festival, this annual event has evolved into a time of family reunion.",
+        zh: "盂蘭盆節（Obon，又稱 Bon Festival）是日本一個緬懷亡靈的節日。這項一年一度的盛會起源於中國的中元節，如今已演變成家人團聚的時刻。",
+        chunks: [
+          { text: "Obon, or the Bon Festival, is a Japanese holiday", role: "主幹定義句（or 表同位語「即、又稱」）", type: "c1" },
+          { text: "that honors the spirits of the dead.", role: "關係子句修飾 holiday", type: "c2" },
+          { text: "Originating from the Chinese Ghost Festival, this annual event has evolved into a time of family reunion.", role: "第31題正解 (D)：現在分詞片語表起源 + 主幹", type: "c3" }
+        ],
+        grammar: "1. <strong>Originating from...</strong> 為現在分詞片語放句首，主動表「起源於…」（邏輯主詞為 this annual event）。<br>2. <strong>evolve into + N</strong>：逐步演變成…。",
+        vocabIds: ['vd1_01', 'vd1_02', 'vd1_03']
+      },
+      {
+        pNum: 1, sNum: 2,
+        en: "The festival usually lasts for four to five days in August. During this period, many people travel back to their hometowns and spend time with loved ones, both past and present.",
+        zh: "這個節日通常在八月持續四到五天。在這段期間，許多人會返回家鄉，與過去（已故）及現在（在世）的摯愛親人共度時光。",
+        chunks: [
+          { text: "The festival usually lasts for four to five days in August.", role: "時間長度說明（last 持續）", type: "c1" },
+          { text: "During this period, many people travel back to their hometowns", role: "時間副詞 + 動作 1（返鄉）", type: "c2" },
+          { text: "and spend time with loved ones, both past and present.", role: "動作 2（both past and present 修飾 loved ones，指先人與在世親友）", type: "c3" }
+        ],
+        grammar: "<strong>loved ones, both past and present</strong>：形容詞片語後位修飾 loved ones，巧妙點出盂蘭盆節「既祭祖又團圓」的雙重意涵。",
+        vocabIds: []
+      },
+      {
+        pNum: 2, sNum: 3,
+        en: "Though not a national holiday, Obon is surely one of the most traditional events of the year. Celebration often begins with mukaebi (welcoming fire), during which people make a small bonfire in front of their house to guide spirits upon their return back home.",
+        zh: "雖然並非國定假日，盂蘭盆節無疑是一年中最具傳統色彩的盛事之一。慶祝活動通常以「迎火（mukaebi）」揭開序幕，在此期間人們會在家門前生起一小堆篝火，以引導亡靈返家。",
+        chunks: [
+          { text: "Though [it is] not a national holiday,", role: "讓步子句省略主詞與 be 動詞", type: "c2" },
+          { text: "Obon is surely one of the most traditional events of the year.", role: "第二段主題句", type: "c1" },
+          { text: "Celebration often begins with mukaebi (welcoming fire), during which people make a small bonfire in front of their house to guide spirits upon their return back home.", role: "介系詞＋關代 during which（= during mukaebi）+ 目的不定詞", type: "c3" }
+        ],
+        grammar: "1. <strong>during which</strong> 為「介系詞 + 關係代名詞」，先行詞為 mukaebi。<br>2. <strong>upon + N/V-ing</strong>（= as soon as...）：一…就…（此處指靈魂一返回家鄉時）。",
+        vocabIds: ['vd1_04']
+      },
+      {
+        pNum: 2, sNum: 4,
+        en: "Some people also visit the cemetery to clean up the family graves and pray for their ancestors. Food offerings are presented at house altars and temples.",
+        zh: "有些人也會前往墓園打掃家族墳墓並為祖先祈福。食物供品則會擺放在家中的神桌與寺廟裡。",
+        chunks: [
+          { text: "Some people also visit the cemetery", role: "第32題正解 (A) 主幹", type: "c1" },
+          { text: "to clean up the family graves and pray for their ancestors.", role: "目的不定詞片語（兩個並列動作）", type: "c2" },
+          { text: "Food offerings are presented at house altars and temples.", role: "被動句（供品被擺放於神桌與寺廟）", type: "c3" }
+        ],
+        grammar: "<strong>to clean up... and [to] pray for...</strong>：不定詞表目的，第二個不定詞省略 to 形成平行結構。",
+        vocabIds: ['vd1_05', 'vd1_06', 'vd1_07', 'vd1_08']
+      },
+      {
+        pNum: 2, sNum: 5,
+        en: "Some regions prepare horses made of cucumbers and cows made of eggplants, hoping that the spirits will come back to Earth quickly, on a horse, and leave slowly, riding the cow.",
+        zh: "有些地區會準備用小黃瓜做成的馬和用茄子做成的牛，希望祖先的靈魂能騎著馬快速回到人間，並在離開時騎著牛慢慢離去。",
+        chunks: [
+          { text: "Some regions prepare horses made of cucumbers and cows made of eggplants,", role: "主要子句（made of... 過去分詞片語後位修飾）", type: "c1" },
+          { text: "hoping that the spirits will come back to Earth quickly, on a horse,", role: "現在分詞構句表伴隨心願 + 動作 1", type: "c2" },
+          { text: "and leave slowly, riding the cow.", role: "動作 2 + 現在分詞片語 riding the cow 表方式", type: "c3" }
+        ],
+        grammar: "1. <strong>made of + 材料</strong>（看得出原材料，如小黃瓜馬、茄子牛）。<br>2. <strong>hoping that...</strong> 為分詞構句，說明當地人準備蔬果牛馬背後的文化寓意。",
+        vocabIds: []
+      },
+      {
+        pNum: 3, sNum: 6,
+        en: "Obon concludes with another bonfire, okuribi, lighting up the sky to see the ancestors' spirits off. Paper lanterns and offerings are sent floating down rivers to accompany the ancestors back to their resting place.",
+        zh: "盂蘭盆節以另一場名為「送火（okuribi）」的篝火劃下句點，照亮夜空以送別祖先的靈魂。紙燈籠與供品則會被放入河中順流漂下，陪伴祖先回到他們的安息之地。",
+        chunks: [
+          { text: "Obon concludes with another bonfire, okuribi,", role: "第33題正解 (C) 主幹（conclude with 以…結束）", type: "c1" },
+          { text: "lighting up the sky to see the ancestors' spirits off.", role: "分詞片語表伴隨動作（see sb off 送別某人）", type: "c2" },
+          { text: "Paper lanterns and offerings are sent floating down rivers to accompany the ancestors back to their resting place.", role: "送靈儀式補充（send O + V-ing 讓某物漂流）", type: "c3" }
+        ],
+        grammar: "1. <strong>see sb off</strong>：為某人送行、送別。<br>2. <strong>be sent floating down rivers</strong>：主詞補語 floating 為現在分詞，描述燈籠與供品順河漂流的狀態。",
+        vocabIds: ['vd1_09']
+      },
+      {
+        pNum: 3, sNum: 7,
+        en: "Many areas will also organize bon-odori dances. The style of the dances varies from region to region but is normally based on the rhythms of taiko drums.",
+        zh: "許多地區也會舉辦「盆踊舞（bon-odori）」活動。舞蹈的風格因地區而異，但通常是以太鼓的節奏為基礎。",
+        chunks: [
+          { text: "Many areas will also organize bon-odori dances.", role: "引出節慶另一大重頭戲（盆踊舞）", type: "c1" },
+          { text: "The style of the dances varies from region to region", role: "動詞 1（vary from A to B 因…而異）", type: "c2" },
+          { text: "but is normally based on the rhythms of taiko drums.", role: "轉折動詞 2（be based on 以…為基礎）", type: "c3" }
+        ],
+        grammar: "<strong>vary from region to region</strong>（= vary from place to place）：因地區而有所不同。",
+        vocabIds: ['vd1_10']
+      },
+      {
+        pNum: 3, sNum: 8,
+        en: "Performers usually play on a tall stage with lanterns and banners strung all around. Participants, often dressed in light cotton kimonos, are encouraged to dance to the music around the stage.",
+        zh: "表演者通常在四周掛滿燈籠與旗幟的高台上演奏。身穿輕便棉質和服的參與者則被鼓勵隨著音樂圍繞著舞台起舞。",
+        chunks: [
+          { text: "Performers usually play on a tall stage", role: "主要子句 1（演奏者位置）", type: "c1" },
+          { text: "with lanterns and banners strung all around.", role: "with + O + p.p.（燈籠與旗幟被懸掛在四周，string-strung-strung）", type: "c2" },
+          { text: "Participants, often dressed in light cotton kimonos, are encouraged to dance to the music around the stage.", role: "插入過去分詞片語修飾主詞 + 被動動詞（dance to the music 隨音樂起舞）", type: "c3" }
+        ],
+        grammar: "1. <strong>with + 受詞 + 過去分詞 (strung)</strong>：燈籠與旗幟是被掛起來的，故用 string 的過去分詞 <strong>strung</strong>。<br>2. <strong>dance to the music</strong>：隨著音樂起舞（介系詞用 to）。",
+        vocabIds: ['vd1_11', 'vd1_12']
+      },
+      {
+        pNum: 3, sNum: 9,
+        en: "Such festive activities are usually held in parks, temples, and other public places around Japan. Originally dedicated to the deceased, the dances have now become a symbol of the summer festival themselves.",
+        zh: "這類節慶活動通常在日本各地的公園、寺廟及其他公共場所舉行。這些舞蹈最初是獻給亡者的，如今本身已成為夏日祭典的象徵。",
+        chunks: [
+          { text: "Such festive activities are usually held in parks, temples, and other public places around Japan.", role: "第34題正解 (B)（回指前文舞蹈活動並說明地點）", type: "c1" },
+          { text: "Originally dedicated to the deceased,", role: "過去分詞片語（be dedicated to 獻給…，省略 Being）", type: "c2" },
+          { text: "the dances have now become a symbol of the summer festival themselves.", role: "全篇總結句（反身代名詞 themselves 強調舞蹈本身）", type: "c3" }
+        ],
+        grammar: "<strong>[Being] Originally dedicated to the deceased</strong>：分詞構句放句首，修飾後句主詞 the dances，說明舞蹈最初的宗教用途。",
+        vocabIds: ['vd1_13']
+      }
+    ],
+    discourseAnalysis: {
+      overallStructure: "<strong>「節日定義與時間（第一段） → 迎靈與祭祖儀式（第二段） → 送靈儀式與盆踊舞慶典（第三段）」</strong>的典型文化節慶說明文架構。全文依循<strong>「時間軸順序（迎火 → 祭祀 → 送火）」</strong>與<strong>「空間／指示詞銜接（this annual event / also / another bonfire / Such festive activities）」</strong>緊密扣合，正是學測篇章結構最核心的解題密碼。",
+      paragraphsBreakdown: [
+        {
+          paraTitle: "第一段：總說定義 ＋ 起源與時間（Overview & Origin）",
+          internalLogic: "第1句定義 Obon 是緬懷亡靈的節日 → <strong>【31 (D)】</strong>用 <code>this annual event</code> 承接並點出起源與團聚意涵 → 第3至4句說明八月舉辦為期四至五天，人們返鄉團圓。"
+        },
+        {
+          paraTitle: "第二段：節慶開端「迎火」與各項祭祖習俗（Beginning: Welcoming Spirits）",
+          internalLogic: "以 <code>begins with mukaebi (welcoming fire)</code> 開場，點燃篝火引導亡靈回家 → <strong>【32 (A)】</strong>用 <code>also</code> 並列「掃墓祈福」→ 接著寫神桌寺廟供品，以及小黃瓜馬、茄子牛的趣味文化細節。"
+        },
+        {
+          paraTitle: "第三段：節慶尾聲「送火」與「盆踊舞」文化昇華（Conclusion: Sending Off & Dance）",
+          internalLogic: "<strong>【33 (C)】</strong>以 <code>concludes with another bonfire, okuribi</code> 與第二段的 <code>begins with</code> 形成首尾呼應，搭配放水燈送靈 → 接著轉入全民同樂的 <code>bon-odori dances</code>（太鼓、高台、和服）→ <strong>【34 (B)】</strong>用 <code>Such festive activities</code> 收束舉辦地點，最後點出舞蹈已成為夏日祭典象徵。"
+        }
+      ]
+    }
+  },
+  {
+    id: 'p_reading1',
+    sectionId: 'sec06_reading1',
+    isReadingComp: true,
+    title: '五、閱讀測驗（第 35 至 38 題）：東非馬賽人（Maasai）的傳統文化與服飾',
+    fullPassageAudio: "Standing proud in the savannah with their red blankets and painted shields, the Maasai people are one of the widely known symbols of East Africa. Their unique style, as remarked by Karen Blixen, author of Out of Africa, 'has grown from the inside, and is an expression of the race and its history.' The Maasai are a semi-nomadic group in Kenya and northern Tanzania, wandering in bands and living almost entirely on the meat, blood, and milk of their herds. Over the years, the fearless tribesmen have stood strong against slavery, and resisted the urging of the Kenyan and Tanzanian governments to adopt a more modern lifestyle. In fact, they are one of the few tribes that have retained most of their traditions. Up until recently, the only way for a Maasai boy to achieve warrior status was to single-handedly kill a lion with his spear. Maasai clothing varies with age, gender, and place. The most recognizable piece of clothing is the shúkà, a sheet of fabric worn wrapped around the body. Red is a popular color, and women generally opt for checked, striped, or patterned pieces of cloth. Young men wear black for several months after their circumcision, a ritual signifying their coming of age. A Maasai warrior is rarely seen without his spear and shield. In Blixen's words, 'their weapons and finery are as much a part of their being as are a stag's antlers' (a male deer's horns). Beadwork is an important part of Maasai culture. Beaded jewelry is made by women, and is famous for its complexity. Natural materials such as clay, shells, and ivory were used before trading with the Europeans in the 19th century. They were then replaced by colorful glass beads, allowing for more detailed beadwork and color patterns. Multicolored beadwork is popular among both men and women. Each color holds a special meaning: White stands for peace, green for land and production, while red — the most favored color among the Maasai — is the symbol of unity and bravery.",
+    paragraphs: [
+      {
+        num: 1,
+        text: `Standing proud in the savannah with their red blankets and painted shields, the Maasai people are one of the widely known symbols of East Africa. Their unique style, as remarked by Karen Blixen, author of <em>Out of Africa</em>, "has grown from the inside, and is an expression of the race and its history."`
+      },
+      {
+        num: 2,
+        text: `The Maasai are a semi-nomadic group in Kenya and northern Tanzania, wandering in bands and living almost entirely on the meat, blood, and milk of their herds. Over the years, the fearless tribesmen have stood strong against slavery, and resisted the urging of the Kenyan and Tanzanian governments to adopt a more modern lifestyle. In fact, they are one of the few tribes that have retained most of their traditions. Up until recently, the only way for a Maasai boy to achieve warrior status was to single-handedly kill a lion with his spear.`
+      },
+      {
+        num: 3,
+        text: `Maasai clothing varies with age, gender, and place. The most recognizable piece of clothing is the <em>shúkà</em>, a sheet of fabric worn wrapped around the body. Red is a popular color, and women generally opt for checked, striped, or patterned pieces of cloth. Young men wear black for several months after their circumcision, a ritual signifying their coming of age. A Maasai warrior is rarely seen without his spear and shield. In Blixen's words, "their weapons and finery are as much a part of their being as are a stag's antlers" (a male deer's horns).`
+      },
+      {
+        num: 4,
+        text: `Beadwork is an important part of Maasai culture. Beaded jewelry is made by women, and is famous for its complexity. Natural materials such as clay, shells, and ivory were used before trading with the Europeans in the 19th century. They were then replaced by colorful glass beads, allowing for more detailed beadwork and color patterns. Multicolored beadwork is popular among both men and women. Each color holds a special meaning: White stands for peace, green for land and production, while red — the most favored color among the Maasai — is the symbol of unity and bravery.`
+      }
+    ],
+    questions: [
+      {
+        num: 35, answer: 'B', answerText: '(B)',
+        stem: "Which of the following pictures best represents the image of a typical Maasai warrior?",
+        customVisualHTML: `<div class="q35-visual-grid">
+  <div class="q35-fig-card">
+    <svg viewBox="0 0 120 120" aria-label="圖(A)">
+      <!-- Kneeling archer with bow and arrow -->
+      <circle cx="48" cy="24" r="8" fill="#555"/>
+      <path d="M48 32 L45 62 L28 84 L48 84 M45 62 L75 84 L95 84" stroke="#555" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M46 40 L74 44 M46 42 L62 46" stroke="#555" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M74 18 Q92 44 74 70" stroke="#222" stroke-width="2.5" fill="none"/>
+      <line x1="74" y1="18" x2="74" y2="70" stroke="#666" stroke-width="1"/>
+      <line x1="56" y1="44" x2="94" y2="44" stroke="#222" stroke-width="2"/>
+    </svg>
+    <div class="q35-fig-caption">(A) 跪姿持弓箭者</div>
+  </div>
+  <div class="q35-fig-card">
+    <svg viewBox="0 0 120 120" aria-label="圖(B)">
+      <!-- Standing Maasai warrior wrapped in shúkà fabric, holding long spear + oval patterned shield -->
+      <line x1="26" y1="8" x2="26" y2="112" stroke="#222" stroke-width="2.5"/>
+      <polygon points="26,4 22,16 30,16" fill="#222"/>
+      <circle cx="54" cy="22" r="8" fill="#444"/>
+      <!-- Shuka wrapped robe -->
+      <path d="M40 32 L68 32 L72 82 L38 82 Z" fill="#8B261D" stroke="#222" stroke-width="1.5"/>
+      <path d="M40 32 L68 55 M42 48 L70 35" stroke="#D97706" stroke-width="1.5"/>
+      <line x1="47" y1="82" x2="47" y2="108" stroke="#444" stroke-width="4"/>
+      <line x1="61" y1="82" x2="61" y2="108" stroke="#444" stroke-width="4"/>
+      <line x1="40" y1="42" x2="26" y2="48" stroke="#444" stroke-width="3.5"/>
+      <!-- Oval painted shield -->
+      <ellipse cx="82" cy="60" rx="18" ry="28" fill="#E5E7EB" stroke="#222" stroke-width="2"/>
+      <path d="M82 32 L82 88 M64 60 L100 60" stroke="#8B261D" stroke-width="2"/>
+    </svg>
+    <div class="q35-fig-caption">(B) 身披布袍(shúkà)＋長矛＋彩繪圓盾</div>
+  </div>
+  <div class="q35-fig-card">
+    <svg viewBox="0 0 120 120" aria-label="圖(C)">
+      <!-- Man with tall narrow shield, bare chest, no spear -->
+      <circle cx="45" cy="22" r="8" fill="#555"/>
+      <line x1="45" y1="30" x2="45" y2="68" stroke="#555" stroke-width="6"/>
+      <rect x="38" y="64" width="14" height="12" fill="#333"/>
+      <line x1="41" y1="76" x2="41" y2="108" stroke="#555" stroke-width="4"/>
+      <line x1="49" y1="76" x2="49" y2="108" stroke="#555" stroke-width="4"/>
+      <!-- Tall narrow shield, no spear -->
+      <ellipse cx="72" cy="66" rx="13" ry="36" fill="#6B7280" stroke="#222" stroke-width="2"/>
+    </svg>
+    <div class="q35-fig-caption">(C) 僅持長形盾牌、無長矛與布袍</div>
+  </div>
+  <div class="q35-fig-card">
+    <svg viewBox="0 0 120 120" aria-label="圖(D)">
+      <!-- Man with spear and short club, bare chest, no shield -->
+      <line x1="28" y1="12" x2="36" y2="110" stroke="#222" stroke-width="2.5"/>
+      <circle cx="62" cy="22" r="8" fill="#555"/>
+      <line x1="62" y1="30" x2="62" y2="68" stroke="#555" stroke-width="6"/>
+      <rect x="52" y="64" width="20" height="14" fill="#4B5563"/>
+      <line x1="56" y1="78" x2="54" y2="108" stroke="#555" stroke-width="4"/>
+      <line x1="68" y1="78" x2="70" y2="108" stroke="#555" stroke-width="4"/>
+      <!-- Short club instead of shield -->
+      <line x1="74" y1="54" x2="88" y2="74" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <div class="q35-fig-caption">(D) 持矛與短木棒、無盾牌與布袍</div>
+  </div>
+</div>`,
+        options: [
+          { key: 'A', text: 'Picture (A)', zh: '圖 (A)：跪姿持弓箭者（非馬賽戰士典型裝備）' },
+          { key: 'B', text: 'Picture (B)', zh: '圖 (B)：身披包裹式布袍 (shúkà)、手持長矛與彩繪盾牌的馬賽戰士' },
+          { key: 'C', text: 'Picture (C)', zh: '圖 (C)：僅持長盾牌、未身披布袍且無長矛' },
+          { key: 'D', text: 'Picture (D)', zh: '圖 (D)：手持長矛與短木棒、未披布袍且無盾牌' }
+        ],
+        explanation: "<strong>【細節定位：第一段與第三段】</strong>第一段開頭提到 <code>with their red blankets and painted shields</code>（披著紅色毯袍、手持彩繪盾牌）；第三段進一步描述 <code>the shúkà, a sheet of fabric worn wrapped around the body</code>（包裹在身上的布袍）以及 <code>A Maasai warrior is rarely seen without his spear and shield</code>（馬賽戰士幾乎不離身的長矛與盾牌）。綜合「包裹式布袍＋長矛＋彩繪盾牌」三項特徵，唯有 <strong>(B)</strong> 完全符合。"
+      },
+      {
+        num: 36, answer: 'A', answerText: '(A)',
+        stem: "What can we learn from the passage about the Maasai people?",
+        options: [
+          { key: 'A', text: 'They have been urged by governments to leave behind their traditions.', zh: '他們曾受到政府敦促拋棄傳統（改採現代生活方式）。' },
+          { key: 'B', text: 'They resist foreign influence because they were enslaved in the past.', zh: '他們抗拒外來影響是因為過去曾被奴役。' },
+          { key: 'C', text: 'A boy has to kill a lion by himself before becoming an adult.', zh: '男孩在成年之前必須獨自獵殺一頭獅子。' },
+          { key: 'D', text: 'A Maasai woman is usually good at beadwork and farming.', zh: '馬賽女性通常擅長串珠工藝與農耕。' }
+        ],
+        explanation: "<strong>【細節推論：第二段】</strong><br>• <strong>(A) 正確</strong>：第二段第二句指出 <code>resisted the urging of the Kenyan and Tanzanian governments to adopt a more modern lifestyle</code>（抗拒肯亞與坦尚尼亞政府敦促他們採行更現代的生活方式，即放棄傳統）。<br>• (B) 錯誤：原文僅說他們堅定抵禦奴隸制度（stood strong against slavery），並未說曾被奴役。<br>• (C) 錯誤：獵殺獅子是取得「戰士地位（warrior status）」的條件，成年禮（coming of age）則是第三段提到的割禮儀式（circumcision）。<br>• (D) 錯誤：馬賽人是半游牧民族（semi-nomadic），文章未提及農耕（farming）。"
+      },
+      {
+        num: 37, answer: 'C', answerText: '(C)',
+        stem: "Which of the following is true about Maasai clothing and beadwork?",
+        options: [
+          { key: 'A', text: 'Striped and patterned cloth is preferred by young adults.', zh: '條紋與圖案布料受到年輕成人的偏愛。' },
+          { key: 'B', text: 'Young men cannot wear black until they become warriors.', zh: '年輕男子直到成為戰士後才能穿黑色衣物。' },
+          { key: 'C', text: 'Colorful glass jewelry became popular after the 19th century.', zh: '色彩繽紛的玻璃珠飾在 19 世紀之後開始流行。' },
+          { key: 'D', text: "The color of the shúkà represented one's importance in the tribe.", zh: 'shúkà 布袍的顏色代表一個人在部落中的重要地位。' }
+        ],
+        explanation: "<strong>【細節比對：第三段與第四段】</strong><br>• <strong>(C) 正確</strong>：第四段提到 19 世紀與歐洲人貿易前使用天然材料，之後被彩色玻璃珠取代（<code>replaced by colorful glass beads</code>），且多彩珠飾在男女之間都很流行（<code>popular among both men and women</code>）。<br>• (A) 錯誤：第三段指出格紋、條紋或圖案布料是「女性（women）」偏好的，非年輕成人。<br>• (B) 錯誤：年輕男子是在「成年割禮（circumcision）之後」穿黑衣數個月，而非成為戰士後。<br>• (D) 錯誤：顏色象徵和平、土地、團結與勇敢等文化意義，並非代表個人在部落中的地位高低。"
+      },
+      {
+        num: 38, answer: 'C', answerText: '(C)',
+        stem: "Why does the author quote Blixen's comment at the end of the third paragraph?",
+        options: [
+          { key: 'A', text: 'To explain how Maasai warriors hunt for deer in the wild.', zh: '解釋馬賽戰士如何在野外獵鹿。' },
+          { key: 'B', text: 'To exemplify the types of weapons used by Maasai warriors.', zh: '舉例說明馬賽戰士所使用的武器種類。' },
+          { key: 'C', text: "To emphasize that weapons are an inseparable part of a Maasai warrior's outfit.", zh: '強調武器是馬賽戰士裝扮中密不可分的一部分。' },
+          { key: 'D', text: 'To show the similarities between the behavior of a Maasai warrior and that of a male deer.', zh: '呈現馬賽戰士與雄鹿在行為上的相似之處。' }
+        ],
+        explanation: "<strong>【修辭與引用目的：第三段結尾】</strong>引文前一句先說 <code>A Maasai warrior is rarely seen without his spear and shield.</code>（馬賽戰士幾乎不會不帶長矛與盾牌出現），緊接著引用凱倫・白烈森的名言「他們的武器與華服就像雄鹿的鹿角一樣，是他們生命存在的一部分（<code>as much a part of their being as are a stag's antlers</code>）」，正是為了強調<strong>武器與服飾是馬賽戰士裝扮中不可或缺、密不可分的一體</strong>，故選 <strong>(C)</strong>。"
+      }
+    ],
+    sentences: [
+      {
+        pNum: 1, sNum: 1,
+        en: "Standing proud in the savannah with their red blankets and painted shields, the Maasai people are one of the widely known symbols of East Africa.",
+        zh: "馬賽人披著紅色毯袍、手持彩繪盾牌，傲然挺立在稀樹草原上，是東非廣為人知的象徵之一。",
+        chunks: [
+          { text: "Standing proud in the savannah with their red blankets and painted shields,", role: "現在分詞構句（表伴隨姿態與裝扮特徵）", type: "c2" },
+          { text: "the Maasai people are one of the widely known symbols of East Africa.", role: "主幹句（one of the + 最高級／形容詞 + 複數名詞）", type: "c1" }
+        ],
+        grammar: "<strong>Standing proud...</strong> 為現在分詞構句放句首，修飾後句主詞 the Maasai people；proud 在此作主詞補語，描繪挺立時的自豪神態。",
+        vocabIds: ['vr1_01', 'vr1_02']
+      },
+      {
+        pNum: 1, sNum: 2,
+        en: "Their unique style, as remarked by Karen Blixen, author of Out of Africa, 'has grown from the inside, and is an expression of the race and its history.'",
+        zh: "正如《遠離非洲》（Out of Africa）作者凱倫・白烈森（Karen Blixen）所評論的，他們獨特的風格「是由內在自然孕育而生的，也是這個民族與其歷史的一種展現。」",
+        chunks: [
+          { text: "Their unique style,", role: "主詞", type: "c1" },
+          { text: "as remarked by Karen Blixen, author of Out of Africa,", role: "插入語（as 引導非限定子句「正如…所說」+ 同位語）", type: "c2" },
+          { text: "'has grown from the inside, and is an expression of the race and its history.'", role: "兩個並列述部動詞（現在完成式 + 現在簡單式）", type: "c3" }
+        ],
+        grammar: "<strong>as remarked by...</strong>（= as it was remarked by...）：關係代名詞 as 代表後方引述的整句話。",
+        vocabIds: ['vr1_03']
+      },
+      {
+        pNum: 2, sNum: 3,
+        en: "The Maasai are a semi-nomadic group in Kenya and northern Tanzania, wandering in bands and living almost entirely on the meat, blood, and milk of their herds.",
+        zh: "馬賽人是分布在肯亞與坦尚尼亞北部的半游牧族群，他們成群結隊遷徙，幾乎完全仰賴牲畜群的肉、血和奶維生。",
+        chunks: [
+          { text: "The Maasai are a semi-nomadic group in Kenya and northern Tanzania,", role: "主幹定義句（地理分布與生活型態）", type: "c1" },
+          { text: "wandering in bands and living almost entirely on", role: "兩個並列現在分詞片語補充說明生活方式（live on 靠…維生）", type: "c2" },
+          { text: "the meat, blood, and milk of their herds.", role: "主要食物來源", type: "c3" }
+        ],
+        grammar: "1. <strong>live on + 食物／金錢</strong>：靠…維生。<br>2. 逗號後的 <strong>wandering... and living...</strong> 為分詞構句，補充說明馬賽人的游牧日常。",
+        vocabIds: ['vr1_04', 'vr1_05']
+      },
+      {
+        pNum: 2, sNum: 4,
+        en: "Over the years, the fearless tribesmen have stood strong against slavery, and resisted the urging of the Kenyan and Tanzanian governments to adopt a more modern lifestyle.",
+        zh: "多年來，這些無畏的部落族人堅定抵禦奴隸制度，並抗拒肯亞與坦尚尼亞政府敦促他們採行更現代生活方式的要求。",
+        chunks: [
+          { text: "Over the years, the fearless tribesmen have stood strong against slavery,", role: "現在完成式動詞 1（抵禦奴隸制）", type: "c1" },
+          { text: "and [have] resisted the urging of the Kenyan and Tanzanian governments", role: "並列動詞 2（第36題考點）", type: "c2" },
+          { text: "to adopt a more modern lifestyle.", role: "不定詞片語修飾 urging（採行現代生活方式）", type: "c3" }
+        ],
+        grammar: "<strong>Over the years</strong>（多年來至今）搭配現在完成式 <strong>have stood... and [have] resisted...</strong>。",
+        vocabIds: ['vr1_06', 'vr1_07']
+      },
+      {
+        pNum: 2, sNum: 5,
+        en: "In fact, they are one of the few tribes that have retained most of their traditions. Up until recently, the only way for a Maasai boy to achieve warrior status was to single-handedly kill a lion with his spear.",
+        zh: "事實上，他們是少數仍保留了大部分傳統的部落之一。直到最近以前，馬賽男孩取得戰士地位的唯一方式，就是用長矛單槍匹馬獵殺一頭獅子。",
+        chunks: [
+          { text: "In fact, they are one of the few tribes that have retained most of their traditions.", role: "事實強調（one of the + 複數名詞 + 複數動詞 have retained）", type: "c1" },
+          { text: "Up until recently, the only way for a Maasai boy to achieve warrior status", role: "主詞（the way for sb to V 某人做某事的方式）", type: "c2" },
+          { text: "was to single-handedly kill a lion with his spear.", role: "be 動詞 + 不定詞片語當主詞補語", type: "c3" }
+        ],
+        grammar: "<strong>one of the few tribes that have retained...</strong>：關係代名詞 that 的先行詞是複數名詞 tribes，因此關係子句動詞用複數 <strong>have retained</strong>。",
+        vocabIds: ['vr1_08', 'vr1_09', 'vr1_10']
+      },
+      {
+        pNum: 3, sNum: 6,
+        en: "Maasai clothing varies with age, gender, and place. The most recognizable piece of clothing is the shúkà, a sheet of fabric worn wrapped around the body.",
+        zh: "馬賽人的服飾會隨著年齡、性別和地區而有所不同。最具辨識度的服裝是「shúkà」，那是一塊包裹在身上的布料。",
+        chunks: [
+          { text: "Maasai clothing varies with age, gender, and place.", role: "第三段主題句（vary with 隨…而變化）", type: "c1" },
+          { text: "The most recognizable piece of clothing is the shúkà,", role: "核心服飾名稱（第35題關鍵線索）", type: "c2" },
+          { text: "a sheet of fabric worn wrapped around the body.", role: "同位語（過去分詞 worn + 補語 wrapped 說明穿戴方式）", type: "c3" }
+        ],
+        grammar: "<strong>worn wrapped around the body</strong>（= which is worn wrapped around the body）：過去分詞片語後位修飾 fabric，描述布料「被包裹在身上穿著」的狀態。",
+        vocabIds: ['vr1_11', 'vr1_12']
+      },
+      {
+        pNum: 3, sNum: 7,
+        en: "Red is a popular color, and women generally opt for checked, striped, or patterned pieces of cloth. Young men wear black for several months after their circumcision, a ritual signifying their coming of age.",
+        zh: "紅色是很受歡迎的顏色，而女性通常會選擇格紋、條紋或帶有圖案的布料。年輕男子在成年割禮儀式之後，則會穿上黑色衣物長達數個月。",
+        chunks: [
+          { text: "Red is a popular color, and women generally opt for checked, striped, or patterned pieces of cloth.", role: "女性服飾偏好（opt for 選擇，第37題線索）", type: "c1" },
+          { text: "Young men wear black for several months after their circumcision,", role: "年輕男子成年禮後服飾（第37題干擾選項來源）", type: "c2" },
+          { text: "a ritual signifying their coming of age.", role: "同位語（現在分詞片語 signifying... 修飾 ritual）", type: "c3" }
+        ],
+        grammar: "<strong>opt for + N</strong>：選擇、挑選；<strong>coming of age</strong>：成年、達到法定成年年齡。",
+        vocabIds: ['vr1_13', 'vr1_14', 'vr1_15']
+      },
+      {
+        pNum: 3, sNum: 8,
+        en: "A Maasai warrior is rarely seen without his spear and shield. In Blixen's words, 'their weapons and finery are as much a part of their being as are a stag's antlers' (a male deer's horns).",
+        zh: "馬賽戰士幾乎不會在沒有攜帶長矛與盾牌的情況下露面。用白烈森的話來說：「他們的武器與華服就像雄鹿的鹿角一樣，是他們生命存在的一部分。」",
+        chunks: [
+          { text: "A Maasai warrior is rarely seen without his spear and shield.", role: "核心論點（雙重否定 rarely... without 表「幾乎總是帶著」）", type: "c1" },
+          { text: "In Blixen's words, 'their weapons and finery are as much a part of their being", role: "引用佐證（as much + N + as 同級比較，第38題考點）", type: "c2" },
+          { text: "as are a stag's antlers' (a male deer's horns).", role: "比較子句倒裝（as are a stag's antlers = as a stag's antlers are）", type: "c3" }
+        ],
+        grammar: "1. <strong>rarely... without...</strong>：幾乎沒有不…的時候（強調形影不離）。<br>2. <strong>as are a stag's antlers</strong>：在 as 引導的比較子句中，主詞較長時常將 be 動詞倒裝至主詞前方。",
+        vocabIds: ['vr1_16', 'vr1_17']
+      },
+      {
+        pNum: 4, sNum: 9,
+        en: "Beadwork is an important part of Maasai culture. Beaded jewelry is made by women, and is famous for its complexity. Natural materials such as clay, shells, and ivory were used before trading with the Europeans in the 19th century.",
+        zh: "珠飾工藝是馬賽文化的重要一環。串珠首飾由女性製作，並以其精巧繁複聞名。在 19 世紀與歐洲人進行貿易之前，他們使用的是黏土、貝殼和象牙等天然材料。",
+        chunks: [
+          { text: "Beadwork is an important part of Maasai culture.", role: "第四段主題句", type: "c1" },
+          { text: "Beaded jewelry is made by women, and is famous for its complexity.", role: "製作者與工藝特色", type: "c2" },
+          { text: "Natural materials such as clay, shells, and ivory were used before trading with the Europeans in the 19th century.", role: "歷史材料演變（19世紀前）", type: "c3" }
+        ],
+        grammar: "<strong>be famous for + N</strong>：以…而聞名；<strong>before + V-ing</strong>：在…之前。",
+        vocabIds: ['vr1_18', 'vr1_19', 'vr1_20']
+      },
+      {
+        pNum: 4, sNum: 10,
+        en: "They were then replaced by colorful glass beads, allowing for more detailed beadwork and color patterns. Multicolored beadwork is popular among both men and women.",
+        zh: "這些天然材料隨後被色彩繽紛的玻璃珠取代，使得珠飾工藝與色彩圖案能夠更加精細。多彩的珠飾在男性與女性之間都十分受歡迎。",
+        chunks: [
+          { text: "They were then replaced by colorful glass beads,", role: "材料轉變（第37題正解依據）", type: "c1" },
+          { text: "allowing for more detailed beadwork and color patterns.", role: "現在分詞片語表結果（allow for 使得…成為可能）", type: "c2" },
+          { text: "Multicolored beadwork is popular among both men and women.", role: "普及對象（男女皆喜愛）", type: "c3" }
+        ],
+        grammar: "<strong>allow for + N</strong>：考慮到、使…成為可能；逗號後的 <strong>allowing for...</strong> 為分詞構句表自然產生的結果。",
+        vocabIds: []
+      },
+      {
+        pNum: 4, sNum: 11,
+        en: "Each color holds a special meaning: White stands for peace, green for land and production, while red — the most favored color among the Maasai — is the symbol of unity and bravery.",
+        zh: "每種顏色都蘊含著特殊意義：白色代表和平，綠色代表土地與物產，而馬賽人最鍾愛的紅色，則是團結與勇敢的象徵。",
+        chunks: [
+          { text: "Each color holds a special meaning:", role: "總說（冒號引出具體色彩象徵）", type: "c1" },
+          { text: "White stands for peace, green [stands] for land and production,", role: "並列象徵 1 & 2（第二句省略動詞 stands）", type: "c2" },
+          { text: "while red — the most favored color among the Maasai — is the symbol of unity and bravery.", role: "對比強調 while + 插入語同位語 + 核心象徵", type: "c3" }
+        ],
+        grammar: "<strong>stand for + N</strong>：代表、象徵；第二子句 <code>green [stands] for...</code> 省略了與前句相同的動詞 stands，使句型更精煉。",
+        vocabIds: ['vr1_21']
+      }
+    ],
+    discourseAnalysis: {
+      overallStructure: "<strong>「族群印象導入（第一段） → 地理分布與傳統堅守（第二段） → 服飾與武器文化（第三段） → 珠飾工藝與色彩象徵（第四段）」</strong>的典型文化介紹類（Cultural Profile）四段式說明文。由整體視覺印象切入，依序聚焦「生活方式 → 穿著裝備 → 工藝細節」，層次分明。",
+      paragraphsBreakdown: [
+        {
+          paraTitle: "第一段：視覺意象導入 ＋ 名家引言定調（Hook & Thesis）",
+          internalLogic: "先以草原上「紅毯袍、彩繪盾牌」的鮮明畫面勾勒馬賽人形象 → 引用《遠離非洲》作者凱倫・白烈森的評論，點出其外在風格源自民族內在與歷史的核心主旨。"
+        },
+        {
+          paraTitle: "第二段：地理與半游牧生活 ＋ 傳統的堅守（Lifestyle & Traditions）",
+          internalLogic: "說明肯亞與坦尚尼亞北部的半游牧飲食 → 用 <code>Over the years</code> 與 <code>In fact</code> 強調他們抗拒現代化同化、完整保留傳統（如獵殺獅子取得戰士資格）。"
+        },
+        {
+          paraTitle: "第三段：服飾分類（年齡、性別）＋ 戰士武器一體性（Clothing & Weapons）",
+          internalLogic: "<strong>【主題句】</strong><code>Maasai clothing varies with age, gender, and place.</code> → 依序介紹通用布袍 <code>shúkà</code>、女性花布、年輕男子成年禮黑衣 → 最後聚焦戰士不離身的長矛與盾牌，並再次引用白烈森「武器如雄鹿鹿角」的比喻強化論點。"
+        },
+        {
+          paraTitle: "第四段：珠飾工藝的歷史演變 ＋ 色彩文化密碼（Beadwork & Symbolism）",
+          internalLogic: "<strong>【主題句】</strong><code>Beadwork is an important part of Maasai culture.</code> → 先依時間軸說明材料演進（19世紀前天然材料 → 貿易後改用彩色玻璃珠）→ 最後用冒號列舉白、綠、紅三色的文化象徵意義收束全文。"
+        }
+      ]
+    }
   }
 ];
 
@@ -2424,7 +3018,7 @@ function renderSectionNav() {
     btn.addEventListener('click', () => {
       const sec = SECTIONS_META.find(s => s.id === btn.dataset.sec);
       if (!sec.ready) {
-        alert(`「${sec.title}」模組架構已預留完成！目前開放 (1) 詞彙題、(2) 綜合測驗一、(3) 綜合測驗二、(4) 文意選填。`);
+        alert(`「${sec.title}」模組架構已預留完成！目前開放 (1) 詞彙題、(2) 綜合測驗一、(3) 綜合測驗二、(4) 文意選填、(5) 篇章結構、(6) 閱讀測驗一。`);
         return;
       }
       window.speechSynthesis.cancel();
@@ -2649,19 +3243,23 @@ function syncPassageSlotsAndBank(p) {
     const chosenKey = userAnswersMap[`p_${q.num}`];
     slot.classList.remove('pending', 'filled', 'wrong');
 
-    if (p.isBankedCloze) {
+    if (p.isDelayedReveal) {
       if (!isRevealed) {
-        // 尚未按 [公布答案]：若已選則灰底顯示所選單字，未選則恢復題號 ✍
+        // 尚未按 [公布答案]：若已選則灰底顯示所選項目，未選則恢復題號 ✍
         if (chosenKey) {
           const chosenOpt = p.sharedOptions.find(o => o.key === chosenKey);
-          slot.textContent = `${q.num}. ${chosenOpt ? chosenOpt.text : ''} ✍`;
+          slot.textContent = p.isSentenceOptions
+            ? `${q.num}. (${chosenKey}) ✍`
+            : `${q.num}. ${chosenOpt ? chosenOpt.text : ''} ✍`;
           slot.classList.add('pending');
         } else {
           slot.textContent = `${q.num} ✍`;
         }
       } else {
         // 已按 [公布答案]：答對綠底，答錯紅底並修正為正確答案
-        slot.textContent = `${q.num}. ${q.answerText} ✍`;
+        slot.textContent = p.isSentenceOptions
+          ? `${q.num}. ${q.answerText} ✍`
+          : `${q.num}. ${q.answerText} ✍`;
         if (chosenKey === q.answer) {
           slot.classList.add('filled');
         } else {
@@ -2680,11 +3278,11 @@ function syncPassageSlotsAndBank(p) {
     }
   });
 
-  // 同步上方選項字庫列（文意選填專用）
-  if (p.isBankedCloze) {
+  // 同步上方選項字庫列（文意選填／篇章結構專用）
+  if (p.isDelayedReveal) {
     const wbContainer = document.getElementById(`wb-${p.id}`);
     if (wbContainer) {
-      wbContainer.querySelectorAll('.wb-chip').forEach(chip => {
+      wbContainer.querySelectorAll('.wb-chip, .wb-sentence-chip').forEach(chip => {
         const k = chip.dataset.wbKey;
         if (isRevealed) {
           // 按 [公布答案] 後，選項字庫恢復成無底色（移除 used 劃線與灰底）
@@ -2719,24 +3317,45 @@ function renderPassageSection() {
       </p>
     `).join('');
 
-    // 若為文意選填 (isBankedCloze)，在文章上方顯示選項字庫列（一開始不顯示詞性）
-    const wordBankHTML = p.isBankedCloze && p.sharedOptions ? `
+    // 若為文意選填或篇章結構 (isDelayedReveal)，在文章上方顯示選項字庫列
+    const wordBankHTML = p.isDelayedReveal && p.sharedOptions ? `
       <div class="word-bank-box" id="wb-${p.id}">
         <div style="width:100%; font-size:0.78rem; font-weight:800; color:var(--accent-primary); margin-bottom:0.2rem;">
-          📌 選項字庫（作答後將暫時劃掉已選項目，按「公布答案」後統一批改）：
+          📌 ${p.isSentenceOptions ? '句子選項一覽' : '選項字庫'}（作答後將暫時劃掉已選項目，按「公布答案」後統一批改）：
         </div>
-        ${p.sharedOptions.map(opt => `
-          <span class="wb-chip" data-wb-key="${opt.key}"><strong>(${opt.key})</strong> ${opt.text}</span>
-        `).join('')}
+        ${p.isSentenceOptions
+          ? `<div class="discourse-bank-list">
+              ${p.sharedOptions.map(opt => `
+                <div class="wb-sentence-chip" data-wb-key="${opt.key}"><strong>(${opt.key})</strong> ${opt.text}</div>
+              `).join('')}
+            </div>`
+          : p.sharedOptions.map(opt => `
+              <span class="wb-chip" data-wb-key="${opt.key}"><strong>(${opt.key})</strong> ${opt.text}</span>
+            `).join('')
+        }
       </div>
     ` : '';
 
-    // 文意選填專屬 [公布答案] 按鈕
-    const revealBtnHTML = p.isBankedCloze ? `
+    // 文意選填／篇章結構專屬 [公布答案] 按鈕
+    const revealBtnHTML = p.isDelayedReveal ? `
       <button class="reveal-btn ${isRevealed ? 'revealed' : ''}" id="btnReveal-${p.id}" onclick="revealBankedCloze('${p.id}')">
         ${isRevealed ? '✅ 已公布答案（點擊題號可看解析）' : '📢 公布答案'}
       </button>
     ` : '';
+
+    // 閱讀測驗專屬題號按鈕列 (35 ✍ ~ 38 ✍)，緊貼文章下方，點擊即開全螢幕作答視窗
+    const readingQuestionsBarHTML = p.isReadingComp ? `
+      <div class="reading-q-bar">
+        <span class="reading-q-bar-label">📝 點選題號作答：</span>
+        ${p.questions.map(qItem => `
+          <button class="blank-slot-btn" id="slot-${qItem.num}" data-pid="${p.id}" data-qnum="${qItem.num}">${qItem.num} ✍</button>
+        `).join('')}
+      </div>
+    ` : '';
+
+    const guideTipHTML = p.isReadingComp
+      ? `💡 讀完文章後，點擊下方 <strong>題號 ✍</strong> 即可彈出全螢幕題目作答並立即查看解析，無需上下滑動頁面。`
+      : `💡 點擊文章中的 <strong>題號 ✍</strong> 即可直接彈出選項作答，無需上下滑動頁面。`;
 
     return `
       <article class="card">
@@ -2749,7 +3368,7 @@ function renderPassageSection() {
         </div>
 
         <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.75rem;">
-          💡 點擊文章中的 <strong>題號 ✍</strong> 即可直接彈出選項作答，無需上下滑動頁面。
+          ${guideTipHTML}
         </div>
 
         ${wordBankHTML}
@@ -2757,6 +3376,8 @@ function renderPassageSection() {
         <div>
           ${paragraphsHTML}
         </div>
+
+        ${readingQuestionsBarHTML}
 
         <!-- 文章層級功能按鈕列：[公布答案]、[逐句解說]、[篇章解說] -->
         <div class="analysis-toggles">
@@ -2801,25 +3422,43 @@ function openPassageQuizModal(pid, qnum) {
   if (!q) return;
 
   const renderQuizBody = (chosenKey) => {
-    const isBanked = Boolean(passage.isBankedCloze);
+    const isBanked = Boolean(passage.isDelayedReveal);
     const isRevealed = isBanked ? Boolean(revealedMap[passage.id]) : Boolean(chosenKey);
 
-    // 語境句子顯示：文意選填未公布答案前顯示目前所選單字；公布答案後顯示正確答案
-    let displaySnippet = q.contextSnippet;
-    if (isBanked && !isRevealed && chosenKey) {
-      const chosenOpt = q.options.find(o => o.key === chosenKey);
-      displaySnippet = q.contextSnippet.replace(/\[\s*\d+\s*\]/, `【 ${chosenOpt ? chosenOpt.text : ''} 】`);
-    } else if (isRevealed) {
-      displaySnippet = q.contextSnippet.replace(/\[\s*\d+\s*\]/, `【 ${q.answerText} 】`);
+    // 題幹／語境顯示：閱讀測驗顯示題幹與附圖；克漏字／文意選填顯示所在語境
+    let promptCardHTML = '';
+    if (passage.isReadingComp) {
+      promptCardHTML = `
+        <div class="sent-breakdown-card" style="margin-bottom:0.9rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.35rem;">
+            <span style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">閱讀測驗題幹：</span>
+            <button class="tts-btn" data-speak="${escapeAttr(q.stem)}">🔊 朗讀題幹</button>
+          </div>
+          <div style="font-weight:700; font-size:1.04rem; line-height:1.7;">${q.stem}</div>
+          ${q.customVisualHTML ? q.customVisualHTML : ''}
+        </div>
+      `;
+    } else {
+      let displaySnippet = q.contextSnippet;
+      if (isBanked && !isRevealed && chosenKey) {
+        const chosenOpt = q.options.find(o => o.key === chosenKey);
+        const chosenLabel = passage.isSentenceOptions && chosenOpt ? `(${chosenOpt.key}) ${chosenOpt.text}` : (chosenOpt ? chosenOpt.text : '');
+        displaySnippet = q.contextSnippet.replace(/\[\s*\d+\s*\]/, `【 ${chosenLabel} 】`);
+      } else if (isRevealed) {
+        displaySnippet = q.contextSnippet.replace(/\[\s*\d+\s*\]/, `【 ${q.answerText} 】`);
+      }
+      promptCardHTML = `
+        <div class="sent-breakdown-card" style="margin-bottom:0.9rem;">
+          <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.3rem;">題目所在語境：</div>
+          <div style="font-weight:600; line-height:1.7;">${displaySnippet}</div>
+        </div>
+      `;
     }
 
     return `
-      <div class="sent-breakdown-card" style="margin-bottom:0.9rem;">
-        <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.3rem;">題目所在語境：</div>
-        <div style="font-weight:600; line-height:1.7;">${displaySnippet}</div>
-      </div>
+      ${promptCardHTML}
 
-      <div class="options-grid" id="modalQuizOptions">
+      <div class="options-grid ${passage.isSentenceOptions || passage.isReadingComp ? 'single-col' : ''}" id="modalQuizOptions">
         ${q.options.map(opt => {
           let cls = '';
           if (isRevealed) {
@@ -2836,13 +3475,13 @@ function openPassageQuizModal(pid, qnum) {
             : null;
 
           return `
-            <button class="opt-btn ${cls}" data-key="${opt.key}">
+            <button class="opt-btn ${cls}" style="${passage.isSentenceOptions || passage.isReadingComp ? 'flex-direction:column; align-items:flex-start;' : ''}" data-key="${opt.key}">
               <span>
                 <strong>(${opt.key})</strong> ${opt.text}
                 ${isRevealed && opt.pos ? `<small style="color:var(--text-muted); font-weight:600;">(${opt.pos})</small>` : ''}
                 ${usedInOtherQ ? `<span class="opt-used-tag">原用於第${usedInOtherQ.num}題・點選將自動移轉</span>` : ''}
               </span>
-              <span class="opt-zh ${isRevealed ? '' : 'hidden'}" style="font-size:0.85rem;">${opt.zh}</span>
+              <span class="opt-zh ${isRevealed ? '' : 'hidden'}" style="font-size:0.85rem; ${passage.isSentenceOptions || passage.isReadingComp ? 'display:block; margin-top:0.35rem; color:var(--text-secondary);' : ''}">${opt.zh}</span>
             </button>
           `;
         }).join('')}
@@ -2860,7 +3499,7 @@ function openPassageQuizModal(pid, qnum) {
     `;
   };
 
-  const modalTitle = passage.isBankedCloze && !revealedMap[passage.id]
+  const modalTitle = passage.isDelayedReveal && !revealedMap[passage.id]
     ? `第 ${q.num} 題 ✍ 選擇答案`
     : `第 ${q.num} 題 ✍ 作答與解析`;
 
@@ -2873,7 +3512,7 @@ function openPassageQuizModal(pid, qnum) {
         const chosen = btn.dataset.key;
 
         // 若為文意選填且尚未公布答案：允許直接改選，若該選項原本被別題選走，自動把原本那題清空
-        if (passage.isBankedCloze && !revealedMap[passage.id]) {
+        if (passage.isDelayedReveal && !revealedMap[passage.id]) {
           passage.questions.forEach(otherQ => {
             if (otherQ.num !== q.num && userAnswersMap[`p_${otherQ.num}`] === chosen) {
               delete userAnswersMap[`p_${otherQ.num}`];
@@ -2886,7 +3525,7 @@ function openPassageQuizModal(pid, qnum) {
         }
 
         // 一般綜合測驗（或已公布答案狀態）
-        if (!passage.isBankedCloze) {
+        if (!passage.isDelayedReveal) {
           userAnswersMap[`p_${q.num}`] = chosen;
           syncPassageSlotsAndBank(passage);
           bodyEl.innerHTML = `<div class="modal-body-inner">${renderQuizBody(chosen)}</div>`;
