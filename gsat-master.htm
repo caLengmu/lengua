@@ -678,6 +678,14 @@
     border-color: var(--accent-primary);
   }
 
+  mark {
+    background: var(--warning-bg);
+    color: var(--warning-text);
+    padding: 0.05rem 0.25rem;
+    border-radius: 4px;
+    font-weight: 400;
+  }
+
   /* Options Grid */
   .options-grid {
     display: grid;
@@ -3752,25 +3760,29 @@ const ESSAY_DATA = {
   models: [
     {
       id: 'm1',
-      levelTag: '範文一（A1–A2 基礎級｜每段約 85–95 字）',
-      para1En: "Parks are important places in our daily lives, and different parks have different styles. Park A is located in a sunny open space. It features fun playground equipment, slides, and soft ground mats. Children can have fun on the playground and play on the slide safely. On the other hand, Park B is characterized by many tall trees and green plants. People can take a walk, fly a kite, or walk the dog there in fresh air. Both parks are great places to visit.",
-      para1Zh: "公園在我們的日常生活中是重要的地方，而不同的公園有不同的樣貌。公園 A 位於陽光充足的開闊空間，它的特色是有好玩的遊樂器材、溜滑梯與柔軟地墊。孩子們可以在遊樂場開心玩耍，也能安全地玩溜滑梯。另一方面，公園 B 的特色是擁有許多高大的樹木與綠色植物。人們可以在那裡呼吸新鮮空氣、散步、放風箏或遛狗。兩座公園都是很棒的去處。",
-      para2En: "In my opinion, an ideal park should have both a playground and many big trees. My main reason is that people of different ages need different activities. For example, kids can play frisbee or play on the slide, while parents and older people can rest under the trees and enjoy the cool air. A park with both fun games and green nature is truly the best place for families to spend time together.",
-      para2Zh: "依我之見，一座理想的公園應該同時擁有遊樂場與許多大樹。我的主要原因是不同年齡層的人需要不同的活動。舉例來說，小孩可以玩飛盤或玩溜滑梯，而父母與長輩可以在樹下休息並享受涼爽的空氣。一座同時兼具好玩遊戲與綠色自然的公園，真的是家人一起共度時光最好的地方。"
+      levelTag: '範文一（A1–A2 程度｜每段 100–120 字）',
+      para1Plain: "Parks are important places in our daily lives, and different parks have different styles. First, Park A is located in a sunny open space under a bright sky. It features fun playground equipment, slides, climbing bars, and soft ground mats. Therefore, children can have fun on the playground, climb high, and play on the slide safely. On the other hand, Park B is characterized by many tall trees, green plants, and a big grass area. In this quiet place, people can take a walk, fly a kite, or walk the dog in the fresh air. In short, both parks are great places to visit for different kinds of fun.",
+      para1Formatted: "Parks are important places in our daily lives, and different parks have different styles. <strong>First</strong>, Park A <mark>is located in a sunny open space</mark> under a bright sky. It <mark>features</mark> fun playground equipment, slides, climbing bars, and soft ground mats. <strong>Therefore</strong>, children can have fun on the playground, climb high, and play on the slide safely. <strong>On the other hand</strong>, Park B <mark>is characterized by</mark> many tall trees, green plants, and a big grass area. In this quiet place, people can take a walk, fly a kite, or walk the dog in the fresh air. <strong>In short</strong>, both parks are great places to visit for different kinds of fun.",
+      para1Zh: "公園在我們的日常生活中是重要的地方，而不同的公園有不同的樣貌。首先，公園 A 位於明亮天空下的陽光開闊空間。它具備好玩的遊樂器材、溜滑梯、攀爬架與柔軟地墊。因此，孩子們可以在遊樂場玩得開心、爬得很高，並安全地玩溜滑梯。另一方面，公園 B 的特色是有許多高大的樹木、綠色植物與一片大草地。在這個安靜的地方，人們可以在新鮮空氣中散步、放風箏或遛狗。總而言之，兩座公園都是值得造訪的好去處，能帶來不同種類的樂趣。",
+      para2Plain: "In my opinion, an ideal park should have both a fun playground and many big trees. My main reason is that people of different ages need different activities. For example, kids can play frisbee, run around, or play on the slide in the sunny area. Meanwhile, parents and older people can sit on benches, rest under the tall trees, and enjoy the cool air. In addition, families can have a nice picnic on the soft grass together on weekends. All in all, a park with both exciting games and green nature is truly the best place for families to spend happy time together.",
+      para2Formatted: "<mark>In my opinion, an ideal park should</mark> have both a fun playground and many big trees. <mark>My main reason is that</mark> people of different ages need different activities. <strong>For example</strong>, kids can play frisbee, run around, or play on the slide in the sunny area. <strong>Meanwhile</strong>, parents and older people can sit on benches, rest under the tall trees, and enjoy the cool air. <strong>In addition</strong>, families can have a nice picnic on the soft grass together on weekends. <strong>All in all</strong>, a park with both exciting games and green nature <mark>is truly the best place for families to spend happy time together</mark>.",
+      para2Zh: "依我之見，一座理想的公園應該同時擁有好玩的遊樂場與許多大樹。我的主要原因是不同年齡層的人需要不同的活動。舉例來說，小孩可以在陽光區玩飛盤、到處跑跳或玩溜滑梯。同時，父母與長輩可以坐在長椅上、在高大樹木下休息並享受涼爽空氣。此外，全家人週末還能一起在柔軟的草地上愉快野餐。總結來說，一座兼具刺激遊戲與綠色自然的公園，真的是家人一起度過快樂時光的最佳場所。"
     },
     {
       id: 'm2',
-      levelTag: '範文二（A2–B1 進階級｜每段約 115–135 字）',
-      para1En: "Stepping into different parks is like entering different worlds with unique charms. Park A is located in a bright, wide area and features colorful playground structures, slides, and climbing frames over safety mats. It is a great place for children to have fun on the playground and build physical skills. In contrast, Park B is characterized by lush trees, leafy bushes, and winding paths. The park boasts rich greenery and fresh air, making it ideal for residents to walk the dog, fly a kite, or play frisbee peacefully. Clearly, Park A and Park B offer very different experiences.",
-      para1Zh: "走進不同的公園，就像進入擁有獨特魅力的不同世界。公園 A 位於明亮寬廣的區域，特色是擁有色彩繽紛的遊樂設施、溜滑梯與攀爬架，下方鋪設安全地墊。對孩子們來說，這是個能在遊樂場盡情玩樂並鍛鍊體能的好地方。相對地，公園 B 的特色是茂密的樹木、枝葉繁盛的灌木與蜿蜒的步道。這座公園擁有豐富的綠意與新鮮空氣，非常適合居民平靜地遛狗、放風箏或玩飛盤。顯然，公園 A 與公園 B 帶來截然不同的體驗。",
-      para2En: "I believe an ideal park should combine lively play areas with spacious, shaded green space. The reason is that a well-balanced park supports both physical health and emotional well-being for the whole community. When families visit together, children can play on the slide or play frisbee in an active zone, while others relax on benches in the cool shade of tall trees. Moreover, wide, safe paths allow people to walk the dog or chat with neighbors comfortably. Such a thoughtful park would become a favorite gathering spot where everyone feels welcome and refreshed.",
-      para2Zh: "我相信一座理想的公園應該將充滿活力的遊樂區與寬敞遮蔭的綠地結合在一起。原因在於，規劃均衡的公園能同時促進整個社區的身體健康與心理福祉。當全家人一起造訪時，孩子們可以在活潑的區域玩溜滑梯或玩飛盤，其他人則能在高大樹木的涼爽樹蔭下長椅休息。此外，寬敞安全的步道讓人們能自在地遛狗或與鄰居聊天。這樣用心規劃的公園，將成為每個人都感到受歡迎且神清氣爽的最愛聚會場所。"
+      levelTag: '範文二（A2–B1 程度｜每段 120–150 字）',
+      para1Plain: "Stepping into different parks is like entering different worlds with unique charms. To begin with, Park A is located in a bright, wide area with very few trees. It features colorful playground structures, twin slides, and metal climbing frames over dark safety mats. Because of these facilities, it is a wonderful place for children to have fun on the playground and build physical skills safely. In contrast, Park B is characterized by lush trees, neat leafy bushes, and winding paths across an open lawn. The park boasts rich greenery and fresh air, which makes it ideal for local residents to walk the dog, fly a kite, or play frisbee peacefully. Clearly, Park A and Park B offer very different experiences for visitors.",
+      para1Formatted: "Stepping into different parks is like entering different worlds with unique charms. <strong>To begin with</strong>, Park A <mark>is located in a bright, wide area</mark> with very few trees. It <mark>features</mark> colorful playground structures, twin slides, and metal climbing frames over dark safety mats. <strong>Because of</strong> these facilities, <mark>it is a wonderful place for children to have fun on the playground and build physical skills safely</mark>. <strong>In contrast</strong>, Park B <mark>is characterized by</mark> lush trees, neat leafy bushes, and winding paths across an open lawn. The park <mark>boasts</mark> rich greenery and fresh air, which <mark>makes it ideal for local residents to walk the dog, fly a kite, or play frisbee peacefully</mark>. <strong>Clearly</strong>, Park A and Park B offer very different experiences for visitors.",
+      para1Zh: "走進不同的公園，就像進入擁有獨特魅力的不同世界。首先，公園 A 位於明亮寬廣的區域，樹木很少。它以色彩豐富的遊樂設施、雙滑梯與深色安全地墊上方的金屬攀爬架為特色。因為這些設施，對孩子們而言，這是個能在遊樂場盡情玩樂並安全培養體能的好地方。相對地，公園 B 的特色是擁有茂密的樹木、整齊的枝葉灌木以及橫跨開闊草坪的蜿蜒步道。這座公園擁有豐富的綠意與新鮮空氣，讓當地居民能平靜地遛狗、放風箏或玩飛盤。顯然，公園 A 與公園 B 為遊客提供了截然不同的體驗。",
+      para2Plain: "From my perspective, an ideal park should combine lively play areas with spacious, shaded green space. The main reason is that a well-balanced park supports both physical health and emotional well-being for the whole community. Specifically, when families visit together, children can play on the slide, climb frames, or play frisbee in an active zone, while grandparents and parents relax on benches in the cool shade of tall trees. Moreover, wide and safe paths allow people to walk the dog, jog, or chat with neighbors comfortably. Furthermore, an open grassy field would be great for weekend picnics. Ultimately, such a thoughtful park would become a favorite gathering spot where everyone feels welcome and refreshed.",
+      para2Formatted: "<mark>From my perspective, an ideal park should</mark> combine lively play areas with spacious, shaded green space. <mark>The main reason is that</mark> a well-balanced park supports both physical health and emotional well-being for the whole community. <strong>Specifically</strong>, when families visit together, children can play on the slide, climb frames, or play frisbee in an active zone, while grandparents and parents relax on benches in the cool shade of tall trees. <strong>Moreover</strong>, wide and safe paths allow people to walk the dog, jog, or chat with neighbors comfortably. <strong>Furthermore</strong>, an open grassy field would be great for weekend picnics. <strong>Ultimately</strong>, such a thoughtful park would become a favorite gathering spot where everyone feels welcome and refreshed.",
+      para2Zh: "從我的觀點來看，一座理想的公園應該將充滿活力的遊樂區與寬敞遮蔭的綠地結合在一起。主要原因在於，規劃均衡的公園能同時支持整個社區的身體健康與心理福祉。具體來說，當全家人一起造訪時，孩子們可以在活潑的區域玩溜滑梯、攀爬架或玩飛盤，而祖父母與父母則能在高大樹木的涼爽樹蔭下於長椅放鬆。此外，寬敞安全的步道讓人們能自在地遛狗、慢跑或與鄰居聊天。再者，開闊的草地很適合作為週末野餐的場地。最終，這樣用心規劃的公園將成為每個人都感到受歡迎且神清氣爽的最愛聚會場所。"
     }
   ],
   sentences: [
     // ---------- 範文一（A1-A2）逐句拆解 ----------
     {
-      modelTitle: '範文一（A1–A2 基礎級）', pNum: 1, sNum: 1,
+      modelId: 'm1', modelTitle: '範文一（A1–A2 程度）', pNum: 1, sNum: 1,
       en: "Parks are important places in our daily lives, and different parks have different styles.",
       zh: "公園在我們的日常生活中是重要的地方，而不同的公園有不同的樣貌。",
       chunks: [
@@ -3781,66 +3793,66 @@ const ESSAY_DATA = {
       vocabIds: []
     },
     {
-      modelTitle: '範文一（A1–A2 基礎級）', pNum: 1, sNum: 2,
-      en: "Park A is located in a sunny open space. It features fun playground equipment, slides, and soft ground mats.",
-      zh: "公園 A 位於陽光充足的開闊空間，它的特色是有好玩的遊樂器材、溜滑梯與柔軟地墊。",
+      modelId: 'm1', modelTitle: '範文一（A1–A2 程度）', pNum: 1, sNum: 2,
+      en: "First, Park A is located in a sunny open space under a bright sky. It features fun playground equipment, slides, climbing bars, and soft ground mats.",
+      zh: "首先，公園 A 位於明亮天空下的陽光開闊空間。它具備好玩的遊樂器材、溜滑梯、攀爬架與柔軟地墊。",
       chunks: [
-        { text: "Park A is located in a sunny open space.", role: "場景位置句型（be located in + 地點）", type: "c1" },
-        { text: "It features fun playground equipment, slides, and soft ground mats.", role: "特色句型（features + 三項並列設施名詞）", type: "c3" }
+        { text: "First, Park A is located in a sunny open space under a bright sky.", role: "順序轉折 + 場景位置句型（is located in）", type: "c1" },
+        { text: "It features fun playground equipment, slides, climbing bars, and soft ground mats.", role: "特色句型（features + 多項設施並列）", type: "c3" }
       ],
-      grammar: "1. <strong>be located in...</strong>：位於…。<br>2. <strong>equipment</strong> 為不可數名詞，不可加 -s；後方用 <code>A, B, and C</code> 平行列舉圖 A 設施。",
+      grammar: "1. <strong>First</strong> 引導第一座公園的描寫；<strong>be located in...</strong> 表示「位於…」。<br>2. <strong>equipment</strong> 為不可數名詞，後方用 <code>A, B, C, and D</code> 平行列舉圖 A 設施。",
       vocabIds: []
     },
     {
-      modelTitle: '範文一（A1–A2 基礎級）', pNum: 1, sNum: 3,
-      en: "Children can have fun on the playground and play on the slide safely.",
-      zh: "孩子們可以在遊樂場開心玩耍，也能安全地玩溜滑梯。",
+      modelId: 'm1', modelTitle: '範文一（A1–A2 程度）', pNum: 1, sNum: 3,
+      en: "Therefore, children can have fun on the playground, climb high, and play on the slide safely.",
+      zh: "因此，孩子們可以在遊樂場玩得開心、爬得很高，並安全地玩溜滑梯。",
       chunks: [
-        { text: "Children can have fun on the playground", role: "動作 1（在遊樂場玩得開心）", type: "c1" },
-        { text: "and play on the slide safely.", role: "動作 2（玩溜滑梯＋副詞 safely 修飾動作）", type: "c2" }
+        { text: "Therefore,", role: "因果轉折副詞（因此）", type: "c2" },
+        { text: "children can have fun on the playground, climb high, and play on the slide safely.", role: "情態助動詞 can + 三個並列動詞片語 + 副詞 safely", type: "c1" }
       ],
-      grammar: "助動詞 <strong>can</strong> 後接兩個原形動詞片語 <code>have fun... and play...</code>，句尾副詞 <strong>safely</strong> 呼應前句的柔軟地墊。",
+      grammar: "<strong>Therefore</strong> 承接前句的遊樂設施與安全地墊，推論出孩子們能安心遊玩的結果；句尾副詞 <strong>safely</strong> 修飾動作。",
       vocabIds: []
     },
     {
-      modelTitle: '範文一（A1–A2 基礎級）', pNum: 1, sNum: 4,
-      en: "On the other hand, Park B is characterized by many tall trees and green plants. People can take a walk, fly a kite, or walk the dog there in fresh air. Both parks are great places to visit.",
-      zh: "另一方面，公園 B 的特色是擁有許多高大的樹木與綠色植物。人們可以在那裡呼吸新鮮空氣、散步、放風箏或遛狗。兩座公園都是很棒的去處。",
+      modelId: 'm1', modelTitle: '範文一（A1–A2 程度）', pNum: 1, sNum: 4,
+      en: "On the other hand, Park B is characterized by many tall trees, green plants, and a big grass area. In this quiet place, people can take a walk, fly a kite, or walk the dog in the fresh air. In short, both parks are great places to visit for different kinds of fun.",
+      zh: "另一方面，公園 B 的特色是有許多高大的樹木、綠色植物與一片大草地。在這個安靜的地方，人們可以在新鮮空氣中散步、放風箏或遛狗。總而言之，兩座公園都是值得造訪的好去處，能帶來不同種類的樂趣。",
       chunks: [
-        { text: "On the other hand, Park B is characterized by many tall trees and green plants.", role: "轉折連接詞 + 特色句型（be characterized by）", type: "c2" },
-        { text: "People can take a walk, fly a kite, or walk the dog there in fresh air.", role: "三項並列戶外活動（A, B, or C）", type: "c1" },
-        { text: "Both parks are great places to visit.", role: "第一段結論句（Conclusion）", type: "c3" }
+        { text: "On the other hand, Park B is characterized by many tall trees, green plants, and a big grass area.", role: "對比轉折 + 特色句型（is characterized by）", type: "c2" },
+        { text: "In this quiet place, people can take a walk, fly a kite, or walk the dog in the fresh air.", role: "環境指代 + 三項戶外活動（take a walk, fly a kite, walk the dog）", type: "c1" },
+        { text: "In short, both parks are great places to visit for different kinds of fun.", role: "總結轉折 In short + 第一段結論句", type: "c3" }
       ],
-      grammar: "<strong>On the other hand</strong>（另一方面）用來引出與 Park A 截然不同的自然公園特色；<strong>a great place to visit</strong> 為「不定詞片語後位修飾名詞」。",
+      grammar: "1. <strong>On the other hand</strong> 引出與 Park A 不同的自然公園特色；<strong>is characterized by</strong> 意為「以…為特色」。<br>2. <strong>In short</strong> 作段末總結，呼應不同公園各有樂趣。",
       vocabIds: []
     },
     {
-      modelTitle: '範文一（A1–A2 基礎級）', pNum: 2, sNum: 5,
-      en: "In my opinion, an ideal park should have both a playground and many big trees. My main reason is that people of different ages need different activities.",
-      zh: "依我之見，一座理想的公園應該同時擁有遊樂場與許多大樹。我的主要原因是不同年齡層的人需要不同的活動。",
+      modelId: 'm1', modelTitle: '範文一（A1–A2 程度）', pNum: 2, sNum: 5,
+      en: "In my opinion, an ideal park should have both a fun playground and many big trees. My main reason is that people of different ages need different activities.",
+      zh: "依我之見，一座理想的公園應該同時擁有好玩的遊樂場與許多大樹。我的主要原因是不同年齡層的人需要不同的活動。",
       chunks: [
-        { text: "In my opinion, an ideal park should have both a playground and many big trees.", role: "OREO — O（提出核心主張：both A and B）", type: "c1" },
+        { text: "In my opinion, an ideal park should have both a fun playground and many big trees.", role: "OREO — O（提出核心主張：both A and B）", type: "c1" },
         { text: "My main reason is that people of different ages need different activities.", role: "OREO — R（說明理由：that 引導名詞子句當主詞補語）", type: "c2" }
       ],
-      grammar: "1. <strong>both A and B</strong>：兼顧 A 與 B 兩者。<br>2. <strong>My main reason is that + 完整子句</strong>：說明文與論說文最清晰的理由引導句型。",
+      grammar: "1. <strong>both A and B</strong>：同時兼顧 A 與 B。<br>2. <strong>My main reason is that + 完整子句</strong>：清楚帶出支持主張的核心原因。",
       vocabIds: []
     },
     {
-      modelTitle: '範文一（A1–A2 基礎級）', pNum: 2, sNum: 6,
-      en: "For example, kids can play frisbee or play on the slide, while parents and older people can rest under the trees and enjoy the cool air. A park with both fun games and green nature is truly the best place for families to spend time together.",
-      zh: "舉例來說，小孩可以玩飛盤或玩溜滑梯，而父母與長輩可以在樹下休息並享受涼爽的空氣。一座同時兼具好玩遊戲與綠色自然的公園，真的是家人一起共度時光最好的地方。",
+      modelId: 'm1', modelTitle: '範文一（A1–A2 程度）', pNum: 2, sNum: 6,
+      en: "For example, kids can play frisbee, run around, or play on the slide in the sunny area. Meanwhile, parents and older people can sit on benches, rest under the tall trees, and enjoy the cool air. In addition, families can have a nice picnic on the soft grass together on weekends. All in all, a park with both exciting games and green nature is truly the best place for families to spend happy time together.",
+      zh: "舉例來說，小孩可以在陽光區玩飛盤、到處跑跳或玩溜滑梯。同時，父母與長輩可以坐在長椅上、在高大樹木下休息並享受涼爽空氣。此外，全家人週末還能一起在柔軟的草地上愉快野餐。總結來說，一座兼具刺激遊戲與綠色自然的公園，真的是家人一起度過快樂時光的最佳場所。",
       chunks: [
-        { text: "For example, kids can play frisbee or play on the slide,", role: "OREO — E（舉例說明 1：孩童活動）", type: "c2" },
-        { text: "while parents and older people can rest under the trees and enjoy the cool air.", role: "OREO — E（對比連接詞 while + 長輩活動）", type: "c3" },
-        { text: "A park with both fun games and green nature is truly the best place for families to spend time together.", role: "OREO — O（結論句：the best place for sb to V）", type: "c1" }
+        { text: "For example, kids can play frisbee, run around, or play on the slide in the sunny area.", role: "OREO — E（舉例說明 1：孩童在陽光區的活動）", type: "c2" },
+        { text: "Meanwhile, parents and older people can sit on benches, rest under the tall trees, and enjoy the cool air.", role: "OREO — E（轉折 Meanwhile + 長輩與父母的樹蔭休憩）", type: "c3" },
+        { text: "In addition, families can have a nice picnic on the soft grass together on weekends. All in all, a park with both exciting games and green nature is truly the best place for families to spend happy time together.", role: "OREO — E 補充（In addition）＋ OREO — O 總結（All in all）", type: "c1" }
       ],
-      grammar: "1. <strong>while</strong> 在此作對比連接詞（「而、相對地」），對照孩子與大人的不同活動。<br>2. <strong>the best place for families to spend time together</strong>：套用 <code>...is a great/best place for sb to V</code> 萬用句型。",
+      grammar: "運用 <strong>For example</strong>、<strong>Meanwhile</strong>、<strong>In addition</strong>、<strong>All in all</strong> 等轉承詞串聯舉例與總結，讓段落層次清楚流暢。",
       vocabIds: []
     },
 
     // ---------- 範文二（A2-B1）逐句拆解 ----------
     {
-      modelTitle: '範文二（A2–B1 進階級）', pNum: 1, sNum: 1,
+      modelId: 'm2', modelTitle: '範文二（A2–B1 程度）', pNum: 1, sNum: 1,
       en: "Stepping into different parks is like entering different worlds with unique charms.",
       zh: "走進不同的公園，就像進入擁有獨特魅力的不同世界。",
       chunks: [
@@ -3851,64 +3863,82 @@ const ESSAY_DATA = {
       vocabIds: []
     },
     {
-      modelTitle: '範文二（A2–B1 進階級）', pNum: 1, sNum: 2,
-      en: "Park A is located in a bright, wide area and features colorful playground structures, slides, and climbing frames over safety mats. It is a great place for children to have fun on the playground and build physical skills.",
-      zh: "公園 A 位於明亮寬廣的區域，特色是擁有色彩繽紛的遊樂設施、溜滑梯與攀爬架，下方鋪設安全地墊。對孩子們來說，這是個能在遊樂場盡情玩樂並鍛鍊體能的好地方。",
+      modelId: 'm2', modelTitle: '範文二（A2–B1 程度）', pNum: 1, sNum: 2,
+      en: "To begin with, Park A is located in a bright, wide area with very few trees. It features colorful playground structures, twin slides, and metal climbing frames over dark safety mats. Because of these facilities, it is a wonderful place for children to have fun on the playground and build physical skills safely.",
+      zh: "首先，公園 A 位於明亮寬廣的區域，樹木很少。它以色彩豐富的遊樂設施、雙滑梯與深色安全地墊上方的金屬攀爬架為特色。因為這些設施，對孩子們而言，這是個能在遊樂場盡情玩樂並安全培養體能的好地方。",
       chunks: [
-        { text: "Park A is located in a bright, wide area and features colorful playground structures, slides, and climbing frames over safety mats.", role: "位置與設施描寫（is located in + features 並列動詞）", type: "c1" },
-        { text: "It is a great place for children to have fun on the playground and build physical skills.", role: "功能定位句型（a great place for sb to V1 and V2）", type: "c3" }
+        { text: "To begin with, Park A is located in a bright, wide area with very few trees.", role: "起手轉折 + 場景位置句型（is located in）", type: "c1" },
+        { text: "It features colorful playground structures, twin slides, and metal climbing frames over dark safety mats.", role: "特色句型（features）＋ 遊樂設施與安全地墊細節", type: "c2" },
+        { text: "Because of these facilities, it is a wonderful place for children to have fun on the playground and build physical skills safely.", role: "因果連接詞片語 Because of + 功能定位句型（a wonderful place for sb to V）", type: "c3" }
       ],
-      grammar: "<strong>a great place for children to have fun... and [to] build...</strong>：不定詞片語中，第二個動作 build 省略 to 與前方的 have fun 形成平行結構。",
+      grammar: "1. <strong>Because of + 名詞片語</strong>（= because + 子句）：因為這些設施。<br>2. 套用 <code>...is a great/wonderful place for [someone] to [do something]</code> 說明功能與效益。",
       vocabIds: []
     },
     {
-      modelTitle: '範文二（A2–B1 進階級）', pNum: 1, sNum: 3,
-      en: "In contrast, Park B is characterized by lush trees, leafy bushes, and winding paths. The park boasts rich greenery and fresh air, making it ideal for residents to walk the dog, fly a kite, or play frisbee peacefully. Clearly, Park A and Park B offer very different experiences.",
-      zh: "相對地，公園 B 的特色是茂密的樹木、枝葉繁盛的灌木與蜿蜒的步道。這座公園擁有豐富的綠意與新鮮空氣，非常適合居民平靜地遛狗、放風箏或玩飛盤。顯然，公園 A 與公園 B 帶來截然不同的體驗。",
+      modelId: 'm2', modelTitle: '範文二（A2–B1 程度）', pNum: 1, sNum: 3,
+      en: "In contrast, Park B is characterized by lush trees, neat leafy bushes, and winding paths across an open lawn. The park boasts rich greenery and fresh air, which makes it ideal for local residents to walk the dog, fly a kite, or play frisbee peacefully. Clearly, Park A and Park B offer very different experiences for visitors.",
+      zh: "相對地，公園 B 的特色是擁有茂密的樹木、整齊的枝葉灌木以及橫跨開闊草坪的蜿蜒步道。這座公園擁有豐富的綠意與新鮮空氣，讓當地居民能平靜地遛狗、放風箏或玩飛盤。顯然，公園 A 與公園 B 為遊客提供了截然不同的體驗。",
       chunks: [
-        { text: "In contrast, Park B is characterized by lush trees, leafy bushes, and winding paths.", role: "對比轉折 + 進階特色句型（is characterized by）", type: "c2" },
-        { text: "The park boasts rich greenery and fresh air, making it ideal for residents to walk the dog, fly a kite, or play frisbee peacefully.", role: "boasts 亮點句型 + 分詞構句 making it ideal for sb to V", type: "c1" },
-        { text: "Clearly, Park A and Park B offer very different experiences.", role: "第一段總結句（Conclusion）", type: "c3" }
+        { text: "In contrast, Park B is characterized by lush trees, neat leafy bushes, and winding paths across an open lawn.", role: "對比轉折 In contrast + 進階特色句型（is characterized by）", type: "c2" },
+        { text: "The park boasts rich greenery and fresh air, which makes it ideal for local residents to walk the dog, fly a kite, or play frisbee peacefully.", role: "boasts 亮點句型 + 非限定關代 which 引導結果子句（make it ideal for sb to V）", type: "c1" },
+        { text: "Clearly, Park A and Park B offer very different experiences for visitors.", role: "總結轉折 Clearly + 第一段結論句", type: "c3" }
       ],
-      grammar: "1. <strong>boasts + 名詞</strong>：擁有…（令人自豪的景觀或特色）。<br>2. 逗號後的 <strong>making it ideal for... to V</strong> 為現在分詞構句表結果，其中 <code>it</code> 為形式受詞，代替後方的不定詞片語。",
+      grammar: "1. <strong>is characterized by</strong> 與 <strong>boasts</strong> 皆可用來描寫公園特色，後者語氣更凸顯亮點。<br>2. 非限定關係代名詞 <strong>which</strong> 指代前面整件事，接 <code>makes it ideal for local residents to V...</code>。",
       vocabIds: []
     },
     {
-      modelTitle: '範文二（A2–B1 進階級）', pNum: 2, sNum: 4,
-      en: "I believe an ideal park should combine lively play areas with spacious, shaded green space. The reason is that a well-balanced park supports both physical health and emotional well-being for the whole community.",
-      zh: "我相信一座理想的公園應該將充滿活力的遊樂區與寬敞遮蔭的綠地結合在一起。原因在於，規劃均衡的公園能同時促進整個社區的身體健康與心理福祉。",
+      modelId: 'm2', modelTitle: '範文二（A2–B1 程度）', pNum: 2, sNum: 4,
+      en: "From my perspective, an ideal park should combine lively play areas with spacious, shaded green space. The main reason is that a well-balanced park supports both physical health and emotional well-being for the whole community.",
+      zh: "從我的觀點來看，一座理想的公園應該將充滿活力的遊樂區與寬敞遮蔭的綠地結合在一起。主要原因在於，規劃均衡的公園能同時支持整個社區的身體健康與心理福祉。",
       chunks: [
-        { text: "I believe [that] an ideal park should combine lively play areas with spacious, shaded green space.", role: "OREO — O（提出主張：combine A with B 將 A 與 B 結合）", type: "c1" },
-        { text: "The reason is that a well-balanced park supports both physical health and emotional well-being for the whole community.", role: "OREO — R（解釋理由：promote physical health & emotional well-being）", type: "c2" }
+        { text: "From my perspective, an ideal park should combine lively play areas with spacious, shaded green space.", role: "OREO — O（表達觀點：From my perspective + combine A with B）", type: "c1" },
+        { text: "The main reason is that a well-balanced park supports both physical health and emotional well-being for the whole community.", role: "OREO — R（解釋理由：兼顧身心健康與社區福祉）", type: "c2" }
       ],
-      grammar: "1. <strong>combine A with B</strong>：將 A 與 B 結合。<br>2. <strong>The reason is that + 完整子句</strong>：注意英文中「原因是…」要用 <code>The reason is that...</code>，不可寫成 <code>The reason is because...</code>。",
+      grammar: "1. <strong>From my perspective</strong> 為表達觀點的高分片語（= In my opinion）。<br>2. <strong>combine A with B</strong>：將 A 與 B 結合；<strong>both... and...</strong> 連接 physical health 與 emotional well-being。",
       vocabIds: ['ve1_04', 've1_07']
     },
     {
-      modelTitle: '範文二（A2–B1 進階級）', pNum: 2, sNum: 5,
-      en: "When families visit together, children can play on the slide or play frisbee in an active zone, while others relax on benches in the cool shade of tall trees. Moreover, wide, safe paths allow people to walk the dog or chat with neighbors comfortably. Such a thoughtful park would become a favorite gathering spot where everyone feels welcome and refreshed.",
-      zh: "當全家人一起造訪時，孩子們可以在活潑的區域玩溜滑梯或玩飛盤，其他人則能在高大樹木的涼爽樹蔭下長椅休息。此外，寬敞安全的步道讓人們能自在地遛狗或與鄰居聊天。這樣用心規劃的公園，將成為每個人都感到受歡迎且神清氣爽的最愛聚會場所。",
+      modelId: 'm2', modelTitle: '範文二（A2–B1 程度）', pNum: 2, sNum: 5,
+      en: "Specifically, when families visit together, children can play on the slide, climb frames, or play frisbee in an active zone, while grandparents and parents relax on benches in the cool shade of tall trees. Moreover, wide and safe paths allow people to walk the dog, jog, or chat with neighbors comfortably. Furthermore, an open grassy field would be great for weekend picnics. Ultimately, such a thoughtful park would become a favorite gathering spot where everyone feels welcome and refreshed.",
+      zh: "具體來說，當全家人一起造訪時，孩子們可以在活潑的區域玩溜滑梯、攀爬架或玩飛盤，而祖父母與父母則能在高大樹木的涼爽樹蔭下於長椅放鬆。此外，寬敞安全的步道讓人們能自在地遛狗、慢跑或與鄰居聊天。再者，開闊的草地很適合作為週末野餐的場地。最終，這樣用心規劃的公園將成為每個人都感到受歡迎且神清氣爽的最愛聚會場所。",
       chunks: [
-        { text: "When families visit together, children can play on the slide or play frisbee in an active zone, while others relax on benches in the cool shade of tall trees.", role: "OREO — E（具體畫面 1：動態遊戲區 vs. 靜態樹蔭休憩區）", type: "c2" },
-        { text: "Moreover, wide, safe paths allow people to walk the dog or chat with neighbors comfortably.", role: "OREO — E（遞進補充 2：allow sb to V 使某人能夠做某事）", type: "c3" },
-        { text: "Such a thoughtful park would become a favorite gathering spot where everyone feels welcome and refreshed.", role: "OREO — O（結論昇華：where 引導關係副詞子句修飾 gathering spot）", type: "c1" }
+        { text: "Specifically, when families visit together, children can play on the slide, climb frames, or play frisbee in an active zone, while grandparents and parents relax on benches in the cool shade of tall trees.", role: "OREO — E（Specifically 具體展開：孩童活動 while 長輩與父母樹蔭休憩）", type: "c2" },
+        { text: "Moreover, wide and safe paths allow people to walk the dog, jog, or chat with neighbors comfortably. Furthermore, an open grassy field would be great for weekend picnics.", role: "OREO — E（遞進轉折 Moreover / Furthermore 補充步道與草地用途）", type: "c3" },
+        { text: "Ultimately, such a thoughtful park would become a favorite gathering spot where everyone feels welcome and refreshed.", role: "OREO — O（最終結論 Ultimately + where 引導關係副詞子句）", type: "c1" }
       ],
-      grammar: "1. <strong>allow + 受詞 + to + V</strong>：使…能夠做某事。<br>2. <strong>where everyone feels welcome and refreshed</strong>：關係副詞 <code>where</code> 修飾地點名詞 <code>a favorite gathering spot</code>，後方接完整子句。",
+      grammar: "1. <strong>Specifically</strong>、<strong>Moreover</strong>、<strong>Furthermore</strong>、<strong>Ultimately</strong> 依序推進「舉例 → 補充 → 結論」的論證層次。<br>2. <strong>where everyone feels welcome and refreshed</strong>：關係副詞 <code>where</code> 修飾地點名詞 <code>a favorite gathering spot</code>。",
       vocabIds: ['ve1_01', 've1_02', 've1_03', 've1_05', 've1_06', 've1_08']
     }
   ],
-  discourseAnalysis: {
-    overallStructure: "<strong>「第一段：圖片對比說明（Hook/Background → Topic Sentence → Supporting Details → Conclusion） ＋ 第二段：觀點論證（OREO：Opinion → Reason → Example → Opinion）」</strong>。兩段各司其職，第一段重「客觀觀察與對比」，第二段重「個人主張與理由支撐」。",
-    paragraphsBreakdown: [
-      {
-        paraTitle: "第一段架構：說明文（Expository Writing）— 比較圖 A 與圖 B 特色",
-        internalLogic: "<strong>① Hook / Background：</strong>以一句生動破題句或生活背景引入公園的多樣性。<br><strong>② Topic Sentence：</strong>點明兩座公園風格截然不同。<br><strong>③ Supporting Details：</strong>先用 <code>is located in</code>、<code>features</code> 描寫圖 A 的遊樂器材與安全地墊；再用轉折詞（<code>On the other hand</code> / <code>In contrast</code>）搭配 <code>is characterized by</code>、<code>boasts</code> 描寫圖 B 的高大樹木、綠意與活動。<br><strong>④ Conclusion：</strong>用一句簡潔小結收束第一段。"
-      },
-      {
-        paraTitle: "第二段架構：OREO 論說結構 — 說明理想公園樣貌與理由",
-        internalLogic: "<strong>① O（Opinion 立場）：</strong>開門見山提出理想公園應具備的核心特色（<code>In my opinion...</code> / <code>I believe...</code>）。<br><strong>② R（Reason 理由）：</strong>緊接著說明為何如此規劃（<code>My main reason is that...</code> / <code>The reason is that...</code>）。<br><strong>③ E（Example 舉例說明）：</strong>用 <code>For example</code> 或具體情境（<code>When families visit together...</code>）描繪不同年齡層或族群在園內的互動畫面。<br><strong>④ O（Opinion 結論）：</strong>總結理想公園對家庭或社區帶來的價值，首尾呼應。"
-      }
-    ]
+  discourseModels: {
+    m1: {
+      levelTag: '範文一（A1–A2 程度）',
+      overallStructure: "<strong>第一段（說明文結構：Background ＋ Topic Sentence ＋ Supporting Details ＋ Conclusion）</strong>客觀對比圖 A 與圖 B 特色；<strong>第二段（OREO 結構：Opinion → Reason → Example → Opinion）</strong>說明理想公園與理由。句型以簡單句與常見轉承詞為主，清楚好掌握。",
+      paragraphsBreakdown: [
+        {
+          paraTitle: "第一段架構：說明文（描述圖 A 與圖 B 特色）",
+          internalLogic: "• <strong>Background &amp; Topic Sentence：</strong>先點出公園在日常生活的重要性與不同公園的風格差異。<br>• <strong>Supporting Details：</strong>用 <strong>First</strong> 與 <strong>Therefore</strong> 描寫圖 A 的設施與安全遊玩；用 <strong>On the other hand</strong> 轉折描寫圖 B 的高大樹木、草地與 <code>fly a kite</code>、<code>walk the dog</code> 等活動。<br>• <strong>Conclusion：</strong>用 <strong>In short</strong> 總結兩座公園各有不同樂趣。"
+        },
+        {
+          paraTitle: "第二段架構：OREO 結構（理想公園與理由）",
+          internalLogic: "• <strong>O（Opinion）：</strong>以 <code>In my opinion, an ideal park should...</code> 提出兼具遊樂場與大樹的理想公園。<br>• <strong>R（Reason）：</strong>以 <code>My main reason is that...</code> 說明不同年齡層需要不同活動。<br>• <strong>E（Example）：</strong>用 <strong>For example</strong> 寫孩童活動、<strong>Meanwhile</strong> 寫長輩與父母樹蔭休息、<strong>In addition</strong> 補充週末草地野餐。<br>• <strong>O（Opinion 結論）：</strong>用 <strong>All in all</strong> 總結理想公園對家庭相處的價值。"
+        }
+      ]
+    },
+    m2: {
+      levelTag: '範文二（A2–B1 程度）',
+      overallStructure: "<strong>第一段（說明文結構：Hook ＋ Topic Sentence ＋ Supporting Details ＋ Conclusion）</strong>以 Hook 破題並對比圖 A 與圖 B；<strong>第二段（OREO 結構：Opinion → Reason → Example → Opinion）</strong>深入說明理想公園規劃與社區效益。轉承詞與句型變化更豐富。",
+      paragraphsBreakdown: [
+        {
+          paraTitle: "第一段架構：說明文（描述圖 A 與圖 B 特色）",
+          internalLogic: "• <strong>Hook &amp; Topic Sentence：</strong>以「走進不同公園像進入不同世界」吸睛破題並帶出差異。<br>• <strong>Supporting Details：</strong>用 <strong>To begin with</strong> 搭配 <code>is located in</code>、<code>features</code> 與 <strong>Because of</strong> 描寫圖 A 設施與安全效益；用 <strong>In contrast</strong> 搭配 <code>is characterized by</code>、<code>boasts</code> 與 <code>which</code> 子句描寫圖 B 景觀與居民活動。<br>• <strong>Conclusion：</strong>用 <strong>Clearly</strong> 收束兩者帶來的不同體驗。"
+        },
+        {
+          paraTitle: "第二段架構：OREO 結構（理想公園與理由）",
+          internalLogic: "• <strong>O（Opinion）：</strong>以 <code>From my perspective, an ideal park should...</code> 提出結合活力遊樂區與寬敞遮蔭綠地的主張。<br>• <strong>R（Reason）：</strong>以 <code>The main reason is that...</code> 說明均衡規劃能支持身心健康與社區福祉。<br>• <strong>E（Example）：</strong>用 <strong>Specifically</strong> 展開孩童與長輩父母的活動對比，再用 <strong>Moreover</strong> 與 <strong>Furthermore</strong> 補充步道與草地用途。<br>• <strong>O（Opinion 結論）：</strong>用 <strong>Ultimately</strong> 收束理想公園成為受歡迎聚會場所的願景。"
+        }
+      ]
+    }
   }
 };
 
@@ -4413,13 +4443,14 @@ function renderEssaySection() {
   const isRevealed = Boolean(revealedMap[e.id]);
   const wordCount = countEnglishWords(savedText);
 
+  // 1. 詞彙 & 短句：不使用粗體，每項附 🔊 啟動 TTS
   const vocabGuideHTML = e.vocabCategories.map(cat => `
     <div style="margin-top:0.55rem;">
-      <div style="font-weight:700; color:var(--text-primary);">${cat.category}：</div>
+      <div style="color:var(--text-primary);">${cat.category}：</div>
       <ul class="essay-guide-list">
         ${cat.items.map(item => `
           <li>
-            <strong>${item.en}</strong>（${item.zh}）
+            ${item.en}（${item.zh}）
             <button type="button" class="mini-tts-btn" data-speak="${escapeAttr(item.en)}" title="朗讀片語">🔊</button>
           </li>
         `).join('')}
@@ -4427,6 +4458,7 @@ function renderEssaySection() {
     </div>
   `).join('');
 
+  // 2. 句型：條列呈現，不需要 🔊
   const patternGuideHTML = e.patternCategories.map(cat => `
     <div style="margin-top:0.55rem;">
       <div style="font-weight:700; color:var(--text-primary);">${cat.category}：</div>
@@ -4441,6 +4473,7 @@ function renderEssaySection() {
     </div>
   `).join('');
 
+  // 3. 建議段落架構：精簡骨架指引，不提供過多細節
   const outlineGuideHTML = `
     <div style="font-size:0.86rem; color:var(--text-secondary); margin:0.4rem 0 0.65rem; line-height:1.6;">
       💡 ${e.outlineGuide.reminder}
@@ -4459,12 +4492,13 @@ function renderEssaySection() {
     </div>
   `;
 
+  // 雙程度範文：文章內容與中譯不使用粗體（font-weight:400）；轉承詞用粗體；套用句型用 <mark></mark> 標示
   const modelsHTML = e.models.map((m, idx) => {
-    const p1Words = countEnglishWords(m.para1En);
-    const p2Words = countEnglishWords(m.para2En);
-    const fullText = `${m.para1En} ${m.para2En}`;
+    const p1Words = countEnglishWords(m.para1Plain);
+    const p2Words = countEnglishWords(m.para2Plain);
+    const fullText = `${m.para1Plain} ${m.para2Plain}`;
     return `
-      <div class="essay-para-card" style="border-left: 4px solid var(--success-text); margin-bottom:${idx === e.models.length - 1 ? '0' : '1rem'};">
+      <div class="essay-para-card" style="border-left: 4px solid var(--success-text); margin-bottom:${idx === e.models.length - 1 ? '0' : '1rem'}; font-weight:400;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.65rem;">
           <span style="font-weight:800; font-size:1rem; color:var(--success-text);">🌟 ${m.levelTag}</span>
           <button class="tts-btn" data-speak="${escapeAttr(fullText)}">🔊 朗讀整篇範文</button>
@@ -4473,19 +4507,19 @@ function renderEssaySection() {
         <div style="margin-bottom:0.85rem;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.3rem;">
             <span class="q-badge">第一段（${p1Words} words）</span>
-            <button class="tts-btn" data-speak="${escapeAttr(m.para1En)}">🔊 朗讀第一段</button>
+            <button class="tts-btn" data-speak="${escapeAttr(m.para1Plain)}">🔊 朗讀第一段</button>
           </div>
-          <div style="font-weight:600; margin-bottom:0.45rem; line-height:1.75;">${m.para1En}</div>
-          <div class="sentence-zh-box" style="margin-bottom:0;"><strong>🇹🇼 中譯：</strong>${m.para1Zh}</div>
+          <div style="font-weight:400; margin-bottom:0.45rem; line-height:1.75;">${m.para1Formatted}</div>
+          <div class="sentence-zh-box" style="margin-bottom:0; font-weight:400;">🇹🇼 中譯：${m.para1Zh}</div>
         </div>
 
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.3rem;">
             <span class="q-badge">第二段（${p2Words} words）</span>
-            <button class="tts-btn" data-speak="${escapeAttr(m.para2En)}">🔊 朗讀第二段</button>
+            <button class="tts-btn" data-speak="${escapeAttr(m.para2Plain)}">🔊 朗讀第二段</button>
           </div>
-          <div style="font-weight:600; margin-bottom:0.45rem; line-height:1.75;">${m.para2En}</div>
-          <div class="sentence-zh-box" style="margin-bottom:0;"><strong>🇹🇼 中譯：</strong>${m.para2Zh}</div>
+          <div style="font-weight:400; margin-bottom:0.45rem; line-height:1.75;">${m.para2Formatted}</div>
+          <div class="sentence-zh-box" style="margin-bottom:0; font-weight:400;">🇹🇼 中譯：${m.para2Zh}</div>
         </div>
       </div>
     `;
@@ -4561,10 +4595,32 @@ function revealEssayModel() {
   }
 }
 
-function openEssaySentModal() {
+function openEssaySentModal(selectedModelId = 'm1') {
   const e = ESSAY_DATA;
+  window.speechSynthesis.cancel();
+  resetTtsButtons();
 
-  const sentencesHTML = e.sentences.map(s => {
+  const activeId = selectedModelId === 'm2' ? 'm2' : 'm1';
+  const filteredSentences = e.sentences.filter(s => s.modelId === activeId);
+
+  const switcherHTML = `
+    <div style="display:flex; gap:0.5rem; margin-bottom:1rem; flex-wrap:wrap;" role="tablist" aria-label="選擇範文逐句解說">
+      <button type="button"
+              class="srs-pill-btn ${activeId === 'm1' ? 'active' : ''}"
+              style="padding:0.45rem 0.9rem; font-size:0.88rem;"
+              onclick="openEssaySentModal('m1')">
+        📘 範文一（A1–A2 程度）
+      </button>
+      <button type="button"
+              class="srs-pill-btn ${activeId === 'm2' ? 'active' : ''}"
+              style="padding:0.45rem 0.9rem; font-size:0.88rem;"
+              onclick="openEssaySentModal('m2')">
+        📗 範文二（A2–B1 程度）
+      </button>
+    </div>
+  `;
+
+  const sentencesHTML = filteredSentences.map(s => {
     const chunksHTML = s.chunks.map(c => `
       <span class="chunk-seg ${c.type}">
         <span class="chunk-tag">${c.role}</span>
@@ -4587,17 +4643,40 @@ function openEssaySentModal() {
     `;
   }).join('');
 
-  openModal('英文作文・逐句解說（單字＋意群句構）', sentencesHTML);
+  openModal('英文作文・逐句解說（單字＋意群句構）', switcherHTML + sentencesHTML);
 }
 
-function openEssayDiscModal() {
+function openEssayDiscModal(selectedModelId = 'm1') {
   const e = ESSAY_DATA;
+  window.speechSynthesis.cancel();
+  resetTtsButtons();
+
+  const activeId = selectedModelId === 'm2' ? 'm2' : 'm1';
+  const dm = e.discourseModels[activeId];
+
+  const switcherHTML = `
+    <div style="display:flex; gap:0.5rem; margin-bottom:1rem; flex-wrap:wrap;" role="tablist" aria-label="選擇範文篇章與寫作架構解說">
+      <button type="button"
+              class="srs-pill-btn ${activeId === 'm1' ? 'active' : ''}"
+              style="padding:0.45rem 0.9rem; font-size:0.88rem;"
+              onclick="openEssayDiscModal('m1')">
+        📘 範文一（A1–A2 程度）
+      </button>
+      <button type="button"
+              class="srs-pill-btn ${activeId === 'm2' ? 'active' : ''}"
+              style="padding:0.45rem 0.9rem; font-size:0.88rem;"
+              onclick="openEssayDiscModal('m2')">
+        📗 範文二（A2–B1 程度）
+      </button>
+    </div>
+  `;
+
   const bodyHTML = `
     <div class="discourse-card" style="border-left: 4px solid var(--accent-primary);">
-      <div class="discourse-role-badge">全篇雙段式寫作邏輯總覽</div>
-      <div style="font-size:0.95rem; line-height:1.7;">${e.discourseAnalysis.overallStructure}</div>
+      <div class="discourse-role-badge">${dm.levelTag}・全篇雙段式寫作邏輯</div>
+      <div style="font-size:0.95rem; line-height:1.7;">${dm.overallStructure}</div>
     </div>
-    ${e.discourseAnalysis.paragraphsBreakdown.map(pb => `
+    ${dm.paragraphsBreakdown.map(pb => `
       <div class="discourse-card">
         <div style="font-weight:800; color:var(--accent-primary); margin-bottom:0.4rem;">${pb.paraTitle}</div>
         <div style="font-size:0.93rem; line-height:1.75;">${pb.internalLogic}</div>
@@ -4605,7 +4684,7 @@ function openEssayDiscModal() {
     `).join('')}
   `;
 
-  openModal('英文作文・篇章與寫作架構解說', bodyHTML);
+  openModal('英文作文・篇章與寫作架構解說', switcherHTML + bodyHTML);
 }
 
 /* =====================================================================
