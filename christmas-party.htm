@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grateful for 2026, Ready for 2027 | 聖誕節學測英語互動教學</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    html {
+      font-size: 120%;
+    }
+
+    @media screen and (max-width: 640px) {
+      html {
+        font-size: 105%;
+      }
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* Smooth transitions for interactive tabs */
+    .tab-btn {
+      transition: all 0.2s ease;
+    }
+
+    /* On-screen A4 preview paper styling */
+    .a4-sheet {
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+      margin: 0 auto;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #cbd5e1;
+      overflow: hidden;
+    }
+
+    /* 3cm (30mm) top and bottom base fold flaps so the desk tent can stand */
+    .stand-flap {
+      width: 100%;
+      height: 30mm;
+      flex-shrink: 0;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #ffffff;
+    }
+
+    .stand-flap-top {
+      border-bottom: 1.5px dashed #94a3b8;
+    }
+
+    .stand-flap-bottom {
+      border-top: 1.5px dashed #94a3b8;
+    }
+
+    .stand-flap-label {
+      font-size: 8.5pt;
+      color: #94a3b8;
+      letter-spacing: 0.06em;
+      user-select: none;
+    }
+
+    .card-half {
+      width: 100%;
+      height: 118.5mm; /* (297mm - 60mm) / 2 */
+      padding: 6mm 14mm;
+      box-sizing: border-box;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+    }
+
+    /* Top half rotated 180 degrees for desk tent folding */
+    .card-half-top {
+      transform: rotate(180deg);
+      transform-origin: center center;
+    }
+
+    .fold-line {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      border-top: 1.5px dashed #94a3b8;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fold-label {
+      background: #ffffff;
+      padding: 0 10px;
+      font-size: 9pt;
+      color: #64748b;
+      transform: translateY(-50%);
+      letter-spacing: 0.05em;
+    }
+
+    /* Handwrite blank lines on card */
+    .write-line {
+      display: inline-block;
+      border-bottom: 1.2px solid #475569;
+      min-height: 1.4em;
+      vertical-align: bottom;
+      padding: 0 4px;
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .write-block-line {
+      border-bottom: 1.2px solid #64748b;
+      min-height: 28px;
+      width: 100%;
+      margin-top: 4px;
+      padding: 2px 4px;
+      font-size: 15pt;
+      color: #0f172a;
+      font-weight: 600;
+      line-height: 1.38;
+      word-break: break-word;
+    }
+
+    /* Print mode visibility control */
+    body.print-blank .filled-only {
+      display: none !important;
+    }
+    body.print-blank .blank-only {
+      display: inline-block !important;
+    }
+    body.print-blank .blank-only-block {
+      display: block !important;
+    }
+
+    body.print-filled .filled-only {
+      display: inline !important;
+    }
+    body.print-filled .filled-only-block {
+      display: block !important;
+    }
+    body.print-filled .blank-only,
+    body.print-filled .blank-only-block {
+      display: none !important;
+    }
+
+    /* Hide underlines in filled mode so only student text shows cleanly */
+    body.print-filled .write-line,
+    body.print-filled .write-block-line {
+      border-bottom: none !important;
+    }
+
+    /* Exact A4 Print Setup */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #print-preview-wrapper {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+      }
+
+      .a4-sheet {
+        width: 210mm !important;
+        height: 297mm !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        page-break-after: avoid;
+        page-break-inside: avoid;
+      }
+    }
+
+    /* Responsive scaling for A4 preview on smaller screens */
+    @media screen and (max-width: 850px) {
+      .a4-scale-container {
+        transform: scale(0.75);
+        transform-origin: top center;
+        margin-bottom: -260px;
+      }
+    }
+    @media screen and (max-width: 640px) {
+      .a4-scale-container {
+        transform: scale(0.45);
+        transform-origin: top center;
+        margin-bottom: -580px;
+      }
+    }
+  </style>
+</head>
+<body class="print-blank min-h-screen">
+
+  <!-- ===================== CLASSROOM PROJECTION UI (HIDDEN ON PRINT) ===================== -->
+  <div id="app-ui" class="no-print max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Header Banner -->
+    <header class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 mb-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-sm sm:text-base font-bold mb-3">
+          <span>🎄</span>
+          <span>GSAT Countdown: 30 Days! 學測倒數 30 天</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+          Grateful for 2026, Ready for 2027
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 mt-1 font-medium">
+          高三聖誕節英語回顧與期許 — 互動句型教學與 A4 桌曆小卡
+        </p>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="flex flex-wrap gap-3">
+        <button id="togglePreviewBtn" onclick="togglePreview()" class="px-5 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer flex items-center gap-2">
+          <span>👁️</span>
+          <span id="togglePreviewText">預覽 A4 對折桌卡</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs for 3 Sentence Patterns (Large for Projector) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+      <button onclick="switchLesson(1)" id="lessonBtn1" class="tab-btn text-left p-4 sm:p-5 rounded-2xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 shadow-sm cursor-pointer">
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">Pattern 1 · 回顧 2026</div>
+        <div class="text-lg sm:text-xl font-extrabold">What I liked most...</div>
+      </button>
+      <button onclick="switchLesson(2)" id="lessonBtn2" class="tab-btn text-left p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-amber-400 cursor-pointer">
+        <div class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-1">Pattern 2 · 表達感謝</div>
+        <div class="text-lg sm:text-xl font-extrabold">I'm thankful (to...) for...</div>
+      </button>
+      <button onclick="switchLesson(3)" id="lessonBtn3" class="tab-btn text-left p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-indigo-400 cursor-pointer">
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">Pattern 3 · 展望 2027</div>
+        <div class="text-lg sm:text-xl font-extrabold">Looking forward to...</div>
+      </button>
+    </div>
+
+    <!-- ===================== LESSON CARDS (PROJECTOR-SIZED) ===================== -->
+
+    <!-- Pattern 1 Panel -->
+    <section id="lessonPanel1" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-10 mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <span class="px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-sm sm:text-base">
+          📌 句型 1：回顧 2026 年最喜歡的事
+        </span>
+        <span class="px-4 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-semibold text-sm sm:text-base">
+          💡 時態提醒：回顧過去一年，用<strong>過去式 (liked / loved / enjoyed)</strong> 最自然！
+        </span>
+      </div>
+
+      <!-- Main Formula -->
+      <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200 mb-6 text-center">
+        <p class="text-2xl sm:text-4xl font-extrabold leading-relaxed tracking-wide">
+          What I
+          <span class="text-emerald-700 underline decoration-4 underline-offset-8">liked / loved / enjoyed</span>
+          most about the year 2026 is
+          <span id="p1-formula-end" class="inline-block px-3 py-1 rounded-xl bg-emerald-100 text-emerald-900 border border-emerald-300 mt-2 sm:mt-0">
+            N / V-ing
+          </span>.
+        </p>
+      </div>
+
+      <!-- Interactive Toggle: N vs that + S + V -->
+      <div class="flex justify-center gap-3 mb-6">
+        <button onclick="setP1Mode('noun')" id="p1NounBtn" class="px-6 py-3 rounded-xl font-bold text-base sm:text-lg border-2 border-emerald-600 bg-emerald-600 text-white cursor-pointer transition">
+          + N (名詞 / 動名詞)
+        </button>
+        <button onclick="setP1Mode('clause')" id="p1ClauseBtn" class="px-6 py-3 rounded-xl font-bold text-base sm:text-lg border-2 border-slate-300 bg-white text-slate-700 hover:border-emerald-500 cursor-pointer transition">
+          + that + S + V (完整子句)
+        </button>
+      </div>
+
+      <!-- Examples -->
+      <div id="p1ExamplesNoun" class="space-y-4">
+        <div class="p-5 sm:p-6 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+          <div class="text-sm font-bold text-emerald-700 mb-1">例句 A（+ 名詞片語 N）</div>
+          <p class="text-xl sm:text-3xl font-bold text-slate-900 leading-snug">
+            What I <span class="text-emerald-700">enjoyed</span> most about 2026 is
+            <span class="bg-emerald-200/80 px-2 py-0.5 rounded-lg text-emerald-950">our class trip to Dadaocheng</span>.
+          </p>
+          <p class="text-slate-600 text-base sm:text-lg mt-2">我 2026 年最喜歡的是我們的大稻埕班遊。</p>
+        </div>
+        <div class="p-5 sm:p-6 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+          <div class="text-sm font-bold text-emerald-700 mb-1">例句 B（+ 動名詞 V-ing）</div>
+          <p class="text-xl sm:text-3xl font-bold text-slate-900 leading-snug">
+            What I <span class="text-emerald-700">liked</span> most about 2026 is
+            <span class="bg-emerald-200/80 px-2 py-0.5 rounded-lg text-emerald-950">making close friends</span>.
+          </p>
+          <p class="text-slate-600 text-base sm:text-lg mt-2">我 2026 年最喜歡的是交到要好朋友。</p>
+        </div>
+      </div>
+
+      <div id="p1ExamplesClause" class="space-y-4 hidden">
+        <div class="p-5 sm:p-6 rounded-2xl bg-teal-50/70 border border-teal-200">
+          <div class="text-sm font-bold text-teal-700 mb-1">例句 A（+ that + S + V）</div>
+          <p class="text-xl sm:text-3xl font-bold text-slate-900 leading-snug">
+            What I <span class="text-teal-700">loved</span> most about 2026 is
+            <span class="bg-teal-200/80 px-2 py-0.5 rounded-lg text-teal-950">that I never gave up during mock exams</span>.
+          </p>
+          <p class="text-slate-600 text-base sm:text-lg mt-2">我 2026 年最喜歡的是，我在模擬考期間從未放棄。</p>
+        </div>
+        <div class="p-5 sm:p-6 rounded-2xl bg-teal-50/70 border border-teal-200">
+          <div class="text-sm font-bold text-teal-700 mb-1">例句 B（+ that + S + V）</div>
+          <p class="text-xl sm:text-3xl font-bold text-slate-900 leading-snug">
+            What I <span class="text-teal-700">enjoyed</span> most about 2026 is
+            <span class="bg-teal-200/80 px-2 py-0.5 rounded-lg text-teal-950">that my classmates cheered me up every day</span>.
+          </p>
+          <p class="text-slate-600 text-base sm:text-lg mt-2">（小提醒：寫作時保留 <strong>that</strong> 句構會更清楚完整！）</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pattern 2 Panel -->
+    <section id="lessonPanel2" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-10 mb-6 hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <span class="px-4 py-1.5 rounded-full bg-amber-100 text-amber-900 font-bold text-sm sm:text-base">
+          📌 句型 2：表達感謝（介系詞大對決！）
+        </span>
+        <span class="px-4 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-800 font-semibold text-sm sm:text-base">
+          💡 <strong>to</strong> 接「對象」｜<strong>for</strong> 接「感謝的事（N / V-ing）」
+        </span>
+      </div>
+
+      <!-- Visual Color-Coded Formula -->
+      <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200 mb-6 text-center">
+        <p class="text-2xl sm:text-4xl font-extrabold leading-relaxed tracking-wide">
+          I'm
+          <span class="text-slate-800 underline decoration-4 decoration-amber-500 underline-offset-8">thankful / grateful</span>
+          <span id="p2-to-part" class="inline-block px-3 py-1 rounded-xl bg-sky-100 text-sky-900 border-2 border-sky-300 mx-1 my-1 transition-all">
+            to [對象]
+          </span>
+          <span class="inline-block px-3 py-1 rounded-xl bg-amber-100 text-amber-950 border-2 border-amber-300 mx-1 my-1">
+            for [名詞 / V-ing]
+          </span>.
+        </p>
+      </div>
+
+      <!-- Toggle to show/hide "to [someone]" -->
+      <div class="flex justify-center mb-6">
+        <label class="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-sky-50 border-2 border-sky-200 cursor-pointer select-none">
+          <input type="checkbox" id="toggleToSomeone" checked onchange="toggleP2Target()" class="w-5 h-5 accent-sky-600 cursor-pointer" />
+          <span class="text-base sm:text-lg font-bold text-sky-900">顯示特定感謝對象 <code class="bg-sky-200/70 px-2 py-0.5 rounded">to [someone]</code></span>
+        </label>
+      </div>
+
+      <!-- Examples -->
+      <div id="p2ExamplesWithTo" class="space-y-4">
+        <div class="p-5 sm:p-6 rounded-2xl bg-sky-50/60 border border-sky-200">
+          <div class="text-sm font-bold text-sky-700 mb-1">含對象版（感謝某人做了某事 → to [人] for [V-ing]）</div>
+          <p class="text-xl sm:text-3xl font-bold text-slate-900 leading-snug">
+            I'm <span class="underline decoration-amber-500 decoration-4">thankful</span>
+            <span class="bg-sky-200/80 text-sky-950 px-2 py-0.5 rounded-lg">to my parents</span>
+            <span class="bg-amber-200/80 text-amber-950 px-2 py-0.5 rounded-lg">for always supporting me</span>.
+          </p>
+          <p class="text-slate-600 text-base sm:text-lg mt-2">我感謝父母總是在背後支持我。</p>
+        </div>
+        <div class="p-5 sm:p-6 rounded-2xl bg-sky-50/60 border border-sky-200">
+          <div class="text-sm font-bold text-sky-700 mb-1">含對象版（感謝老師的指導 → to [人] for [N]）</div>
+          <p class="text-xl sm:text-3xl font-bold text-slate-900 leading-snug">
+            I'm <span class="underline decoration-amber-500 decoration-4">grateful</span>
+            <span class="bg-sky-200/80 text-sky-950 px-2 py-0.5 rounded-lg">to my teachers</span>
+            <span class="bg-amber-200/80 text-amber-950 px-2 py-0.5 rounded-lg">for their patience and guidance</span>.
+          </p>
+          <p class="text-slate-600 text-base sm:text-lg mt-2">我感謝老師們的耐心與指導。</p>
+        </div>
+      </div>
+
+      <div id="p2ExamplesNoTo" class="space-y-4 hidden">
+        <div class="p-5 sm:p-6 rounded-2xl bg-amber-50/60 border border-amber-200">
+          <div class="text-sm font-bold text-amber-800 mb-1">簡潔版（直接感謝人或事物 → for [N]）</div>
+          <p class="text-xl sm:text-3xl font-bold text-slate-900 leading-snug">
+            I'm <span class="underline decoration-amber-500 decoration-4">thankful</span>
+            <span class="bg-amber-200/80 text-amber-950 px-2 py-0.5 rounded-lg">for my supportive family and friends</span>.
+          </p>
+          <p class="text-slate-600 text-base sm:text-lg mt-2">我感謝支持我的家人與朋友。</p>
+        </div>
+        <div class="p-5 sm:p-6 rounded-2xl bg-amber-50/60 border border-amber-200">
+          <div class="text-sm font-bold text-amber-800 mb-1">簡潔版（直接感謝狀態 → for [V-ing]）</div>
+          <p class="text-xl sm:text-3xl font-bold text-slate-900 leading-snug">
+            I'm <span class="underline decoration-amber-500 decoration-4">grateful</span>
+            <span class="bg-amber-200/80 text-amber-950 px-2 py-0.5 rounded-lg">for having good health during exam prep</span>.
+          </p>
+          <p class="text-slate-600 text-base sm:text-lg mt-2">我感謝備考期間能保有健康的身體。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pattern 3 Panel -->
+    <section id="lessonPanel3" class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-10 mb-6 hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <span class="px-4 py-1.5 rounded-full bg-indigo-100 text-indigo-900 font-bold text-sm sm:text-base">
+          📌 句型 3：展望 2027 年
+        </span>
+        <span class="px-4 py-1.5 rounded-full bg-rose-50 border border-rose-300 text-rose-800 font-bold text-sm sm:text-base">
+          ⚠️ 學測必考陷阱：這裡的 <span class="underline">to</span> 是介系詞，後面必接 V-ing 或 N！
+        </span>
+      </div>
+
+      <!-- Main Formula -->
+      <div class="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200 mb-6 text-center">
+        <p class="text-2xl sm:text-4xl font-extrabold leading-relaxed tracking-wide">
+          As for the year 2027, I'm looking forward
+          <span class="inline-block px-2 py-0.5 rounded-lg bg-rose-100 text-rose-700 border-2 border-rose-300">to</span>
+          <span class="inline-block px-3 py-1 rounded-xl bg-indigo-100 text-indigo-950 border-2 border-indigo-300">V-ing / N</span>.
+        </p>
+        <p class="text-base sm:text-lg text-rose-700 font-bold mt-4">
+          ❌ 錯誤寫法：I'm looking forward to <span class="line-through">enter</span> my dream university.
+        </p>
+      </div>
+
+      <!-- Examples -->
+      <div class="space-y-4">
+        <div class="p-5 sm:p-6 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+          <div class="text-sm font-bold text-indigo-700 mb-1">例句 A（+ V-ing 動名詞）</div>
+          <p class="text-xl sm:text-3xl font-bold text-slate-900 leading-snug">
+            As for 2027, I'm looking forward <span class="text-rose-600">to</span>
+            <span class="bg-indigo-200/80 text-indigo-950 px-2 py-0.5 rounded-lg">entering my dream university</span>.
+          </p>
+          <p class="text-slate-600 text-base sm:text-lg mt-2">至於 2027 年，我期待進入我夢想中的大學。</p>
+        </div>
+        <div class="p-5 sm:p-6 rounded-2xl bg-indigo-50/70 border border-indigo-200">
+          <div class="text-sm font-bold text-indigo-700 mb-1">例句 B（+ N 名詞）</div>
+          <p class="text-xl sm:text-3xl font-bold text-slate-900 leading-snug">
+            As for 2027, I'm looking forward <span class="text-rose-600">to</span>
+            <span class="bg-indigo-200/80 text-indigo-950 px-2 py-0.5 rounded-lg">a relaxing trip after the GSAT</span>.
+          </p>
+          <p class="text-slate-600 text-base sm:text-lg mt-2">至於 2027 年，我期待學測後一趟放鬆的旅行。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INTERACTIVE FILL-IN-THE-BLANK PRACTICE ===================== -->
+    <section class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">✍️ 課堂互動填空練習區（即時同步到列印桌卡）</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">老師可投影示範造句，或由學生填入自己的答案後，直接匯出成「填入內容版 PDF」。</p>
+        </div>
+        <button onclick="fillSampleAnswers()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm cursor-pointer transition self-start sm:self-auto">
+          ✨ 填入範例句子
+        </button>
+      </div>
+
+      <div class="space-y-5">
+        <!-- Row 1: 2026 Review -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/50 border border-emerald-200">
+          <div class="text-xs font-bold text-emerald-700 mb-2">1. 2026 回顧（What I ___ most about 2026 is...）</div>
+          <div class="flex flex-wrap items-center gap-2 text-lg sm:text-xl font-semibold">
+            <span>What I</span>
+            <select id="verb2026" oninput="updateLiveCard()" class="px-3 py-1.5 rounded-xl border-2 border-emerald-400 bg-white text-emerald-900 font-bold focus:outline-none">
+              <option value="liked">liked</option>
+              <option value="loved" selected>loved</option>
+              <option value="enjoyed">enjoyed</option>
+            </select>
+            <span>most about 2026 is</span>
+            <input id="input2026" type="text" oninput="updateLiveCard()" placeholder="輸入 N / V-ing / that 子句..." class="w-full sm:flex-1 sm:min-w-[240px] px-4 py-2.5 rounded-xl border-2 border-emerald-300 bg-white text-slate-900 font-semibold focus:border-emerald-600 focus:outline-none" />
+            <span class="hidden sm:inline">.</span>
+          </div>
+        </div>
+
+        <!-- Row 2: Gratitude -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/50 border border-amber-200">
+          <div class="text-xs font-bold text-amber-800 mb-2">2. 表達感謝（I'm thankful/grateful (to ___) for ___）</div>
+          <div class="flex flex-wrap items-center gap-2 text-lg sm:text-xl font-semibold">
+            <span>I'm</span>
+            <select id="adjGrateful" oninput="updateLiveCard()" class="px-3 py-1.5 rounded-xl border-2 border-amber-400 bg-white text-amber-950 font-bold focus:outline-none">
+              <option value="thankful" selected>thankful</option>
+              <option value="grateful">grateful</option>
+            </select>
+            <span class="text-sky-700 font-bold">to</span>
+            <input id="inputTo" type="text" oninput="updateLiveCard()" placeholder="對象（可留空）" class="w-full sm:w-52 px-3 py-2.5 rounded-xl border-2 border-sky-300 bg-white text-sky-950 font-semibold focus:border-sky-600 focus:outline-none" />
+            <span class="text-amber-700 font-bold">for</span>
+            <input id="inputFor" type="text" oninput="updateLiveCard()" placeholder="輸入感謝的事 (N / V-ing)..." class="w-full sm:flex-1 sm:min-w-[220px] px-4 py-2.5 rounded-xl border-2 border-amber-300 bg-white text-slate-900 font-semibold focus:border-amber-600 focus:outline-none" />
+            <span class="hidden sm:inline">.</span>
+          </div>
+        </div>
+
+        <!-- Row 3: 2027 Outlook -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-indigo-50/50 border border-indigo-200">
+          <div class="text-xs font-bold text-indigo-700 mb-2">3. 2027 展望（As for 2027, I'm looking forward to + V-ing / N）</div>
+          <div class="flex flex-wrap items-center gap-2 text-lg sm:text-xl font-semibold">
+            <span>As for the year 2027, I'm looking forward</span>
+            <span class="text-rose-600 font-bold">to</span>
+            <input id="input2027" type="text" oninput="updateLiveCard()" placeholder="輸入 V-ing 或 N..." class="w-full sm:flex-1 sm:min-w-[240px] px-4 py-2.5 rounded-xl border-2 border-indigo-300 bg-white text-slate-900 font-semibold focus:border-indigo-600 focus:outline-none" />
+            <span class="hidden sm:inline">.</span>
+          </div>
+        </div>
+
+        <!-- Row 4: Student Info (Class, Seat Number, Name) -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center gap-4">
+          <div class="flex items-center gap-2">
+            <label for="inputClass" class="text-sm font-bold text-slate-700 whitespace-nowrap">班級：</label>
+            <input id="inputClass" type="text" value="302" oninput="updateLiveCard()" placeholder="302" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-sm focus:border-slate-500 focus:outline-none w-20 text-center" />
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="inputSeat" class="text-sm font-bold text-slate-700 whitespace-nowrap">座號：</label>
+            <input id="inputSeat" type="text" oninput="updateLiveCard()" placeholder="e.g. 01" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-sm focus:border-slate-500 focus:outline-none w-20 text-center" />
+          </div>
+          <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+            <label for="inputName" class="text-sm font-bold text-slate-700 whitespace-nowrap">姓名：</label>
+            <input id="inputName" type="text" oninput="updateLiveCard()" placeholder="例如：白祐祐" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-sm focus:border-slate-500 focus:outline-none w-full max-w-xs" />
+      <!-- TWO PRINT / EXPORT PDF BUTTONS + UPLOAD TO TEACHER -->
+      <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center">
+        <button onclick="printCard('blank')" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white border-2 border-slate-800 text-slate-900 hover:bg-slate-100 font-extrabold text-base sm:text-lg shadow-sm cursor-pointer transition flex items-center justify-center gap-2">
+          <span>🖨️</span>
+          <span>列印／匯出空白手寫版 PDF</span>
+        </button>
+        <button onclick="printCard('filled')" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-base sm:text-lg shadow-md cursor-pointer transition flex items-center justify-center gap-2">
+          <span>📄</span>
+          <span>列印／匯出填入內容版 PDF</span>
+        </button>
+        <a href="https://drive.google.com/drive/folders/1dyFhZHZGfYvgbrVcVC0eQs5O2oC_H8bk?usp=sharing" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-base sm:text-lg shadow-md cursor-pointer transition flex items-center justify-center gap-2">
+          <span>📤</span>
+          <span>傳給老師（上傳 PDF）</span>
+        </a>
+      </div>
+      <p class="text-center text-xs sm:text-sm text-slate-500 mt-3">
+        手機操作提示：填完後點「<strong>匯出填入內容版 PDF</strong>」另存檔案，再點「<strong>傳給老師</strong>」將檔案上傳至 Google 雲端資料夾！
+      </p>
+    </section>
+  </div>
+
+  <!-- ===================== A4 PRINTABLE FOLDABLE DESK TENT CARD ===================== -->
+  <div id="print-preview-wrapper" class="hidden py-8 px-4 bg-slate-200/70">
+    <div class="no-print text-center mb-4">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-white text-slate-700 text-sm font-bold shadow-sm border border-slate-300">
+        📐 A4 對折桌曆預覽（上半部 2026 已旋轉 180°，沿虛線對折後兩面皆為正向！）
+      </span>
+    </div>
+
+    <div class="a4-scale-container flex justify-center">
+      <div class="a4-sheet">
+
+        <!-- ========== TOP 3cm STAND FLAP ========== -->
+        <div class="stand-flap stand-flap-top">
+          <span class="stand-flap-label" style="transform: rotate(180deg);">▲ 底座反摺區 (3cm) · 沿虛線向內摺起與底部重疊黏貼或相扣 ▲</span>
+        </div>
+
+        <!-- ========== TOP HALF: 2026 REVIEW (ROTATED 180° FOR DESK TENT) ========== -->
+        <div class="card-half card-half-top">
+          <!-- Thin Ink-Saving Decorative Corner Frame -->
+          <div class="absolute inset-4 border border-slate-400 rounded-xl pointer-events-none"></div>
+          <div class="absolute inset-5 border border-dashed border-slate-300 rounded-lg pointer-events-none"></div>
+
+          <div class="relative z-10 flex flex-col h-full justify-between px-4 py-3">
+            <!-- Header Row -->
+            <div class="flex items-start justify-between border-b border-slate-300 pb-3">
+              <div>
+                <p class="text-[10pt] tracking-widest uppercase text-slate-500 font-semibold">2026 Review &amp; Gratitude</p>
+                <h2 class="text-[20pt] font-extrabold text-slate-800 leading-tight mt-0.5">
+                  Grateful for 2026
+                </h2>
+                <p class="text-[10pt] text-slate-500 mt-0.5">感恩 2026・回顧與感謝</p>
+              </div>
+
+              <!-- Minimalist Line-Art SVG of Maltese Dog (Yuyu) in Christmas Tree Hat & Bandana (Ink-Saving B&W) -->
+              <svg width="96" height="96" viewBox="0 0 130 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Christmas Yuyu Maltese Dog Line Art">
+                <!-- Plush Star on top of hat -->
+                <path d="M65 5 L68.5 13 L77 13.8 L70.5 19.5 L72.4 27.8 L65 23.4 L57.6 27.8 L59.5 19.5 L53 13.8 L61.5 13 Z" stroke="#334155" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+                <!-- Knitted Christmas Tree Hat body -->
+                <path d="M36 50 C41 36, 53 25, 65 23 C77 25, 89 36, 94 50" stroke="#334155" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <!-- Subtle knit texture lines on hat -->
+                <path d="M47 39 Q53 36 58 39" stroke="#94a3b8" stroke-width="1.1" stroke-linecap="round"/>
+                <path d="M68 35 Q74 32 79 35" stroke="#94a3b8" stroke-width="1.1" stroke-linecap="round"/>
+                <path d="M42 46 Q51 43 59 46" stroke="#94a3b8" stroke-width="1.1" stroke-linecap="round"/>
+                <path d="M69 45 Q77 42 86 45" stroke="#94a3b8" stroke-width="1.1" stroke-linecap="round"/>
+                <!-- Pom-pom ornaments on hat -->
+                <circle cx="48" cy="40" r="3.4" stroke="#475569" stroke-width="1.5" fill="#ffffff"/>
+                <circle cx="77" cy="36" r="3.2" stroke="#475569" stroke-width="1.5" fill="#ffffff"/>
+                <circle cx="64" cy="47" r="2.8" stroke="#475569" stroke-width="1.5" fill="#ffffff"/>
+                <!-- Wavy knitted hat brim -->
+                <path d="M32 52 C38 45, 45 53, 52 48 C58 44, 65 52, 72 47 C79 43, 86 52, 92 48 C96 46, 98 51, 96 54" stroke="#334155" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <!-- Hat side strap under chin -->
+                <path d="M35 55 C30 68, 32 82, 42 91" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 2" stroke-linecap="round" fill="none"/>
+                <path d="M95 55 C100 68, 98 82, 88 91" stroke="#64748b" stroke-width="1.3" stroke-dasharray="3 2" stroke-linecap="round" fill="none"/>
+                <!-- Fluffy Maltese head & cheeks -->
+                <path d="M38 56 C30 62, 29 74, 34 83 C36 87, 40 90, 46 91" stroke="#334155" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                <path d="M92 56 C100 62, 101 74, 96 83 C94 87, 90 90, 84 91" stroke="#334155" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+                <!-- Soft fur tufts around snout & forehead -->
+                <path d="M46 57 Q53 53 60 56" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M68 56 Q76 53 84 57" stroke="#64748b" stroke-width="1.2" stroke-linecap="round"/>
+                <!-- Rounded expressive dark eyes with highlights -->
+                <ellipse cx="52" cy="67.5" rx="4.6" ry="5" fill="#1e293b"/>
+                <circle cx="50.5" cy="65.8" r="1.5" fill="#ffffff"/>
+                <ellipse cx="78" cy="67.5" rx="4.6" ry="5" fill="#1e293b"/>
+                <circle cx="76.5" cy="65.8" r="1.5" fill="#ffffff"/>
+                <!-- Cute small dark button nose -->
+                <ellipse cx="65" cy="76.5" rx="4.8" ry="3.4" fill="#1e293b"/>
+                <ellipse cx="63.6" cy="75.4" rx="1.4" ry="0.8" fill="#ffffff"/>
+                <!-- Mouth & signature tongue sticking out slightly to lower-left -->
+                <path d="M57 81.5 Q61 84 65 80.5 Q69 84 73 81.5" stroke="#334155" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+                <path d="M61 81.8 C58 87.5, 55.5 92.5, 59 94.5 C62 96, 64.5 92, 64.8 83" stroke="#334155" stroke-width="1.6" stroke-linecap="round" fill="#ffffff"/>
+                <path d="M61 83 C60.2 87, 59.8 89.5, 60.2 91" stroke="#94a3b8" stroke-width="1" stroke-linecap="round"/>
+                <!-- Dark velvet-style bowtie/ribbon under chin -->
+                <path d="M65 98 L51 93 C49.5 92.5, 49.5 103.5, 51 103 Z" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+                <path d="M65 98 L79 93 C80.5 92.5, 80.5 103.5, 79 103 Z" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+                <circle cx="65" cy="98" r="2.8" stroke="#334155" stroke-width="1.6" fill="#ffffff"/>
+                <!-- Knit patterned triangular bandana scarf -->
+                <path d="M40 102 L90 102 L65 125 Z" stroke="#334155" stroke-width="1.7" stroke-linejoin="round" fill="none"/>
+                <!-- Simple Nordic/fair-isle geometric knit pattern inside bandana -->
+                <path d="M49 107 L53 111 L57 107 L61 111 L65 107 L69 111 L73 107 L77 111 L81 107" stroke="#64748b" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <circle cx="65" cy="115.5" r="2" stroke="#64748b" stroke-width="1.2" fill="none"/>
+                <circle cx="58" cy="114.5" r="1.3" fill="#64748b"/>
+                <circle cx="72" cy="114.5" r="1.3" fill="#64748b"/>
+              </svg>
+            </div>
+
+            <!-- Content Block 1: 2026 Favorite -->
+            <div class="my-1.5">
+              <div class="text-[13pt] font-bold text-slate-700 mb-1">
+                1. What I
+                <span class="blank-only">liked / loved / enjoyed</span>
+                <span class="filled-only underline" id="card-verb2026">loved</span>
+                most about the year 2026 is
+              </div>
+              <div class="blank-only-block">
+                <div class="write-block-line"></div>
+                <div class="write-block-line"></div>
+              </div>
+              <div class="filled-only-block write-block-line" id="card-text2026" style="min-height: 52px;"></div>
+            </div>
+
+            <!-- Content Block 2: Gratitude -->
+            <div class="my-1.5">
+              <div class="text-[13pt] font-bold text-slate-700 mb-1">
+                2. I'm
+                <span class="blank-only">thankful / grateful</span>
+                <span class="filled-only underline" id="card-adjGrateful">thankful</span>
+                (to
+                <span class="blank-only write-line" style="min-width: 110px;"></span>
+                <span class="filled-only write-line" id="card-to" style="min-width: 90px;"></span>
+                ) for
+              </div>
+              <div class="blank-only-block">
+                <div class="write-block-line"></div>
+                <div class="write-block-line"></div>
+              </div>
+              <div class="filled-only-block write-block-line" id="card-for" style="min-height: 52px;"></div>
+            </div>
+
+            <!-- Footer -->
+            <div class="flex items-end justify-between text-[10.5pt] text-slate-600 pt-2 border-t border-slate-200">
+              <span>❄️ Merry Christmas &amp; Happy 2027</span>
+              <div class="text-right leading-tight">
+                <div class="font-bold text-slate-800 text-[12pt]" id="card-student-top">302</div>
+                <div class="text-[10pt] text-slate-500 mt-0.5" id="card-date-top">Thursday, December 24, 2026</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== DASHED FOLD LINE ========== -->
+        <div class="fold-line">
+          <span class="fold-label">✂ - - - Fold here along the dashed line / 沿虛線對折成桌曆 - - -</span>
+        </div>
+
+        <!-- ========== BOTTOM HALF: 2027 OUTLOOK (NORMAL ORIENTATION) ========== -->
+        <div class="card-half">
+          <!-- Thin Ink-Saving Decorative Corner Frame -->
+          <div class="absolute inset-4 border border-slate-400 rounded-xl pointer-events-none"></div>
+          <div class="absolute inset-5 border border-dashed border-slate-300 rounded-lg pointer-events-none"></div>
+
+          <div class="relative z-10 flex flex-col h-full justify-between px-4 py-3">
+            <!-- Header Row -->
+            <div class="flex items-start justify-between border-b border-slate-300 pb-3">
+              <div>
+                <p class="text-[10pt] tracking-widest uppercase text-slate-500 font-semibold">2027 Outlook &amp; GSAT Countdown</p>
+                <h2 class="text-[20pt] font-extrabold text-slate-800 leading-tight mt-0.5">
+                  Ready for 2027!
+                </h2>
+                <p class="text-[10pt] text-slate-500 mt-0.5">迎向 2027・期許與祝福</p>
+              </div>
+
+              <!-- Small GSAT Badge (Ink-Saving Outline, Blank Number for Students) -->
+              <div class="border border-slate-500 rounded-xl px-3.5 py-2 text-center bg-white">
+                <div class="text-[8pt] uppercase tracking-wider text-slate-500 font-bold">GSAT Countdown</div>
+                <div class="text-[16pt] font-extrabold text-slate-800 leading-none my-1">
+                  GSAT in <span class="inline-block border-b-2 border-slate-700 w-10"></span> days
+                </div>
+                <div class="text-[8.5pt] text-slate-600 font-semibold">學測倒數 <span class="inline-block border-b border-slate-600 w-7"></span> 天</div>
+              </div>
+            </div>
+
+            <!-- Content Block 3: 2027 Looking forward to -->
+            <div class="my-2">
+              <div class="text-[13.5pt] font-bold text-slate-700 mb-1.5">
+                3. As for the year 2027, I'm looking forward <span class="underline">to</span>
+                <span class="text-[11pt] font-normal text-slate-500">(V-ing / N)</span>
+              </div>
+              <div class="blank-only-block">
+                <div class="write-block-line" style="min-height: 32px;"></div>
+                <div class="write-block-line" style="min-height: 32px;"></div>
+                <div class="write-block-line" style="min-height: 32px;"></div>
+              </div>
+              <div class="filled-only-block write-block-line" id="card-text2027" style="min-height: 92px;"></div>
+            </div>
+
+            <!-- Encouragement Box with Mini Dog Paw & Message -->
+            <div class="border border-slate-300 rounded-xl p-3 bg-slate-50/40 flex items-center gap-3">
+              <svg width="36" height="36" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+                <circle cx="18" cy="20" r="5" stroke="#475569" stroke-width="1.8" fill="none"/>
+                <circle cx="30" cy="14" r="5" stroke="#475569" stroke-width="1.8" fill="none"/>
+                <circle cx="42" cy="20" r="5" stroke="#475569" stroke-width="1.8" fill="none"/>
+                <path d="M16 36 C16 28, 23 25, 30 25 C37 25, 44 28, 44 36 C44 43, 38 47, 30 47 C22 47, 16 43, 16 36 Z" stroke="#475569" stroke-width="1.8" fill="none"/>
+              </svg>
+              <div>
+                <p class="text-[12pt] font-bold text-slate-700 leading-snug">
+                  You've worked so hard all year. Trust your preparation and shine on the GSAT!
+                </p>
+                <p class="text-[10pt] text-slate-500 mt-0.5">
+                  你這一年已經非常努力了。相信自己的準備，在學測發光吧！
+                </p>
+              </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="flex items-end justify-between text-[10.5pt] text-slate-600 pt-2 border-t border-slate-200">
+              <span>Grateful for 2026, Ready for 2027</span>
+              <div class="text-right leading-tight">
+                <div class="font-bold text-slate-800 text-[12pt]" id="card-student-bottom">302</div>
+                <div class="text-[10pt] text-slate-500 mt-0.5" id="card-date-bottom">Thursday, December 24, 2026</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== BOTTOM 3cm STAND FLAP ========== -->
+        <div class="stand-flap stand-flap-bottom">
+          <span class="stand-flap-label">▲ 底座反摺區 (3cm) · 沿虛線向內摺起與頂部重疊黏貼或相扣 ▲</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== INTERACTIVE SCRIPT ===================== -->
+  <script>
+    // Switch between the 3 grammar lessons
+    function switchLesson(num) {
+      const colors = {
+        1: { border: 'border-emerald-600', bg: 'bg-emerald-50', text: 'text-emerald-950' },
+        2: { border: 'border-amber-500', bg: 'bg-amber-50', text: 'text-amber-950' },
+        3: { border: 'border-indigo-600', bg: 'bg-indigo-50', text: 'text-indigo-950' }
+      };
+
+      for (let i = 1; i <= 3; i++) {
+        const panel = document.getElementById('lessonPanel' + i);
+        const btn = document.getElementById('lessonBtn' + i);
+
+        if (i === num) {
+          panel.classList.remove('hidden');
+          btn.className = `tab-btn text-left p-4 sm:p-5 rounded-2xl border-2 ${colors[i].border} ${colors[i].bg} ${colors[i].text} shadow-sm cursor-pointer`;
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'tab-btn text-left p-4 sm:p-5 rounded-2xl border-2 border-slate-200 bg-white text-slate-700 hover:border-slate-400 cursor-pointer';
+        }
+      }
+    }
+
+    // Pattern 1 Toggle: + N vs + that + S + V
+    function setP1Mode(mode) {
+      const nounBtn = document.getElementById('p1NounBtn');
+      const clauseBtn = document.getElementById('p1ClauseBtn');
+      const exNoun = document.getElementById('p1ExamplesNoun');
+      const exClause = document.getElementById('p1ExamplesClause');
+      const endFormula = document.getElementById('p1-formula-end');
+
+      if (mode === 'noun') {
+        nounBtn.className = 'px-6 py-3 rounded-xl font-bold text-base sm:text-lg border-2 border-emerald-600 bg-emerald-600 text-white cursor-pointer transition';
+        clauseBtn.className = 'px-6 py-3 rounded-xl font-bold text-base sm:text-lg border-2 border-slate-300 bg-white text-slate-700 hover:border-emerald-500 cursor-pointer transition';
+        exNoun.classList.remove('hidden');
+        exClause.classList.add('hidden');
+        endFormula.textContent = 'N / V-ing';
+      } else {
+        clauseBtn.className = 'px-6 py-3 rounded-xl font-bold text-base sm:text-lg border-2 border-teal-600 bg-teal-600 text-white cursor-pointer transition';
+        nounBtn.className = 'px-6 py-3 rounded-xl font-bold text-base sm:text-lg border-2 border-slate-300 bg-white text-slate-700 hover:border-emerald-500 cursor-pointer transition';
+        exClause.classList.remove('hidden');
+        exNoun.classList.add('hidden');
+        endFormula.textContent = 'that + S + V';
+      }
+    }
+
+    // Pattern 2 Toggle: show/hide "to [someone]"
+    function toggleP2Target() {
+      const checked = document.getElementById('toggleToSomeone').checked;
+      const toPart = document.getElementById('p2-to-part');
+      const withTo = document.getElementById('p2ExamplesWithTo');
+      const noTo = document.getElementById('p2ExamplesNoTo');
+
+      if (checked) {
+        toPart.classList.remove('hidden');
+        withTo.classList.remove('hidden');
+        noTo.classList.add('hidden');
+      } else {
+        toPart.classList.add('hidden');
+        withTo.classList.add('hidden');
+        noTo.classList.remove('hidden');
+      }
+    }
+
+    // Format today's date as "Weekday, Month Day, Year" with fallback to Thursday, December 24, 2026
+    function getFormattedDate() {
+      try {
+        const now = new Date();
+        if (isNaN(now.getTime())) {
+          return 'Thursday, December 24, 2026';
+        }
+        return now.toLocaleDateString('en-US', {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+      } catch (e) {
+        return 'Thursday, December 24, 2026';
+      }
+    }
+
+    // Update live text on the printable A4 desk tent card
+    function updateLiveCard() {
+      const verb2026 = document.getElementById('verb2026').value;
+      const text2026 = document.getElementById('input2026').value.trim();
+      const adjGrateful = document.getElementById('adjGrateful').value;
+      const toVal = document.getElementById('inputTo').value.trim();
+      const forVal = document.getElementById('inputFor').value.trim();
+      const text2027 = document.getElementById('input2027').value.trim();
+
+      const classVal = document.getElementById('inputClass').value.trim();
+      const seatVal = document.getElementById('inputSeat').value.trim();
+      const nameVal = document.getElementById('inputName').value.trim();
+
+      const studentParts = [classVal, seatVal, nameVal].filter(Boolean);
+      const studentDisplay = studentParts.join(' ');
+      const dateStr = getFormattedDate();
+
+      document.getElementById('card-verb2026').textContent = verb2026;
+      document.getElementById('card-text2026').textContent = text2026 ? text2026 + '.' : '';
+      document.getElementById('card-adjGrateful').textContent = adjGrateful;
+      document.getElementById('card-to').textContent = toVal;
+      document.getElementById('card-for').textContent = forVal ? forVal + '.' : '';
+      document.getElementById('card-text2027').textContent = text2027 ? text2027 + '.' : '';
+
+      document.getElementById('card-student-top').textContent = studentDisplay;
+      document.getElementById('card-student-bottom').textContent = studentDisplay;
+      document.getElementById('card-date-top').textContent = dateStr;
+      document.getElementById('card-date-bottom').textContent = dateStr;
+    }
+
+    // Fill example sentences for quick classroom demo
+    function fillSampleAnswers() {
+      document.getElementById('verb2026').value = 'loved';
+      document.getElementById('input2026').value = 'our class trip to Dadaocheng';
+      document.getElementById('adjGrateful').value = 'thankful';
+      document.getElementById('inputTo').value = 'my teachers and friends';
+      document.getElementById('inputFor').value = 'always encouraging me to keep going';
+      document.getElementById('input2027').value = 'entering my dream university and taking a relaxing trip after the GSAT';
+      document.getElementById('inputClass').value = '302';
+      document.getElementById('inputSeat').value = '01';
+      document.getElementById('inputName').value = '白祐祐';
+      updateLiveCard();
+    }
+
+    // Toggle on-screen A4 card preview
+    function togglePreview() {
+      const wrapper = document.getElementById('print-preview-wrapper');
+      const btnText = document.getElementById('togglePreviewText');
+      if (wrapper.classList.contains('hidden')) {
+        wrapper.classList.remove('hidden');
+        btnText.textContent = '隱藏 A4 預覽';
+        wrapper.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        wrapper.classList.add('hidden');
+        btnText.textContent = '預覽 A4 對折桌卡';
+      }
+    }
+
+    // Trigger print with either 'blank' or 'filled' mode
+    function printCard(mode) {
+      updateLiveCard();
+      document.body.classList.remove('print-blank', 'print-filled');
+      document.body.classList.add(mode === 'blank' ? 'print-blank' : 'print-filled');
+
+      // Dynamically set document.title so "Save as PDF" uses student info as default filename
+      const originalTitle = document.title;
+      if (mode === 'filled') {
+        const classVal = document.getElementById('inputClass').value.trim();
+        const seatVal = document.getElementById('inputSeat').value.trim();
+        const nameVal = document.getElementById('inputName').value.trim();
+        const studentParts = [classVal, seatVal, nameVal].filter(Boolean);
+        document.title = studentParts.length > 0
+          ? `${studentParts.join(' ')} 聖誕桌牌`
+          : '聖誕桌牌';
+      } else {
+        document.title = '聖誕桌牌_空白手寫版';
+      }
+
+      // Brief delay so DOM class updates and title apply before print dialog opens
+      setTimeout(() => {
+        window.print();
+        // Restore original tab title after print dialog closes
+        setTimeout(() => {
+          document.title = originalTitle;
+        }, 500);
+      }, 100);
+    }
+
+    // Initialize default live card values
+    window.addEventListener('DOMContentLoaded', () => {
+      updateLiveCard();
+    });
+  </script>
+</body>
+</html>
