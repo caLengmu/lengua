@@ -139,14 +139,27 @@
     }
 
     /* Print mode visibility control */
-    body.print-blank .filled-only {
+    body.print-blank .filled-only,
+    body.print-blank .filled-only-block {
       display: none !important;
     }
     body.print-blank .blank-only {
+      display: inline !important;
+    }
+    body.print-blank .blank-only-inline-block {
       display: inline-block !important;
     }
     body.print-blank .blank-only-block {
       display: block !important;
+    }
+
+    /* Optimize spacing and line height for comfortable handwriting in blank mode */
+    body.print-blank .write-block-line {
+      min-height: 22px;
+      height: 22px;
+      margin-top: 2px;
+      padding: 0;
+      border-bottom: 1.2px solid #94a3b8;
     }
 
     body.print-filled .filled-only {
@@ -156,6 +169,7 @@
       display: block !important;
     }
     body.print-filled .blank-only,
+    body.print-filled .blank-only-inline-block,
     body.print-filled .blank-only-block {
       display: none !important;
     }
@@ -175,10 +189,11 @@
 
       html, body {
         width: 210mm;
-        height: 297mm;
+        height: 296mm;
         margin: 0 !important;
         padding: 0 !important;
         background: #ffffff !important;
+        overflow: hidden !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -196,12 +211,33 @@
 
       .a4-sheet {
         width: 210mm !important;
-        height: 297mm !important;
+        height: 296mm !important;
+        max-height: 296mm !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
         box-shadow: none !important;
         border: none !important;
         margin: 0 !important;
-        page-break-after: avoid;
-        page-break-inside: avoid;
+        page-break-after: avoid !important;
+        page-break-before: avoid !important;
+        page-break-inside: avoid !important;
+        break-after: avoid !important;
+        break-inside: avoid !important;
+      }
+
+      .card-half {
+        height: 118mm !important;
+        padding: 5mm 14mm !important;
+        box-sizing: border-box !important;
+      }
+
+      .a4-scale-container {
+        transform: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 210mm !important;
+        height: 296mm !important;
+        overflow: hidden !important;
       }
     }
 
@@ -519,36 +555,45 @@
         </div>
 
         <!-- Row 4: Student Info (Class, Seat Number, Name) -->
-        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center gap-4">
-          <div class="flex items-center gap-2">
-            <label for="inputClass" class="text-sm font-bold text-slate-700 whitespace-nowrap">班級：</label>
-            <input id="inputClass" type="text" value="302" oninput="updateLiveCard()" placeholder="302" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-sm focus:border-slate-500 focus:outline-none w-20 text-center" />
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="text-xs font-bold text-slate-600 mb-3">4. 學生資料（會自動套用至桌曆兩面與匯出 PDF 檔名）</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+            <div class="flex items-center gap-2">
+              <label for="inputClass" class="text-sm font-bold text-slate-700 whitespace-nowrap w-12">班級：</label>
+              <input id="inputClass" type="text" value="302" oninput="updateLiveCard()" placeholder="302" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-sm focus:border-slate-500 focus:outline-none text-center" />
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="inputSeat" class="text-sm font-bold text-slate-700 whitespace-nowrap w-12">座號：</label>
+              <input id="inputSeat" type="text" oninput="updateLiveCard()" placeholder="e.g. 01" class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-sm focus:border-slate-500 focus:outline-none text-center" />
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="inputName" class="text-sm font-bold text-slate-700 whitespace-nowrap w-12">姓名：</label>
+              <input id="inputName" type="text" oninput="updateLiveCard()" placeholder="例如：白祐祐" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-sm focus:border-slate-500 focus:outline-none" />
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            <label for="inputSeat" class="text-sm font-bold text-slate-700 whitespace-nowrap">座號：</label>
-            <input id="inputSeat" type="text" oninput="updateLiveCard()" placeholder="e.g. 01" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-bold text-sm focus:border-slate-500 focus:outline-none w-20 text-center" />
-          </div>
-          <div class="flex items-center gap-2 flex-1 min-w-[200px]">
-            <label for="inputName" class="text-sm font-bold text-slate-700 whitespace-nowrap">姓名：</label>
-            <input id="inputName" type="text" oninput="updateLiveCard()" placeholder="例如：白祐祐" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-900 font-semibold text-sm focus:border-slate-500 focus:outline-none w-full max-w-xs" />
-      <!-- TWO PRINT / EXPORT PDF BUTTONS + UPLOAD TO TEACHER -->
-      <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center">
-        <button onclick="printCard('blank')" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white border-2 border-slate-800 text-slate-900 hover:bg-slate-100 font-extrabold text-base sm:text-lg shadow-sm cursor-pointer transition flex items-center justify-center gap-2">
-          <span>🖨️</span>
-          <span>列印／匯出空白手寫版 PDF</span>
-        </button>
-        <button onclick="printCard('filled')" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-base sm:text-lg shadow-md cursor-pointer transition flex items-center justify-center gap-2">
-          <span>📄</span>
-          <span>列印／匯出填入內容版 PDF</span>
-        </button>
-        <a href="https://drive.google.com/drive/folders/1dyFhZHZGfYvgbrVcVC0eQs5O2oC_H8bk?usp=sharing" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-base sm:text-lg shadow-md cursor-pointer transition flex items-center justify-center gap-2">
-          <span>📤</span>
-          <span>傳給老師（上傳 PDF）</span>
-        </a>
+        </div>
       </div>
-      <p class="text-center text-xs sm:text-sm text-slate-500 mt-3">
-        手機操作提示：填完後點「<strong>匯出填入內容版 PDF</strong>」另存檔案，再點「<strong>傳給老師</strong>」將檔案上傳至 Google 雲端資料夾！
-      </p>
+
+      <!-- TWO PRINT / EXPORT PDF BUTTONS + UPLOAD TO TEACHER -->
+      <div class="mt-8 pt-6 border-t border-slate-200">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+          <button onclick="printCard('blank')" class="w-full px-5 py-4 rounded-2xl bg-white border-2 border-slate-800 text-slate-900 hover:bg-slate-100 font-extrabold text-base shadow-sm cursor-pointer transition flex items-center justify-center gap-2">
+            <span>🖨️</span>
+            <span>匯出空白手寫版 PDF</span>
+          </button>
+          <button onclick="printCard('filled')" class="w-full px-5 py-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-base shadow-md cursor-pointer transition flex items-center justify-center gap-2">
+            <span>📄</span>
+            <span>匯出填入內容版 PDF</span>
+          </button>
+          <a href="https://drive.google.com/drive/folders/1dyFhZHZGfYvgbrVcVC0eQs5O2oC_H8bk?usp=sharing" target="_blank" rel="noopener noreferrer" class="w-full px-5 py-4 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-base shadow-md cursor-pointer transition flex items-center justify-center gap-2">
+            <span>📤</span>
+            <span>傳給老師（上傳 PDF）</span>
+          </a>
+        </div>
+        <p class="text-center text-xs sm:text-sm text-slate-500 mt-4">
+          手機操作提示：填完後點「<strong>匯出填入內容版 PDF</strong>」另存檔案，再點「<strong>傳給老師</strong>」將檔案上傳至 Google 雲端資料夾！
+        </p>
+      </div>
     </section>
   </div>
 
@@ -659,7 +704,7 @@
                 <span class="blank-only">thankful / grateful</span>
                 <span class="filled-only underline" id="card-adjGrateful">thankful</span>
                 (to
-                <span class="blank-only write-line" style="min-width: 110px;"></span>
+                <span class="blank-only-inline-block write-line" style="min-width: 110px;"></span>
                 <span class="filled-only write-line" id="card-to" style="min-width: 90px;"></span>
                 ) for
               </div>
@@ -674,7 +719,10 @@
             <div class="flex items-end justify-between text-[10.5pt] text-slate-600 pt-2 border-t border-slate-200">
               <span>❄️ Merry Christmas &amp; Happy 2027</span>
               <div class="text-right leading-tight">
-                <div class="font-bold text-slate-800 text-[12pt]" id="card-student-top">302</div>
+                <div class="font-bold text-slate-800 text-[12pt] filled-only" id="card-student-top">302</div>
+                <div class="font-semibold text-slate-700 text-[10.5pt] blank-only-block">
+                  302 班 <span class="write-line" style="min-width: 32px;"></span> 號　姓名：<span class="write-line" style="min-width: 78px;"></span>
+                </div>
                 <div class="text-[10pt] text-slate-500 mt-0.5" id="card-date-top">Thursday, December 24, 2026</div>
               </div>
             </div>
@@ -714,17 +762,17 @@
             </div>
 
             <!-- Content Block 3: 2027 Looking forward to -->
-            <div class="my-2">
-              <div class="text-[13.5pt] font-bold text-slate-700 mb-1.5">
+            <div class="my-1.5">
+              <div class="text-[13.5pt] font-bold text-slate-700 mb-1">
                 3. As for the year 2027, I'm looking forward <span class="underline">to</span>
                 <span class="text-[11pt] font-normal text-slate-500">(V-ing / N)</span>
               </div>
               <div class="blank-only-block">
-                <div class="write-block-line" style="min-height: 32px;"></div>
-                <div class="write-block-line" style="min-height: 32px;"></div>
-                <div class="write-block-line" style="min-height: 32px;"></div>
+                <div class="write-block-line"></div>
+                <div class="write-block-line"></div>
+                <div class="write-block-line"></div>
               </div>
-              <div class="filled-only-block write-block-line" id="card-text2027" style="min-height: 92px;"></div>
+              <div class="filled-only-block write-block-line" id="card-text2027" style="min-height: 76px;"></div>
             </div>
 
             <!-- Encouragement Box with Mini Dog Paw & Message -->
@@ -749,7 +797,10 @@
             <div class="flex items-end justify-between text-[10.5pt] text-slate-600 pt-2 border-t border-slate-200">
               <span>Grateful for 2026, Ready for 2027</span>
               <div class="text-right leading-tight">
-                <div class="font-bold text-slate-800 text-[12pt]" id="card-student-bottom">302</div>
+                <div class="font-bold text-slate-800 text-[12pt] filled-only" id="card-student-bottom">302</div>
+                <div class="font-semibold text-slate-700 text-[10.5pt] blank-only-block">
+                  302 班 <span class="write-line" style="min-width: 32px;"></span> 號　姓名：<span class="write-line" style="min-width: 78px;"></span>
+                </div>
                 <div class="text-[10pt] text-slate-500 mt-0.5" id="card-date-bottom">Thursday, December 24, 2026</div>
               </div>
             </div>
